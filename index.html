@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEDE AÍ v17.4 - Arrumadinha</title>
+<title>PEDE AÍ v17.5 - Sem Confusão</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box} body{font-family:system-ui;background:#0f0f1a;color:#fff;margin:0;padding:0;padding-bottom:80px}
@@ -29,30 +29,40 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 .grid16{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}
 .grid20{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:6px}
 .grid16 .poster img,.grid16 .poster canvas,.grid20 .poster img,.grid20 .poster canvas{width:90px!important;height:90px!important}
+.quem{ background:#FFD700;color:#000;padding:10px;border-radius:10px;text-align:center;font-weight:800;margin:10px 0 }
 @media print{ body{background:#fff;padding:0} .menu,.no-print,.top>h1,.top>p,#tela_login{display:none!important} #painel{display:block!important} #aba_qr{display:block!important;background:#fff;margin:0;padding:0} .poster{border:1px dashed #ccc} }
 </style>
 </head>
 <body>
 <div class="top">
-<h1>🎤 PEDE AÍ <span class="badge">v17.4 ARRUMADINHA</span></h1>
+<h1>🎤 PEDE AÍ <span class="badge">v17.5 SEM CONFUSÃO</span></h1>
 <p>By Taki Artesanal</p>
 
 <div id="tela_login" class="card">
   <h2>Entrar / Criar</h2>
-  <input id="l_sala" placeholder="Sua Sala Ex: TAKI01 (pode digitar TAKI 01)">
-  <button onclick="entrar()">ABRIR MEU PAINEL COMPLETO 🎸</button>
+  <p style="font-size:13px">⚠️ Cada cantor tem SUA sala! Se você é o Bruno, sua sala é BRUNO01, não TAKI123! TAKI123 era do teste do André!</p>
+  <input id="l_sala" placeholder="Sua Sala Ex: BRUNO01">
+  <button onclick="entrar()">ABRIR MEU PAINEL 🎸</button>
   <button class="gray" onclick="mostrarCriar()">✨ AINDA NÃO TENHO - CRIAR MEU PEDE AÍ</button>
   <div id="criar_box" class="hidden">
-    <input id="c_nome" placeholder="Nome artístico Ex: Bruno Viola">
-    <input id="c_pix" placeholder="Seu PIX - Ex: 99946288882">
-    <input id="c_wpp" placeholder="WhatsApp Ex: 5512994628882">
+    <input id="c_nome" placeholder="Seu nome artístico Ex: Bruno Viola">
+    <input id="c_pix" placeholder="Seu PIX">
+    <input id="c_wpp" placeholder="Seu WhatsApp">
     <select id="c_plano"><option value="basico">BÁSICO R$97 - Eu crio meu repertório</option><option value="premium">PREMIUM R$147 - Com Repertório do PEDE AÍ já pronto!</option></select>
     <button class="green" onclick="criar()">CRIAR AGORA 🚀</button>
   </div>
-  <button class="gold" onclick="entrarMestre()">👑 SOU MESTRE - André</button>
+  <hr>
+  <h3>👑 Sou o Mestre André</h3>
+  <input id="m_senha" type="password" placeholder="Senha do Mestre">
+  <button class="gold" onclick="entrarMestre()">ENTRAR COMO MESTRE 👑</button>
+  <p style="font-size:12px">Só o André sabe a senha! Cantor normal não entra aqui!</p>
+  <button class="gray" onclick="limparTudo()">🧹 LIMPAR TUDO E COMEÇAR DO ZERO</button>
 </div>
 
 <div id="painel" class="hidden">
+  <div class="quem">👤 Você está logado como: <span id="quem_sala"></span> - <span id="quem_nome"></span></div>
+  <button class="gray no-print" onclick="sair()">🔄 TROCAR DE CONTA / SAIR</button>
+
   <div id="aba_inicio" class="card">
     <h2>🏠 Olá, <span id="p_nome"></span>!</h2>
     <div class="stats"><div class="stat"><b id="st_hoje">R$ 0</b><br>Hoje</div><div class="stat"><b id="st_pedidos">0</b><br>Pedidos</div><div class="stat"><b id="st_musicas">0</b><br>Músicas</div></div>
@@ -106,9 +116,9 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 
   <div id="aba_config" class="card hidden">
     <h2>⚙️ Configurações</h2>
-    <p>Sua sala: <b id="cfg_sala"></b></p>
-    <label>Seu PIX (não some mais!)</label>
-    <input id="cfg_pix" placeholder="Seu PIX Ex: 99946288882">
+    <p>Sua sala: <b id="cfg_sala"></b> • Seu nome: <b id="cfg_nome"></b></p>
+    <label>Seu PIX</label>
+    <input id="cfg_pix" placeholder="Seu PIX">
     <label>Seu WhatsApp</label>
     <input id="cfg_wpp" placeholder="Seu WhatsApp">
     <input id="cfg_foto" placeholder="Link da sua foto">
@@ -116,12 +126,12 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
     <button onclick="salvarCfg()">SALVAR CONFIGURAÇÕES</button>
     <p id="cfg_msg"></p>
     <hr>
-    <button class="gray" onclick="sair()">🚪 SAIR DO SISTEMA</button>
-    <p style="font-size:12px">Só sai se você apertar aqui! Se atualizar a página, você continua na mesma tela!</p>
+    <button class="gray" onclick="sair()">🚪 SAIR / TROCAR DE CONTA</button>
   </div>
 
   <div id="aba_mestre" class="card hidden">
-    <h2>👑 Página de MESTRE</h2>
+    <h2>👑 Página de MESTRE - Só André!</h2>
+    <p>Você está como MESTRE! Aqui você atualiza todo mundo!</p>
     <input id="m_nova" placeholder="Música oficial nova">
     <button class="gold" onclick="addMestre()">+ ADICIONAR E ATUALIZAR TODOS 🚀</button>
     <div id="m_lista"></div>
@@ -150,11 +160,11 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 <script>
 function getDB(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function setDB(k,v){localStorage.setItem(k,JSON.stringify(v))}
-// ARRUMA SALA - tira espaço, traço, tudo! TAKI 01 vira TAKI01, sempre igual!
 function limpaSala(v){ return (v||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
 let master=getDB('pedeai_master',["Sozinho - Caetano Veloso","Como Nossos Pais - Elis Regina","Aquarela - Toquinho","Garçom - Reginaldo Rossi","Evidências - Chitãozinho & Xororó","Anna Julia - Los Hermanos","Oceano - Djavan","Trem Bala - Ana Vilela","Ai Se Eu Te Pego - Michel Teló","Meu Abrigo - Melim"]);
 let salaAtual=localStorage.getItem('pedeai_sessao')||'';
 let abaAtual=localStorage.getItem('pedeai_aba')||'inicio';
+let isMestre=false;
 function mostrarCriar(){document.getElementById('criar_box').classList.remove('hidden')}
 function criar(){
   let sala=limpaSala(document.getElementById('l_sala').value);
@@ -163,32 +173,53 @@ function criar(){
   let wpp=document.getElementById('c_wpp').value.trim();
   let plano=document.getElementById('c_plano').value;
   if(!sala||!nome||!pix){alert('Preenche sala, nome e PIX!');return;}
+  if(sala==='TAKI123'){alert('TAKI123 é sala de teste! Escolhe outra, Ex: BRUNO01');return;}
   let cs=getDB('pedeai_cantores',{});
-  if(cs[sala]){ alert('Essa sala já existe! Aperta ABRIR MEU PAINEL!'); return; }
+  if(cs[sala]){ alert('Essa sala '+sala+' já existe! Aperta ABRIR MEU PAINEL!'); return; }
   cs[sala]={nome,sala,pix,wpp,plano,auto:true,repertorio:plano==='premium'?[...master]:[],excluidas:[],pedidos:[],caixinha:0,foto:''};
-  setDB('pedeai_cantores',cs); alert('Criado! Sala '+sala+'! Agora você já vai entrar!'); entrarComSala(sala);
+  setDB('pedeai_cantores',cs); alert('Criado! Você é '+nome+' - Sala '+sala+'!'); entrarComSala(sala);
 }
 function entrar(){ let sala=limpaSala(document.getElementById('l_sala').value); if(!sala){alert('Digita sua sala!');return;} entrarComSala(sala); }
 function entrarComSala(sala){
-  sala=limpaSala(sala); salaAtual=sala;
+  sala=limpaSala(sala); salaAtual=sala; isMestre=false;
   let cs=getDB('pedeai_cantores',{});
-  if(sala==='TAKI123' && !cs[sala]){cs[sala]={nome:'André Taki',sala:'TAKI123',pix:'30499462882',wpp:'5512992209787',plano:'premium',auto:true,repertorio:[...master],excluidas:[],pedidos:[],caixinha:0,foto:''};setDB('pedeai_cantores',cs);}
-  if(!cs[sala]){alert('Sala '+sala+' não encontrada! Cria primeiro!');return;}
-  localStorage.setItem('pedeai_sessao', sala); // FICA LOGADO! Não volta pra tela inicial!
+  if(!cs[sala]){alert('Sala '+sala+' não encontrada! Se você é novo, aperta CRIAR MEU PEDE AÍ! Se você digitou errado, confere! Não vou te colocar como André!');return;}
+  localStorage.setItem('pedeai_sessao', sala);
   document.getElementById('tela_login').classList.add('hidden');
   document.getElementById('painel').classList.remove('hidden');
   document.getElementById('menu').classList.remove('hidden');
-  if(sala==='TAKI123') document.getElementById('m_mestre').classList.remove('hidden');
+  document.getElementById('m_mestre').classList.add('hidden');
   render(); irAba(abaAtual);
 }
-function sair(){
-  if(!confirm('Quer sair mesmo?')) return;
-  localStorage.removeItem('pedeai_sessao'); localStorage.removeItem('pedeai_aba');
-  salaAtual=''; document.getElementById('painel').classList.add('hidden'); document.getElementById('menu').classList.add('hidden'); document.getElementById('tela_login').classList.remove('hidden');
+function entrarMestre(){
+  let senha=document.getElementById('m_senha').value;
+  if(senha!=='1234'){ alert('Senha errada! Só o André sabe!'); return; }
+  isMestre=true; salaAtual='MESTRE';
+  localStorage.setItem('pedeai_sessao','MESTRE');
+  document.getElementById('tela_login').classList.add('hidden');
+  document.getElementById('painel').classList.remove('hidden');
+  document.getElementById('menu').classList.remove('hidden');
+  document.getElementById('m_mestre').classList.remove('hidden');
+  // Cria um cantor fake só pra mostrar o painel do Mestre, mas mostra que é MESTRE!
+  document.getElementById('quem_sala').innerText='MESTRE';
+  document.getElementById('quem_nome').innerText='ANDRÉ - Dono do PEDE AÍ';
+  document.getElementById('p_nome').innerText='MESTRE ANDRÉ';
+  irAba('mestre');
 }
-function entrarMestre(){ entrarComSala('TAKI123'); irAba('mestre'); }
+function sair(){
+  if(!confirm('Quer trocar de conta?')) return;
+  localStorage.removeItem('pedeai_sessao'); localStorage.removeItem('pedeai_aba');
+  salaAtual=''; isMestre=false;
+  document.getElementById('painel').classList.add('hidden'); document.getElementById('menu').classList.add('hidden'); document.getElementById('tela_login').classList.remove('hidden');
+  document.getElementById('l_sala').value='';
+}
+function limparTudo(){
+  if(!confirm('Limpar TUDO? Vai apagar todas as salas de teste!')) return;
+  localStorage.removeItem('pedeai_cantores'); localStorage.removeItem('pedeai_sessao'); localStorage.removeItem('pedeai_aba');
+  alert('Limpo! Agora cria sua sala do zero, com seu nome!'); location.reload();
+}
 function irAba(aba){
-  abaAtual=aba; localStorage.setItem('pedeai_aba', aba); // LEMBRA ONDE VOCÊ TAVA!
+  abaAtual=aba; localStorage.setItem('pedeai_aba', aba);
   ['inicio','pedidos','repertorio','caixinha','qr','config','mestre'].forEach(a=>{
     let el=document.getElementById('aba_'+a); if(el) el.classList.add('hidden');
     let b=document.getElementById('m_'+a); if(b) b.classList.remove('ativo');
@@ -199,7 +230,10 @@ function irAba(aba){
   if(aba==='mestre') renderMestre();
 }
 function render(){
+  if(isMestre) return;
   let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual]; if(!c) return;
+  document.getElementById('quem_sala').innerText=c.sala;
+  document.getElementById('quem_nome').innerText=c.nome;
   document.getElementById('p_nome').innerText=c.nome;
   document.getElementById('p_link').innerText='pedeai.com.br/?sala='+c.sala;
   document.getElementById('st_pedidos').innerText=c.pedidos.length;
@@ -208,7 +242,7 @@ function render(){
   document.getElementById('caixinha_valor').innerText='R$ '+c.caixinha.toFixed(2);
   document.getElementById('caixinha_pix').innerText=c.pix;
   document.getElementById('cfg_sala').innerText=c.sala;
-  // Só preenche PIX se o campo tiver vazio ou se acabou de entrar - pra não apagar o que você tá digitando!
+  document.getElementById('cfg_nome').innerText=c.nome;
   if(document.activeElement!==document.getElementById('cfg_pix')) document.getElementById('cfg_pix').value=c.pix;
   if(document.activeElement!==document.getElementById('cfg_wpp')) document.getElementById('cfg_wpp').value=c.wpp||'';
   document.getElementById('cfg_auto').checked=c.auto;
@@ -219,7 +253,8 @@ function render(){
   document.getElementById('lista_pedidos').innerHTML=hp||'Nenhum pedido ainda...';
 }
 function gerarQRs(){
-  let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual]; if(!c) return;
+  let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual]; if(!c && !isMestre) return;
+  if(isMestre){ document.getElementById('area_qr').innerHTML='<p>Mestre não tem QR! Entra como cantor pra ver seu QR!</p>'; return; }
   let qtd=parseInt(document.getElementById('qtd_qr').value||'4');
   let link='https://pedeai.com.br/?sala='+c.sala;
   let area=document.getElementById('area_qr');
@@ -231,14 +266,10 @@ function gerarQRs(){
     div.innerHTML=`<div style="font-weight:900;font-size:${grande?'28px':'16px'}">🎤 PEDE AÍ</div><div style="font-weight:800;font-size:${grande?'18px':'13px'}">PEDE SUA MÚSICA!<br>${c.nome.toUpperCase()}</div><div id="qr_hold_${i}"></div><div style="font-size:${grande?'14px':'11px'}">📱 APONTA A CÂMERA!</div><div style="background:#ff2d55;color:#fff;padding:6px;border-radius:8px;margin-top:6px"><div style="font-size:11px">💰 PIX CAIXINHA</div><div style="font-weight:900;font-size:${grande?'18px':'13px'}">${c.pix}</div></div><div style="font-size:10px;margin-top:4px">Sala ${c.sala}</div>`;
     area.appendChild(div);
     let hold=document.getElementById('qr_hold_'+i);
-    // TENTA 1 - Gera no celular
     try{
       if(window.QRCode){ let cv=document.createElement('canvas'); hold.appendChild(cv); QRCode.toCanvas(cv, link, {width: grande?200:140, margin:1}, function(err){ if(err) throw err; }); }
       else throw new Error('sem lib');
-    }catch(e){
-      // TENTA 2 - Se falhar, usa imagem de fora - sempre aparece!
-      hold.innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(link)}" alt="QR">`;
-    }
+    }catch(e){ hold.innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(link)}" alt="QR">`; }
   }
 }
 function addMusica(){let v=document.getElementById('nova_musica').value.trim(); if(!v)return; let cs=getDB('pedeai_cantores',{}); cs[salaAtual].repertorio.push(v); setDB('pedeai_cantores',cs); document.getElementById('nova_musica').value=''; render();}
@@ -257,7 +288,7 @@ function salvarCfg(){
   if(!novoPix){ alert('Coloca seu PIX!'); return; }
   c.pix=novoPix; c.wpp=novoWpp; c.auto=document.getElementById('cfg_auto').checked;
   setDB('pedeai_cantores',cs);
-  document.getElementById('cfg_msg').innerText='✅ Salvo! Seu PIX agora é: '+novoPix+' - Pode atualizar que não some mais!';
+  document.getElementById('cfg_msg').innerText='✅ Salvo! Seu PIX agora é: '+novoPix;
   render();
 }
 function renderMestre(){let cs=getDB('pedeai_cantores',{}); document.getElementById('m_total').innerText=Object.keys(cs).length; let h=''; master.forEach(m=>{h+=`<div class="song"><span>${m}</span><button class="del" onclick="delM('${m.replace(/'/g,"")}')">🗑️</button></div>`}); document.getElementById('m_lista').innerHTML=h;}
@@ -265,8 +296,8 @@ function addMestre(){let v=document.getElementById('m_nova').value.trim(); if(!v
 function delM(m){master=master.filter(x=>x!==m); setDB('pedeai_master',master); renderMestre();}
 function verComoCliente(){let sala=limpaSala(document.getElementById('cl_sala').value); let cs=getDB('pedeai_cantores',{}); let c=cs[sala]; if(!c){alert('Sala não encontrada');return;} let h=''; c.repertorio.forEach(m=>{h+=`<div class="song"><span>${m}</span><button style="width:80px" onclick="pedirCliente('${m.replace(/'/g,"")}')">PEDIR</button></div>`}); document.getElementById('cl_lista').innerHTML=`<b>${c.nome}</b> - PIX ${c.pix}<br>`+h;}
 function pedirCliente(m){let sala=limpaSala(document.getElementById('cl_sala').value); let cs=getDB('pedeai_cantores',{}); cs[sala].pedidos.push({musica:m,nome:'Cliente',mesa:'Mesa 1'}); setDB('pedeai_cantores',cs); alert('Pedido enviado: '+m); render();}
-// SE JÁ TAVA LOGADO, CONTINUA NA MESMA TELA! Não volta pro início!
-if(salaAtual){ document.getElementById('l_sala').value=salaAtual; entrarComSala(salaAtual); }
+if(salaAtual==='MESTRE'){ /* não auto-entra como mestre sem senha */ localStorage.removeItem('pedeai_sessao'); salaAtual=''; }
+else if(salaAtual){ document.getElementById('l_sala').value=salaAtual; entrarComSala(salaAtual); }
 </script>
 </body>
 </html>
