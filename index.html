@@ -18,8 +18,9 @@
   .tabs{display:flex;gap:6px;margin:10px 0}
   .tabs button{flex:1;padding:10px;border:1px solid #000;border-radius:20px;background:#fff;font-weight:700;cursor:pointer}
   .tabs button.ativo{background:#F5B301}
-  .foto-wrap{position:relative;width:100%;height:230px;border-radius:14px;border:3px solid #000;overflow:hidden;background:#222}
-  .foto{width:100%;height:100%;object-fit:cover;display:block;transform-origin:center}
+  .foto-wrap{position:relative;width:100%;height:260px;border-radius:14px;border:3px solid #000;overflow:hidden;background:#000}
+  .foto-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(0.7);transform:scale(1.2);display:none}
+  .foto{position:relative;width:100%;height:100%;display:block;transform-origin:center;z-index:2}
   .btn-foto{position:absolute;right:10px;bottom:10px;background:#fff;border:1px solid #000;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;z-index:5}
   .btn-ajustar{position:absolute;left:10px;bottom:10px;background:#F5B301;border:1px solid #000;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;z-index:5}
   .nome{font-size:32px;font-weight:900;text-align:center;margin:12px 0 2px;text-transform:uppercase}
@@ -73,23 +74,25 @@
   .musica-item button{border:1px solid #000;padding:6px 10px;border-radius:20px;font-weight:700;cursor:pointer;background:#F5B301;font-size:13px}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:100}
   .modal.aberto{display:flex}
-  .modal-box{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:18px;max-height:90vh;overflow:auto}
+  .modal-box{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:18px;max-height:92vh;overflow:auto}
   .switch{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:12px;margin-bottom:8px}
   .switch input{width:50px;height:26px;accent-color:#F5B301}
   .gerenciar-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee}
   .gerenciar-item button{padding:6px 10px;border-radius:20px;border:1px solid #c00;background:#fff;color:#c00;font-weight:700;cursor:pointer}
   .opcao-print{border:2px solid #ddd;border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
   .opcao-print.ativo{border-color:#F5B301;background:#FFF8E1}
-  /* EDITOR DE FOTO */
-  .editor-preview{width:100%;height:230px;border:3px solid #000;border-radius:14px;overflow:hidden;background:#222;position:relative;touch-action:none}
-  .editor-preview img{width:100%;height:100%;object-fit:cover;transform-origin:center;pointer-events:none}
-  .editor-grade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 33%,rgba(255,255,255,.25) 33%,rgba(255,255,255,.25) 34%,transparent 34%,transparent 66%,rgba(255,255,255,.25) 66%,rgba(255,255,255,.25) 67%,transparent 67%),linear-gradient(to bottom,transparent 33%,rgba(255,255,255,.25) 33%,rgba(255,255,255,.25) 34%,transparent 34%,transparent 66%,rgba(255,255,255,.25) 66%,rgba(255,255,255,.25) 67%,transparent 67%)}
-  .botoes-ajuste{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}
+  .editor-preview{width:100%;height:260px;border:3px solid #000;border-radius:14px;overflow:hidden;background:#000;position:relative;touch-action:none}
+  .editor-preview .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(0.7);transform:scale(1.2)}
+  .editor-preview img.principal{position:relative;width:100%;height:100%;object-fit:cover;transform-origin:center;pointer-events:none;z-index:2}
+  .editor-grade{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(to right,transparent 33%,rgba(255,255,255,.25) 33%,rgba(255,255,255,.25) 34%,transparent 34%,transparent 66%,rgba(255,255,255,.25) 66%,rgba(255,255,255,.25) 67%,transparent 67%),linear-gradient(to bottom,transparent 33%,rgba(255,255,255,.25) 33%,rgba(255,255,255,.25) 34%,transparent 34%,transparent 66%,rgba(255,255,255,.25) 66%,rgba(255,255,255,.25) 67%,transparent 67%)}
+  .botoes-ajuste{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
   .botoes-ajuste button{padding:10px;border:1px solid #000;border-radius:12px;background:#fff;font-weight:700;cursor:pointer;font-size:13px}
   .botoes-ajuste button.ativo{background:#F5B301}
   .slider-linha{display:flex;align-items:center;gap:8px;margin:8px 0}
   .slider-linha span{font-size:12px;font-weight:700;width:70px}
-  .slider-linha output{font-size:12px;font-weight:700;width:40px;text-align:right}
+  .slider-linha output{font-size:12px;font-weight:700;width:45px;text-align:right}
+  .som-opcao{border:2px solid #ddd;border-radius:12px;padding:11px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .som-opcao.ativo{border-color:#F5B301;background:#FFF8E1}
 </style>
 </head>
 <body>
@@ -112,19 +115,20 @@
 
   <div id="aba-cliente">
     <div class="foto-wrap">
+      <img id="fotoBg" class="foto-bg" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80">
       <img id="fotoCantor" class="foto" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80" alt="Cantor">
       <button class="btn-ajustar" onclick="abrirEditorFoto()">✂️ AJUSTAR FOTO</button>
       <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📸 TROCAR FOTO</button>
       <input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="trocarFoto(event)">
     </div>
     <div class="nome" id="nomeCantorTela">ANDRÉ TAKI</div>
-    <div class="frase">Pra fazer seu pedido, aponta a câmera pro QR Code 👇</div>
-    <div class="card" style="text-align:center">
-      <h2>Escaneie o QR Code</h2>
-      <p>Pede uma música e colabora com o artista</p>
-      <img id="qrImg" class="qr" src="" alt="QR Code">
-      <p class="agradecimento">OBRIGADO POR APOIAR UM ARTISTA 🙏🏻<br>DEUS ABENÇOE 🙏</p>
+    <div class="frase">Escolha sua música abaixo 👇</div>
+
+    <!-- QR REMOVIDO DA PÁGINA DO CLIENTE - CLIENTE JÁ ESCANEOU NA MESA! -->
+    <div class="card" style="text-align:center;background:#FFF8E1">
+      <p class="agradecimento" style="margin:0">OBRIGADO POR APOIAR UM ARTISTA 🙏🏻<br>DEUS ABENÇOE 🙏</p>
     </div>
+
     <div class="card">
       <h2>🎵 Pedir uma música</h2>
       <label>Seu nome:</label><input id="nomeCliente" placeholder="Ex: Maria da mesa 5">
@@ -160,10 +164,19 @@
       <div class="stat"><b id="statCaixinha">R$ 0</b><span>Caixinha</span></div>
       <div class="stat"><b id="statTocadas">0</b><span>Tocadas</span></div>
     </div>
-    <div class="switch"><span>🔔 Som de alerta - igual iFood</span><input type="checkbox" id="somAtivo" checked></div>
+    <div class="switch"><span>🔔 Som de alerta</span><input type="checkbox" id="somAtivo" checked></div>
     <div class="switch"><span>📳 Vibrar quando chegar pedido</span><input type="checkbox" id="vibrarAtivo" checked></div>
     <div class="switch"><span>🎤 Aceitando pedidos agora</span><input type="checkbox" id="aceitando" checked onchange="atualizarStatus()"></div>
-    <button class="btn btn-branco" onclick="testarSom()">🔔 TESTAR O SOM AGORA</button>
+    <div class="card">
+      <h2>🔔 Escolha seu som de alerta</h2>
+      <div class="som-opcao ativo" id="som-ifood" onclick="escolherSom('ifood')"><span><b>🛵 iFood</b><br><small>Plim-plim bonitinho, igual delivery</small></span><button class="btn-branco" style="padding:6px 10px;border-radius:20px;border:1px solid #000;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('ifood')">▶️ Ouvir</button></div>
+      <div class="som-opcao" id="som-99" onclick="escolherSom('99')"><span><b>🚕 99 / Uber</b><br><small>Bi-bi duplo, igual corrida chegando</small></span><button class="btn-branco" style="padding:6px 10px;border-radius:20px;border:1px solid #000;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('99')">▶️ Ouvir</button></div>
+      <div class="som-opcao" id="som-sino" onclick="escolherSom('sino')"><span><b>🔔 Sininho</b><br><small>Sino de igreja, suave</small></span><button class="btn-branco" style="padding:6px 10px;border-radius:20px;border:1px solid #000;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('sino')">▶️ Ouvir</button></div>
+      <label>Volume do alerta:</label>
+      <input type="range" id="volumeSom" min="10" max="100" value="80" oninput="document.getElementById('outVol').innerText=this.value+'%'">
+      <div style="text-align:right;font-size:12px;font-weight:700"><span id="outVol">80%</span></div>
+      <button class="btn" onclick="testarSomAtual()">🔔 TESTAR O SOM ESCOLHIDO</button>
+    </div>
     <div style="display:flex;gap:8px;margin-bottom:12px">
       <button class="btn btn-branco" style="margin:0" onclick="limparTocadas()">🧹 Limpar tocadas</button>
       <button class="btn btn-branco" style="margin:0" onclick="abrirMenu()">☰ ABRIR MENU</button>
@@ -211,7 +224,7 @@
   <div class="menu-item" onclick="copiarLink()">🔗 Copiar Meu Link <span>QR do show</span></div>
   <div class="menu-item" onclick="copiarPix()">💛 Copiar PIX <span>30499462882</span></div>
   <div class="menu-secao">ℹ️ SISTEMA</div>
-  <div class="menu-item">Versão <span>v5.0 - Ajuste de Foto</span></div>
+  <div class="menu-item">Versão <span>v6.0 - Foto + Sem QR + Som iFood</span></div>
   <input type="file" id="inputBackup" accept=".json" style="display:none" onchange="importarBackup(event)">
 </div>
 
@@ -231,23 +244,24 @@
   <button class="btn btn-branco" onclick="fecharModal('modalConfig')">FECHAR</button>
 </div></div>
 
-<!-- MODAL AJUSTAR FOTO - NOVO! -->
 <div class="modal" id="modalFoto"><div class="modal-box">
   <h2>✂️ Ajustar foto no quadrado</h2>
-  <p style="font-size:13px;color:#555;text-align:center">Arraste a foto com o dedo ou use as barrinhas abaixo.<br>Deixe seu rosto e o texto no meio do quadrado!</p>
+  <p style="font-size:13px;color:#555;text-align:center">Agora o Zoom vai de 10% até 200%!<br>Use o modo ENCHER SEM CORTAR pra foto inteira caber!</p>
   <div class="editor-preview" id="editorPreview">
-    <img id="editorImg" src="">
+    <img class="bg" id="editorBg" src="">
+    <img class="principal" id="editorImg" src="">
     <div class="editor-grade"></div>
   </div>
-  <p style="font-size:12px;color:#777;text-align:center;margin-top:6px">👆 Arraste a foto dentro do quadrado para posicionar</p>
+  <p style="font-size:12px;color:#777;text-align:center;margin-top:6px">👆 Arraste a foto com o dedo pra posicionar</p>
   <div class="botoes-ajuste">
-    <button id="btnModoCover" class="ativo" onclick="setModoFoto('cover')">🖼️ PREENCHER<br><small>Sem faixa preta</small></button>
-    <button id="btnModoContain" onclick="setModoFoto('contain')">📐 MOSTRAR INTEIRA<br><small>Foto toda, sem cortar</small></button>
+    <button id="btnModoCover" onclick="setModoFoto('cover')">🖼️ PREENCHER<br><small>Enche, pode cortar um pouco</small></button>
+    <button id="btnModoEncher" class="ativo" onclick="setModoFoto('encher')">✨ ENCHER SEM CORTAR<br><small>Foto inteira + fundo embaçado</small></button>
+    <button id="btnModoContain" onclick="setModoFoto('contain')">📐 MOSTRAR INTEIRA<br><small>Com faixa preta</small></button>
     <button onclick="centralizarFoto()">🎯 CENTRALIZAR<br><small>Rosto no meio</small></button>
   </div>
-  <div class="slider-linha"><span>🔍 Zoom</span><input type="range" id="sliderZoom" min="50" max="300" value="100" oninput="atualizarEditor()"><output id="outZoom">100%</output></div>
-  <div class="slider-linha"><span>⬅️➡️ Lados</span><input type="range" id="sliderX" min="-100" max="100" value="0" oninput="atualizarEditor()"><output id="outX">0</output></div>
-  <div class="slider-linha"><span>⬆️⬇️ Cima/Baixo</span><input type="range" id="sliderY" min="-100" max="100" value="0" oninput="atualizarEditor()"><output id="outY">0</output></div>
+  <div class="slider-linha"><span>🔍 Zoom</span><input type="range" id="sliderZoom" min="10" max="200" value="100" oninput="atualizarEditor()"><output id="outZoom">100%</output></div>
+  <div class="slider-linha"><span>⬅️➡️ Lados</span><input type="range" id="sliderX" min="-150" max="150" value="0" oninput="atualizarEditor()"><output id="outX">0</output></div>
+  <div class="slider-linha"><span>⬆️⬇️ Cima/Baixo</span><input type="range" id="sliderY" min="-150" max="150" value="0" oninput="atualizarEditor()"><output id="outY">0</output></div>
   <div style="display:flex;gap:8px">
     <button class="btn btn-branco" style="flex:1" onclick="resetarFoto()">↩️ Voltar ao normal</button>
     <button class="btn btn-branco" style="flex:1" onclick="document.getElementById('inputFoto3').click()">📸 Outra foto</button>
@@ -255,7 +269,7 @@
   </div>
   <button class="btn" onclick="salvarAjusteFoto()">✅ SALVAR AJUSTE</button>
   <button class="btn btn-branco" onclick="fecharModal('modalFoto')">FECHAR SEM SALVAR</button>
-  <p style="font-size:12px;color:#777;margin-top:8px">Dica pra sua foto do MPB & Rock: use MOSTRAR INTEIRA se quiser que o texto "MPB & ROCK NACIONAL" apareça todo! Ou PREENCHER + Zoom 80% + desce um pouquinho!</p>
+  <p style="font-size:12px;color:#777;margin-top:8px">Dica pra sua foto deitado (paisagem): usa ENCHER SEM CORTAR + Zoom 70% que ela cabe inteira no quadrado sem cortar seu rosto!</p>
 </div></div>
 
 <div class="modal" id="modalRepertorio"><div class="modal-box">
@@ -271,10 +285,10 @@
   <h2>🖨️ Imprimir SÓ o QR Code</h2>
   <p style="font-size:13px;color:#555;text-align:center">Sem foto, sem menu! Só QR + frase + PIX.</p>
   <div class="opcao-print ativo" data-formato="mini" onclick="escolherFormato(this,'mini')"><b>1. Display Pequenininho - 10 x 15 cm</b><br><small>3x5 - o que você usa na mesa • 20 por folha A4</small></div>
-  <div class="opcao-print" data-formato="a6" onclick="escolherFormato(this,'a6')"><b>2. A6 - 10,5 x 14,8 cm</b><br><small>Mesa normal 2-4 pessoas • 4 por folha A4</small></div>
-  <div class="opcao-print" data-formato="dl" onclick="escolherFormato(this,'dl')"><b>3. DL - 9,9 x 21 cm</b><br><small>1/3 A4 - display de balcão / caixa • 3 por folha</small></div>
-  <div class="opcao-print" data-formato="a5" onclick="escolherFormato(this,'a5')"><b>4. A5 - 14,8 x 21 cm</b><br><small>Mesa grande / reservado • 2 por folha A4</small></div>
-  <div class="opcao-print" data-formato="a4" onclick="escolherFormato(this,'a4')"><b>5. A4 - 21 x 29,7 cm</b><br><small>Entrada / parede / caixa • 1 por folha</small></div>
+  <div class="opcao-print" data-formato="a6" onclick="escolherFormato(this,'a6')"><b>2. A6 - 10,5 x 14,8 cm</b><br><small>Mesa normal • 4 por folha</small></div>
+  <div class="opcao-print" data-formato="dl" onclick="escolherFormato(this,'dl')"><b>3. DL - 9,9 x 21 cm</b><br><small>Balcão / caixa • 3 por folha</small></div>
+  <div class="opcao-print" data-formato="a5" onclick="escolherFormato(this,'a5')"><b>4. A5 - 14,8 x 21 cm</b><br><small>Mesa grande • 2 por folha</small></div>
+  <div class="opcao-print" data-formato="a4" onclick="escolherFormato(this,'a4')"><b>5. A4 - 21 x 29,7 cm</b><br><small>Entrada • 1 por folha</small></div>
   <label>Quantas cópias por folha?</label>
   <select id="qtdPrint"><option value="auto">Automático (enche a folha)</option><option value="1">Só 1</option><option value="4">4</option><option value="8">8</option><option value="20">20</option></select>
   <button class="btn" onclick="imprimirQR()">🖨️ IMPRIMIR AGORA</button>
@@ -285,11 +299,11 @@
 
 <script>
   let REPERTORIO = JSON.parse(localStorage.getItem('pedeai_repertorio_v3')||'{}');
-  let gorjeta=0, formatoPrint='mini';
+  let gorjeta=0, formatoPrint='mini', somEscolhido=localStorage.getItem('pedeai_som')||'ifood';
   let pedidos=JSON.parse(localStorage.getItem('pedeai_pedidos')||'[]');
   let cantores=JSON.parse(localStorage.getItem('pedeai_cantores')||'[{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}]');
   let config=JSON.parse(localStorage.getItem('pedeai_config')||'{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","link":"https://pedeai-andretaki.com","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}');
-  let ajusteFoto = JSON.parse(localStorage.getItem('pedeai_ajuste_foto')||'{"zoom":100,"x":0,"y":0,"modo":"cover"}');
+  let ajusteFoto = JSON.parse(localStorage.getItem('pedeai_ajuste_foto')||'{"zoom":85,"x":0,"y":0,"modo":"encher"}');
 
   function toast(m){ const t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
   function abrirMenu(){ document.getElementById('menuLateral').classList.add('aberto'); document.getElementById('menuOverlay').classList.add('aberto'); }
@@ -299,17 +313,27 @@
       document.getElementById('aba-'+a).classList.toggle('escondido',a!==aba);
       document.getElementById('aba'+a.charAt(0).toUpperCase()+a.slice(1)+'Btn').classList.toggle('ativo',a===aba);
     });
-    if(aba==='painel'){ atualizarPainel(); renderGerenciar(); }
+    if(aba==='painel'){ atualizarPainel(); renderGerenciar(); atualizarSomUI(); }
     if(aba==='cantores') renderCantores();
     window.scrollTo(0,0);
   }
   function abrirModal(id){ document.getElementById(id).classList.add('aberto'); if(id==='modalRepertorio') renderGerenciarModal(); if(id==='modalConfig') document.getElementById('previewFoto').src=config.foto; }
   function fecharModal(id){ document.getElementById(id).classList.remove('aberto'); }
   function aplicarAjusteNaFoto(){
-    const img=document.getElementById('fotoCantor');
-    img.style.objectFit = ajusteFoto.modo==='contain' ? 'contain' : 'cover';
+    const img=document.getElementById('fotoCantor'), bg=document.getElementById('fotoBg');
+    bg.src=config.foto;
+    if(ajusteFoto.modo==='encher'){
+      bg.style.display='block';
+      img.style.objectFit='contain';
+      img.style.background='transparent';
+    } else if(ajusteFoto.modo==='contain'){
+      bg.style.display='none';
+      img.style.objectFit='contain';
+    } else {
+      bg.style.display='none';
+      img.style.objectFit='cover';
+    }
     img.style.transform = `translate(${ajusteFoto.x}px, ${ajusteFoto.y}px) scale(${ajusteFoto.zoom/100})`;
-    const prev=document.getElementById('previewFoto'); if(prev){ prev.style.objectFit=img.style.objectFit; }
   }
   function aplicarConfig(){
     document.getElementById('nomeCantorTela').innerText=config.nome;
@@ -317,7 +341,6 @@
     document.getElementById('pixTexto').innerText=config.pix;
     document.getElementById('nomePixTexto').innerText=config.pixNome;
     document.getElementById('chavePix').innerText=config.pix;
-    document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(config.link);
     document.getElementById('cfgNome').value=config.nome; document.getElementById('cfgNomePix').value=config.pixNome;
     document.getElementById('cfgPix').value=config.pix; document.getElementById('cfgFoto').value=config.foto.startsWith('data:')?'':config.foto; document.getElementById('cfgLink').value=config.link;
     const prev=document.getElementById('previewFoto'); if(prev) prev.src=config.foto;
@@ -338,16 +361,15 @@
     config={nome:document.getElementById('cfgNome').value||'André Taki',pixNome:document.getElementById('cfgNomePix').value,pix:document.getElementById('cfgPix').value,foto:linkFoto||config.foto,link:document.getElementById('cfgLink').value};
     localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); fecharModal('modalConfig'); toast('Salvo! ✅');
   }
-  // EDITOR DE FOTO - ARRASTAR + ZOOM + POSIÇÃO
   let arrastando=false, startX=0, startY=0, baseX=0, baseY=0;
   function abrirEditorFoto(){
     document.getElementById('modalFoto').classList.add('aberto');
     document.getElementById('editorImg').src=config.foto;
+    document.getElementById('editorBg').src=config.foto;
     document.getElementById('sliderZoom').value=ajusteFoto.zoom;
     document.getElementById('sliderX').value=ajusteFoto.x;
     document.getElementById('sliderY').value=ajusteFoto.y;
-    document.getElementById('btnModoCover').classList.toggle('ativo', ajusteFoto.modo==='cover');
-    document.getElementById('btnModoContain').classList.toggle('ativo', ajusteFoto.modo==='contain');
+    atualizarBotoesModo();
     atualizarEditor();
     const preview=document.getElementById('editorPreview');
     preview.ontouchstart=preview.onmousedown=function(e){
@@ -356,13 +378,18 @@
     preview.ontouchmove=function(e){
       if(!arrastando) return; e.preventDefault();
       const p=e.touches?e.touches[0]:e;
-      ajusteFoto.x=Math.max(-100,Math.min(100, baseX+(p.clientX-startX)));
-      ajusteFoto.y=Math.max(-100,Math.min(100, baseY+(p.clientY-startY)));
+      ajusteFoto.x=Math.max(-150,Math.min(150, baseX+(p.clientX-startX)));
+      ajusteFoto.y=Math.max(-150,Math.min(150, baseY+(p.clientY-startY)));
       document.getElementById('sliderX').value=ajusteFoto.x; document.getElementById('sliderY').value=ajusteFoto.y;
       atualizarEditor();
     };
     preview.ontouchend=preview.onmouseup=function(){ arrastando=false; };
     preview.onmouseleave=function(){ arrastando=false; };
+  }
+  function atualizarBotoesModo(){
+    document.getElementById('btnModoCover').classList.toggle('ativo', ajusteFoto.modo==='cover');
+    document.getElementById('btnModoEncher').classList.toggle('ativo', ajusteFoto.modo==='encher');
+    document.getElementById('btnModoContain').classList.toggle('ativo', ajusteFoto.modo==='contain');
   }
   function atualizarEditor(){
     ajusteFoto.zoom=parseInt(document.getElementById('sliderZoom').value);
@@ -371,44 +398,76 @@
     document.getElementById('outZoom').innerText=ajusteFoto.zoom+'%';
     document.getElementById('outX').innerText=ajusteFoto.x;
     document.getElementById('outY').innerText=ajusteFoto.y;
-    const img=document.getElementById('editorImg');
-    img.style.objectFit = ajusteFoto.modo==='contain' ? 'contain' : 'cover';
+    const img=document.getElementById('editorImg'), bg=document.getElementById('editorBg');
+    if(ajusteFoto.modo==='encher'){ bg.style.display='block'; img.style.objectFit='contain'; }
+    else if(ajusteFoto.modo==='contain'){ bg.style.display='none'; img.style.objectFit='contain'; }
+    else { bg.style.display='none'; img.style.objectFit='cover'; }
     img.style.transform = `translate(${ajusteFoto.x}px, ${ajusteFoto.y}px) scale(${ajusteFoto.zoom/100})`;
   }
   function setModoFoto(modo){
     ajusteFoto.modo=modo;
-    document.getElementById('btnModoCover').classList.toggle('ativo', modo==='cover');
-    document.getElementById('btnModoContain').classList.toggle('ativo', modo==='contain');
-    if(modo==='contain'){ ajusteFoto.zoom=100; ajusteFoto.x=0; ajusteFoto.y=0; document.getElementById('sliderZoom').value=100; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; }
-    atualizarEditor();
-    toast(modo==='contain' ? 'Modo MOSTRAR INTEIRA: foto toda aparece! 📐' : 'Modo PREENCHER: sem faixa preta! 🖼️');
+    if(modo==='encher' && ajusteFoto.zoom>100){ ajusteFoto.zoom=85; document.getElementById('sliderZoom').value=85; }
+    atualizarBotoesModo(); atualizarEditor();
+    if(modo==='encher') toast('ENCHER SEM CORTAR: foto inteira + fundo embaçado! ✨');
+    else if(modo==='cover') toast('PREENCHER: enche o quadrado, pode cortar um pouco');
+    else toast('MOSTRAR INTEIRA: foto toda, com faixa preta');
   }
   function centralizarFoto(){ ajusteFoto.x=0; ajusteFoto.y=0; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; atualizarEditor(); toast('Centralizado! 🎯'); }
-  function resetarFoto(){ ajusteFoto={zoom:100,x:0,y:0,modo:'cover'}; document.getElementById('sliderZoom').value=100; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; document.getElementById('btnModoCover').classList.add('ativo'); document.getElementById('btnModoContain').classList.remove('ativo'); atualizarEditor(); }
+  function resetarFoto(){ ajusteFoto={zoom:85,x:0,y:0,modo:'encher'}; document.getElementById('sliderZoom').value=85; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; atualizarBotoesModo(); atualizarEditor(); }
   function salvarAjusteFoto(){
     localStorage.setItem('pedeai_ajuste_foto', JSON.stringify(ajusteFoto));
-    aplicarAjusteNaFoto(); fecharModal('modalFoto'); toast('Foto ajustada e salva! ✅ Ficou no quadrado!');
+    aplicarAjusteNaFoto(); fecharModal('modalFoto'); toast('Foto ajustada e salva! ✅');
   }
-  function tocarAlerta(){
-    if(!document.getElementById('somAtivo').checked) return;
+  // SOM IFOOD / 99 - BONITINHO DE NOVO!
+  function tocarNota(ctx, freq, inicio, duracao, volume, tipo){
+    const osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value=freq; osc.type=tipo||'triangle';
+    gain.gain.setValueAtTime(0.0001, inicio);
+    gain.gain.exponentialRampToValueAtTime(volume, inicio+0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, inicio+duracao);
+    osc.start(inicio); osc.stop(inicio+duracao+0.05);
+  }
+  function tocarAlerta(tipo){
+    if(!document.getElementById('somAtivo').checked && !tipo) return;
+    const escolha = tipo || somEscolhido;
+    const vol = (parseInt(document.getElementById('volumeSom')?.value||80)/100)*0.6;
     try{
       const ctx=new (window.AudioContext||window.webkitAudioContext)();
-      const agora=ctx.currentTime;
-      [880,1174,880,1174].forEach((freq,i)=>{
-        const osc=ctx.createOscillator(), gain=ctx.createGain();
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.frequency.value=freq; osc.type='sine';
-        gain.gain.setValueAtTime(0.0001, agora+i*0.25);
-        gain.gain.exponentialRampToValueAtTime(0.5, agora+i*0.25+0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, agora+i*0.25+0.22);
-        osc.start(agora+i*0.25); osc.stop(agora+i*0.25+0.25);
-      });
+      const t=ctx.currentTime;
+      if(escolha==='ifood'){
+        // iFood: plim - plim agudo e suave, igual delivery
+        tocarNota(ctx, 1318.5, t, 0.35, vol, 'sine');
+        tocarNota(ctx, 1567.9, t+0.22, 0.45, vol, 'sine');
+        tocarNota(ctx, 1318.5, t+0.22, 0.15, vol*0.3, 'sine');
+      } else if(escolha==='99'){
+        // 99: bi-bi duplo curtinho
+        tocarNota(ctx, 1046.5, t, 0.18, vol, 'triangle');
+        tocarNota(ctx, 1046.5, t+0.28, 0.18, vol, 'triangle');
+        tocarNota(ctx, 1567.9, t+0.56, 0.30, vol, 'triangle');
+      } else {
+        // Sino: sino de igreja
+        tocarNota(ctx, 2093, t, 0.8, vol*0.7, 'sine');
+        tocarNota(ctx, 1567.9, t+0.05, 0.8, vol*0.5, 'sine');
+        tocarNota(ctx, 1046.5, t+0.10, 0.8, vol*0.3, 'sine');
+      }
     }catch(e){}
-    if(document.getElementById('vibrarAtivo').checked && navigator.vibrate){ navigator.vibrate([200,100,200,100,400]); }
-    const alerta=document.getElementById('alertaNovo');
-    alerta.style.display='block'; setTimeout(()=>alerta.style.display='none',4000);
+    if(document.getElementById('vibrarAtivo').checked && navigator.vibrate){ navigator.vibrate([150,80,150]); }
+    if(!tipo){
+      const alerta=document.getElementById('alertaNovo');
+      alerta.style.display='block'; setTimeout(()=>alerta.style.display='none',4000);
+    }
   }
-  function testarSom(){ tocarAlerta(); toast('Ouviu? É esse som! 🔔'); }
+  function escolherSom(tipo){
+    somEscolhido=tipo; localStorage.setItem('pedeai_som', tipo); atualizarSomUI(); tocarAlerta(tipo);
+  }
+  function atualizarSomUI(){
+    ['ifood','99','sino'].forEach(s=>{
+      const el=document.getElementById('som-'+s); if(el) el.classList.toggle('ativo', s===somEscolhido);
+    });
+  }
+  function testarSom(tipo){ tocarAlerta(tipo); toast('Ouviu? Esse é o som '+tipo+'! 🔔'); }
+  function testarSomAtual(){ tocarAlerta(somEscolhido); toast('Esse é o som que vai tocar quando chegar pedido! 🔔'); }
   function escolherFormato(el, formato){
     document.querySelectorAll('.opcao-print').forEach(d=>d.classList.remove('ativo'));
     el.classList.add('ativo'); formatoPrint=formato;
@@ -521,7 +580,7 @@
   function usarCantor(i){ const c=cantores[i]; config.nome=c.nome; config.pix=c.pix; config.pixNome=c.pixNome; config.foto=c.foto; localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); trocarAba('cliente'); toast('Agora é '+c.nome+'! 🎤'); }
   function removerCantor(i){ cantores.splice(i,1); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); renderCantores(); }
   function exportarBackup(){
-    const dados={config,pedidos,cantores,REPERTORIO,ajusteFoto,data:new Date().toISOString()};
+    const dados={config,pedidos,cantores,REPERTORIO,ajusteFoto,somEscolhido,data:new Date().toISOString()};
     const blob=new Blob([JSON.stringify(dados,null,2)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='pedeai-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); toast('Backup baixado! 💾');
   }
@@ -531,13 +590,13 @@
     const reader=new FileReader(); reader.onload=function(){
       try{
         const d=JSON.parse(reader.result);
-        if(d.config) config=d.config; if(d.pedidos) pedidos=d.pedidos; if(d.cantores) cantores=d.cantores; if(d.REPERTORIO) REPERTORIO=d.REPERTORIO; if(d.ajusteFoto) ajusteFoto=d.ajusteFoto;
-        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_ajuste_foto',JSON.stringify(ajusteFoto));
+        if(d.config) config=d.config; if(d.pedidos) pedidos=d.pedidos; if(d.cantores) cantores=d.cantores; if(d.REPERTORIO) REPERTORIO=d.REPERTORIO; if(d.ajusteFoto) ajusteFoto=d.ajusteFoto; if(d.somEscolhido) somEscolhido=d.somEscolhido;
+        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_ajuste_foto',JSON.stringify(ajusteFoto)); localStorage.setItem('pedeai_som', somEscolhido);
         aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); fecharMenu(); toast('Backup restaurado! ✅');
       }catch(err){ toast('Arquivo de backup inválido'); }
     }; reader.readAsText(file);
   }
-  aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar();
+  aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); atualizarSomUI();
 </script>
 </body>
 </html>
