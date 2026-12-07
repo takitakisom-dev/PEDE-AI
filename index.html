@@ -3,977 +3,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEDE AÍ - André Taki</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<title>PEDE AÍ v16 - Pra Vender</title>
 <style>
-  :root{--gold:#C9A86A;--gold2:#E8D5A8;--black:#141311;--cream:#FAF7F1;--cream2:#F1EBDD;--muted:#8A857B;--green:#1FA855;--red:#E11D2E}
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,Arial,sans-serif}
-  body{background:#0E0D0B;display:flex;justify-content:center}
-  .app{width:100%;max-width:430px;background:linear-gradient(180deg,#FAF7F1 0%,#F1EBDD 100%);min-height:100vh;padding:0 0 40px;position:relative}
-  .topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0}
-  .badge{background:#141311;color:#fff;font-size:11px;font-weight:700;letter-spacing:.6px;padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:6px}
-  .badge i{width:7px;height:7px;background:#2ECC71;border-radius:50%;display:block;box-shadow:0 0 0 3px rgba(46,204,113,.25)}
-  .badge.offline{background:#E11D2E}
-  .icon-btn{border:1px solid #E5DDCC;background:#fff;padding:9px 13px;border-radius:999px;font-weight:700;cursor:pointer;font-size:16px}
-  .hero{padding:14px 16px 0;text-align:center}
-  .logo{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;letter-spacing:-1px;line-height:.95;color:#141311}
-  .logo span{background:linear-gradient(90deg,#C9A86A,#E8D5A8,#A68B4F);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .sub{font-size:13px;color:#8A857B;letter-spacing:.8px;text-transform:uppercase;font-weight:600;margin:6px 0 12px}
-  .tabs{display:flex;gap:8px;padding:0 16px;margin:4px 0 14px}
-  .tabs button{flex:1;padding:11px 6px;border:1px solid #E5DDCC;border-radius:999px;background:#fff;font-weight:700;font-size:13px;cursor:pointer}
-  .tabs button.ativo{background:#141311;color:#fff;border-color:#141311}
-  .foto-wrap{position:relative;margin:0 16px;height:270px;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 16px 32px rgba(0,0,0,.22);border:1px solid rgba(201,168,106,.6)}
-  .foto-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(20px) brightness(.6);transform:scale(1.2);display:none}
-  .foto{position:relative;width:100%;height:100%;display:block;transform-origin:center;z-index:2}
-  .btn-foto{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.95);border:1px solid #E5DDCC;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;z-index:5}
-  .btn-ajustar{position:absolute;left:10px;bottom:10px;background:#141311;color:#fff;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;z-index:5}
-  .nome{font-family:'Playfair Display',serif;font-size:34px;font-weight:900;text-align:center;margin:16px 0 2px;text-transform:uppercase}
-  .frase{text-align:center;font-size:13px;color:#8A857B;margin-bottom:14px}
-  .card{background:#fff;border:1px solid #EDE6D6;border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(20,19,17,.06);margin:0 16px 12px}
-  .card h2{font-family:'Playfair Display',serif;font-size:20px;text-align:center;margin-bottom:6px}
-  .card p{font-size:14px;color:#6B665E;text-align:center;margin-bottom:8px;line-height:1.5}
-  .agradecimento{font-weight:800;font-size:15px;line-height:1.4;text-align:center;color:#141311}
-  label{font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;display:block;margin:14px 0 6px;color:#141311}
-  input,select,textarea{width:100%;padding:13px 14px;border:1px solid #E5DDCC;border-radius:14px;font-size:15px;background:#FFFEFB;outline:none}
-  textarea{resize:none;height:70px}
-  input[type=range]{padding:0}
-  .gorjetas{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
-  .gorjetas button{padding:13px 6px;border:1px solid #E5DDCC;background:#fff;border-radius:14px;font-weight:800;cursor:pointer}
-  .gorjetas button.ativo{background:#141311;color:#fff}
-  .btn{width:100%;background:linear-gradient(135deg,#C9A86A,#E8D5A8);color:#141311;font-weight:900;font-size:15px;padding:15px;border:none;border-radius:999px;cursor:pointer;margin-top:8px;box-shadow:0 10px 20px rgba(201,168,106,.35)}
-  .btn:disabled{opacity:.6}
-  .btn-verde{background:linear-gradient(135deg,#1FA855,#2ECC71);color:#fff}
-  .btn-branco{background:#fff;border:1px solid #E5DDCC;color:#141311;box-shadow:none}
-  .btn-preto{background:#141311;color:#fff}
-  .btn-vermelho{background:#FFF1F1;border:1px solid #F5C6C6;color:#9B1C1C;box-shadow:none}
-  .pix-box{background:#FAF7F1;border:1px dashed #C9A86A;padding:12px;border-radius:14px;text-align:center;font-size:14px;margin:8px 0;word-break:break-all;font-weight:700}
-  .pedido{background:#fff;border:1px solid #EDE6D6;border-left:4px solid #C9A86A;border-radius:16px;padding:14px;margin-bottom:10px}
-  .pedido.tocado{opacity:.6;border-left-color:#1FA855}
-  .pedido.novo{animation:pisca 1s 3;border-left-color:#E11D2E}
-  @keyframes pisca{0%,100%{background:#fff}50%{background:#FFF4D6}}
-  .pedido .meta{font-size:12px;color:#8A857B}
-  .acoes{display:flex;gap:8px;margin-top:10px}
-  .acoes button{flex:1;padding:10px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer}
-  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 16px 12px}
-  .stat{background:#fff;border:1px solid #EDE6D6;border-radius:18px;padding:14px;text-align:center}
-  .stat b{font-size:22px;display:block;font-family:'Playfair Display',serif}
-  .stat span{font-size:11px;color:#8A857B;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
-  .footer{font-size:12px;color:#8A857B;margin-top:18px;text-align:center;line-height:1.6;padding:0 16px}
-  .escondido{display:none!important}
-  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#141311;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:999;display:none;max-width:90vw;text-align:center}
-  .alerta-novo{position:fixed;top:0;left:0;right:0;background:#E11D2E;color:#fff;text-align:center;padding:14px;font-weight:900;font-size:16px;z-index:999;display:none;cursor:pointer}
-  .alerta-novo button{margin-left:10px;background:#fff;color:#E11D2E;border:none;padding:6px 12px;border-radius:999px;font-weight:900;cursor:pointer}
-  .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:80}
-  .menu-overlay.aberto{display:block}
-  .menu-lateral{position:fixed;top:0;right:0;width:310px;max-width:88vw;height:100vh;background:#FAF7F1;z-index:90;padding:20px;overflow:auto;transform:translateX(100%);transition:.3s}
-  .menu-lateral.aberto{transform:translateX(0)}
-  .menu-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #EDE6D6;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;font-weight:700}
-  .menu-item span{font-size:12px;font-weight:500;color:#8A857B}
-  .menu-secao{font-size:11px;font-weight:900;color:#A68B4F;margin:20px 0 2px;letter-spacing:1px}
-  .pasta{border:1px solid #EDE6D6;border-radius:16px;margin-bottom:8px;overflow:hidden;background:#fff}
-  .pasta-topo{display:flex;justify-content:space-between;align-items:center;padding:14px;cursor:pointer}
-  .pasta-topo small{background:#141311;color:#fff;padding:4px 9px;border-radius:999px;font-size:11px}
-  .pasta-musicas{display:none;padding:0 12px 12px}
-  .pasta-musicas.aberta{display:block}
-  .musica-item{display:flex;justify-content:space-between;align-items:center;padding:11px;border-bottom:1px solid #F1EBDD;gap:6px}
-  .musica-item button{border:none;padding:7px 12px;border-radius:999px;font-weight:800;cursor:pointer;background:#141311;color:#fff;font-size:12px}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:100}
-  .modal.aberto{display:flex}
-  .modal-box{background:#FAF7F1;width:100%;max-width:430px;border-radius:26px 26px 0 0;padding:20px;max-height:92vh;overflow:auto}
-  .switch{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #EDE6D6;padding:13px;border-radius:16px;margin-bottom:8px}
-  .switch input{width:50px;height:26px;accent-color:#C9A86A}
-  .gerenciar-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #F1EBDD}
-  .gerenciar-item button{padding:6px 10px;border-radius:999px;border:1px solid #E11D2E;background:#fff;color:#E11D2E;font-weight:700;cursor:pointer}
-  .opcao-print{border:1px solid #EDE6D6;border-radius:16px;padding:13px;margin-bottom:10px;cursor:pointer;background:#fff}
-  .opcao-print.ativo{border-color:#C9A86A;background:#FFF8E6}
-  .grade-escolha{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:8px 0}
-  .grade-escolha button{padding:11px 4px;border:1px solid #E5DDCC;border-radius:12px;background:#fff;font-weight:800;cursor:pointer;font-size:13px}
-  .grade-escolha button.ativo{background:#141311;color:#fff}
-  .preview-grade{border:1px dashed #C9A86A;border-radius:12px;padding:10px;background:#fff;margin-top:8px;text-align:center;font-size:12px;color:#6B665E}
-  .preview-grade .mini-grid{display:grid;gap:4px;margin:8px auto;max-width:180px}
-  .preview-grade .mini-grid div{background:#FAF7F1;border:1px solid #C9A86A;border-radius:4px;height:22px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700}
-  .editor-preview{width:100%;height:270px;border:1px solid #C9A86A;border-radius:20px;overflow:hidden;background:#000;position:relative;touch-action:none}
-  .editor-preview .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(20px) brightness(.6);transform:scale(1.2)}
-  .editor-preview img.principal{position:relative;width:100%;height:100%;object-fit:cover;transform-origin:center;pointer-events:none;z-index:2}
-  .editor-grade{position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(to right,transparent 33%,rgba(255,255,255,.25) 33%,rgba(255,255,255,.25) 34%,transparent 34%,transparent 66%,rgba(255,255,255,.25) 66%,rgba(255,255,255,.25) 67%,transparent 67%),linear-gradient(to bottom,transparent 33%,rgba(255,255,255,.25) 33%,rgba(255,255,255,.25) 34%,transparent 34%,transparent 66%,rgba(255,255,255,.25) 66%,rgba(255,255,255,.25) 67%,transparent 67%)}
-  .botoes-ajuste{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-  .botoes-ajuste button{padding:11px;border:1px solid #E5DDCC;border-radius:14px;background:#fff;font-weight:700;cursor:pointer;font-size:13px}
-  .botoes-ajuste button.ativo{background:#141311;color:#fff}
-  .slider-linha{display:flex;align-items:center;gap:8px;margin:8px 0}
-  .slider-linha span{font-size:12px;font-weight:700;width:70px}
-  .slider-linha output{font-size:12px;font-weight:700;width:45px;text-align:right}
-  .som-opcao{border:1px solid #EDE6D6;border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
-  .som-opcao.ativo{border-color:#C9A86A;background:#FFF8E6;box-shadow:0 0 0 3px rgba(201,168,106,.15)}
-  .som-opcao.tocando{border-color:#1FA855;background:#EAFBF0}
-  .ritmo{font-family:monospace;font-weight:800;background:#141311;color:#C9A86A;padding:6px 10px;border-radius:8px;display:inline-block;margin-top:4px;font-size:13px;letter-spacing:1px}
-  .badge-premium{display:inline-block;background:#141311;color:#C9A86A;font-size:10px;letter-spacing:1.2px;padding:5px 10px;border-radius:999px;font-weight:800;margin-bottom:8px}
-  .sala-box{background:#141311;color:#fff;border-radius:16px;padding:14px;margin:0 16px 12px;text-align:center}
-  .sala-box b{font-size:22px;letter-spacing:3px;color:#C9A86A}
-  .status-envio{font-size:12px;font-weight:700;text-align:center;margin-top:8px;min-height:18px}
-  .status-envio.ok{color:#1FA855}
-  .status-envio.tentando{color:#A68B4F}
-  .status-envio.erro{color:#E11D2E}
-  .conexao-box{border-radius:14px;padding:12px;text-align:center;font-weight:800;font-size:13px;margin-bottom:10px}
-  .conexao-box.on{background:#EAFBF0;border:1px solid #1FA855;color:#1FA855}
-  .conexao-box.off{background:#FFF4D6;border:1px solid #C9A86A;color:#8A6D1A}
-  .conexao-box.erro{background:#FFF1F1;border:1px solid #E11D2E;color:#E11D2E}
-  body.modo-cliente .so-cantor{display:none!important}
-  body.modo-cliente .topbar{justify-content:center}
-  body.modo-cliente .tabs{display:none!important}
-  body.modo-cliente .sala-box{display:none!important}
-  body.modo-cliente .btn-foto, body.modo-cliente .btn-ajustar{display:none!important}
-  body.modo-cliente .menu-lateral, body.modo-cliente .menu-overlay, body.modo-cliente .modal{display:none!important}
+*{box-sizing:border-box} body{font-family:system-ui;background:#0f0f1a;color:#fff;margin:0;padding:16px}
+.card{background:#1e1e2e;border-radius:16px;padding:16px;margin:12px 0}
+input,select,button{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px}
+button{background:#ff2d55;color:#fff;font-weight:800;cursor:pointer}
+button.green{background:#25D366} button.gold{background:#FFD700;color:#000}
+.song{display:flex;justify-content:space-between;align-items:center;background:#2a2a3d;padding:10px;border-radius:10px;margin:6px 0}
+.del{background:#ff2d55;width:40px;padding:8px}
+.badge{background:#FFD700;color:#000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<div class="alerta-novo so-cantor" id="alertaNovo" onclick="irParaPainel()">🔔 NOVO PEDIDO! CLICA PRA VER! <button onclick="event.stopPropagation();pararSom()">⏹ PARAR SOM</button></div>
-<div class="app">
-  <div class="topbar">
-    <span class="badge" id="badgeStatus"><i></i> <span id="statusTexto">AO VIVO</span> <span class="so-cantor">• <span id="statusNuvem">● LIGAÇÃO DIRETA</span></span></span>
-    <div class="so-cantor" style="display:flex;gap:6px">
-      <button class="icon-btn" onclick="abrirModal('modalConfig')">⚙️</button>
-      <button class="icon-btn" onclick="abrirMenu()">☰ MENU</button>
-    </div>
-  </div>
-  <div class="hero">
-    <span class="badge-premium">✦ MÚSICA AO VIVO • CARAGUATATUBA ✦</span>
-    <div class="logo">PEDE <span>AÍ</span> 🎤</div>
-    <div class="sub">Pede uma música para o cantor</div>
-  </div>
+<h1>🎤 PEDE AÍ <span class="badge">v16 PRA VENDER</span></h1>
+<p>By Taki Artesanal • Crie seu PEDE AÍ em 2 minutos!</p>
 
-  <!-- CONEXÃO - APARECE NOS 2 CELULARES -->
-  <div style="padding:0 16px 12px">
-    <div id="boxConexao" class="conexao-box off">🟡 Procurando cantor... Deixa o painel do cantor aberto!</div>
-    <div id="boxConexaoCliente" class="conexao-box off" style="display:none">🟡 Conectando com o cantor...</div>
-  </div>
-
-  <div class="sala-box so-cantor">
-    <small>SUA SALA - Cliente e cantor usam o MESMO código!</small>
-    <b id="codigoSalaTela">TAKI123</b>
-    <small>Cliente conecta DIRETO no seu celular, sem servidor!</small>
-    <div style="display:flex;gap:8px;margin-top:10px">
-      <input id="inputSala" value="TAKI123" style="flex:1;text-align:center;font-weight:900;letter-spacing:2px;text-transform:uppercase;background:#fff;color:#141311;border:none" placeholder="TAKI123">
-      <button onclick="trocarSala()" style="padding:10px 14px;border-radius:12px;border:none;background:#C9A86A;font-weight:900;cursor:pointer">ENTRAR</button>
-    </div>
-    <div style="margin-top:10px;display:flex;gap:8px">
-      <button onclick="copiarLinkCliente()" style="flex:1;padding:10px;border-radius:12px;border:none;background:#fff;color:#141311;font-weight:800;cursor:pointer">🔗 COPIAR LINK DO CLIENTE</button>
-      <button onclick="abrirModal('modalPrint')" style="flex:1;padding:10px;border-radius:12px;border:none;background:#fff;color:#141311;font-weight:800;cursor:pointer">🖨️ IMPRIMIR QR</button>
-    </div>
-    <p style="font-size:11px;color:#DDD;margin-top:8px">⚠️ IMPORTANTE: deixa MEU PAINEL aberto no seu celular durante o show. O cliente só consegue enviar se você estiver online!</p>
-  </div>
-
-  <div class="tabs so-cantor">
-    <button id="abaClienteBtn" class="ativo" onclick="trocarAba('cliente')">👥 CLIENTE</button>
-    <button id="abaPainelBtn" onclick="trocarAba('painel')">🎤 MEU PAINEL <span id="badgePedidos" style="display:none;background:#E11D2E;color:#fff;padding:2px 7px;border-radius:999px;font-size:11px">0</span></button>
-    <button id="abaCantoresBtn" onclick="trocarAba('cantores')">⭐ CANTORES</button>
-  </div>
-
-  <div id="aba-cliente">
-    <div class="foto-wrap">
-      <img id="fotoBg" class="foto-bg" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80">
-      <img id="fotoCantor" class="foto" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80" alt="Cantor">
-      <button class="btn-ajustar so-cantor" onclick="abrirEditorFoto()">✂️ AJUSTAR FOTO</button>
-      <button class="btn-foto so-cantor" onclick="document.getElementById('inputFoto').click()">📸 TROCAR FOTO</button>
-      <input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="trocarFoto(event)">
-    </div>
-    <div class="nome" id="nomeCantorTela">ANDRÉ TAKI</div>
-    <div class="frase">Escolha sua música abaixo 👇</div>
-    <div class="card" style="text-align:center;background:linear-gradient(135deg,#141311,#2A2823);border:none">
-      <p class="agradecimento" style="margin:0;color:#FAF7F1">OBRIGADO POR APOIAR UM ARTISTA 🙏🏻<br><span style="color:#C9A86A">DEUS ABENÇOE 🙏</span></p>
-    </div>
-    <div class="card">
-      <h2>🎵 Pedir uma música</h2>
-      <label>Seu nome</label><input id="nomeCliente" placeholder="Ex: Maria da mesa 5">
-      <label>Mesa</label><input id="mesaCliente" placeholder="Ex: Mesa 5">
-      <label>Busca rápida</label><input id="buscaMusica" placeholder="Digite: Caetano, Adriana..." oninput="filtrarRepertorio(this.value)">
-      <div id="repertorio"></div>
-      <p id="avisoRepertorio" style="font-size:12px;color:#1FA855;font-weight:700;display:none">✅ Repertório atualizado agora!</p>
-      <label>Música escolhida</label><input id="musica" placeholder="Vai aparecer aqui quando você clicar" readonly style="background:#FAF7F1;font-weight:700">
-      <label>Recado pro cantor</label><textarea id="recado" placeholder="Ex: Toca pra minha esposa!"></textarea>
-      <label>Caixinha / Gorjeta</label>
-      <div class="gorjetas">
-        <button onclick="escolherGorjeta(this,2)">R$ 2</button>
-        <button onclick="escolherGorjeta(this,5)">R$ 5</button>
-        <button onclick="escolherGorjeta(this,10)">R$ 10</button>
-        <button onclick="escolherGorjeta(this,20)">R$ 20</button>
-      </div>
-      <label>Outro valor</label><input id="valorOutro" type="number" placeholder="Ex: 15">
-      <label>Como quer pagar a caixinha?</label>
-      <select id="formaPagamento"><option>PIX</option><option>Dinheiro</option><option>Cartão de Crédito</option></select>
-      <button class="btn" id="btnEnviar" onclick="enviarPedido()">ENVIAR PEDIDO 🎤</button>
-      <div id="statusEnvio" class="status-envio"></div>
-      <div id="msgEnviado" class="escondido" style="text-align:center;margin-top:10px;font-weight:800;color:#1FA855">Pedido enviado! Chegou no celular do cantor! 🙏</div>
-    </div>
-    <div class="card">
-      <h2>💛 Apoiar com PIX</h2>
-      <p>Chave PIX: <b id="pixTexto" style="color:#141311">30499462882</b><br><span id="nomePixTexto">André Furtado Silva</span></p>
-      <div class="pix-box" id="chavePix">30499462882</div>
-      <button class="btn btn-verde" onclick="copiarPix()">COPIAR CHAVE PIX</button>
-    </div>
-  </div>
-
-  <div id="aba-painel" class="escondido so-cantor">
-    <div class="stats">
-      <div class="stat"><b id="statPedidos">0</b><span>Pedidos hoje</span></div>
-      <div class="stat"><b id="statCaixinha">R$ 0</b><span>Caixinha</span></div>
-      <div class="stat"><b id="statTocadas">0</b><span>Tocadas</span></div>
-    </div>
-    <div class="card" style="background:#EAFBF0;border-color:#1FA855">
-      <h2>📱 Ligação Direta - Sem Servidor!</h2>
-      <p>Cliente conecta direto no seu celular. Sem servidor pra travar!</p>
-      <p style="font-size:12px"><b>Sala:</b> <span id="salaPainel">TAKI123</span> • <span id="ultimaSync">Aguardando cliente...</span></p>
-      <div style="display:flex;gap:8px">
-        <button class="btn btn-preto" style="flex:1" onclick="iniciarCantor()">📶 LIGAR RECEPÇÃO</button>
-        <button class="btn btn-branco" style="flex:1" onclick="testarSomAtual()">🔔 TESTAR SOM</button>
-      </div>
-      <p id="testeConexao" style="font-size:12px;font-weight:700;margin-top:8px"></p>
-      <p style="font-size:12px;margin-top:6px">1. Clica em LIGAR RECEPÇÃO<br>2. Deixa essa tela aberta<br>3. Cliente escaneia o QR e pede - chega na hora!</p>
-    </div>
-    <div class="switch"><span>🔔 Som de música</span><input type="checkbox" id="somAtivo" checked></div>
-    <div class="switch"><span>📳 Vibrar quando chegar pedido</span><input type="checkbox" id="vibrarAtivo" checked></div>
-    <div class="switch"><span>🎤 Aceitando pedidos agora</span><input type="checkbox" id="aceitando" checked onchange="atualizarStatus()"></div>
-    <div class="card">
-      <h2>🔔🥁🎸 Som do jeito que você cantou!</h2>
-      <p>Sem alarme! Agora é música: <b>Tamtaranana Tam Tam!</b></p>
-      <div class="som-opcao ativo" id="som-tamtaranana" onclick="escolherSom('tamtaranana')">
-        <span><b>🔔🥁🎸 Tamtaranana Tam Tam</b><br><small>Sinos + Bateria + Violão</small><br><span class="ritmo">TAM - ta - ra - na - na - na - TAM - TAM!</span></span>
-        <button style="padding:8px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer;flex-shrink:0" onclick="event.stopPropagation();testarSom('tamtaranana')">▶️ Ouvir</button>
-      </div>
-      <div class="som-opcao" id="som-solmaior" onclick="escolherSom('solmaior')">
-        <span><b>🎸 Só Violão - SOL MAIOR</b><br><small>Só violão, acorde Sol Maior</small><br><span class="ritmo">G • SOL MAIOR • G - B - D</span></span>
-        <button style="padding:8px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer;flex-shrink:0" onclick="event.stopPropagation();testarSom('solmaior')">▶️ Ouvir</button>
-      </div>
-      <label>Volume</label>
-      <input type="range" id="volumeSom" min="20" max="100" value="90" oninput="document.getElementById('outVol').innerText=this.value+'%'">
-      <div style="text-align:right;font-size:12px;font-weight:700"><span id="outVol">90%</span></div>
-      <div style="display:flex;gap:8px">
-        <button class="btn btn-preto" style="flex:2" onclick="testarSomAtual()">▶️ TESTAR O SOM</button>
-        <button class="btn btn-vermelho" style="flex:1" onclick="pararSom()">⏹ PARAR</button>
-      </div>
-      <button class="btn btn-branco" onclick="desbloquearSom()">🔓 LIBERAR SOM NO CELULAR (clica 1x antes do show)</button>
-    </div>
-    <div style="display:flex;gap:8px;margin:0 16px 12px">
-      <button class="btn btn-branco" style="margin:0" onclick="limparTocadas()">🧹 Limpar tocadas</button>
-      <button class="btn btn-branco" style="margin:0" onclick="abrirMenu()">☰ ABRIR MENU</button>
-    </div>
-    <h3 style="margin:0 16px 10px">Fila de pedidos (<span id="totalPedidos">0</span>)</h3>
-    <div id="listaPedidos" style="padding:0 16px"></div>
-    <div class="card">
-      <h2>🎵 Gerenciar meu repertório</h2>
-      <p style="font-size:12px">Quando você mudar aqui, atualiza na hora no celular do cliente que estiver conectado!</p>
-      <div id="gerenciarRepertorio"></div>
-      <button class="btn btn-vermelho" onclick="limparRepertorio()">🗑 LIMPAR TUDO E COMEÇAR DO ZERO</button>
-      <button class="btn" onclick="abrirModal('modalRepertorio')">➕ ADICIONAR MÚSICA</button>
-    </div>
-  </div>
-
-  <div id="aba-cantores" class="escondido so-cantor">
-    <div class="card"><h2>⭐ Cantores do PEDE AÍ</h2><div id="listaCantores"></div></div>
-    <div class="card"><h2>➕ Cadastrar novo cantor</h2>
-      <label>Nome artístico</label><input id="novoNome" placeholder="Ex: Bruno Viola">
-      <label>Nome completo (PIX)</label><input id="novoNomePix" placeholder="Ex: Bruno da Silva">
-      <label>Chave PIX</label><input id="novoPix" placeholder="Ex: 11999999999">
-      <button class="btn" onclick="cadastrarCantor()">CADASTRAR CANTOR</button>
-    </div>
-  </div>
-  <div class="footer">PEDE AÍ • Sistema premium para artistas<br>OBRIGADO POR APOIAR UM ARTISTA 🙏🏻 DEUS ABENÇOE 🙏<br><span class="so-cantor" id="footerSala">Sala: TAKI123</span></div>
+<!-- TELA INICIAL -->
+<div id="home" class="card">
+  <h2>O que você quer fazer?</h2>
+  <button onclick="show('criar')">✨ CRIAR MEU PEDE AÍ - Sou Cantor</button>
+  <button class="green" onclick="show('cliente')">🎵 SOU CLIENTE - Pedir Música</button>
+  <button class="gold" onclick="show('mestre')">👑 SOU MESTRE - André / PEDE AÍ</button>
+  <button onclick="show('painel')">🎸 MEU PAINEL - Já tenho conta</button>
 </div>
 
-<div class="menu-overlay so-cantor" id="menuOverlay" onclick="fecharMenu()"></div>
-<div class="menu-lateral so-cantor" id="menuLateral">
-  <h2 style="font-family:'Playfair Display',serif;font-size:26px">☰ MENU - SÓ CANTOR</h2><small style="color:#8A857B">André Taki • PEDE AÍ Premium</small>
-  <button class="btn btn-branco" onclick="fecharMenu()">✖ FECHAR MENU</button>
-  <div class="menu-secao">🎤 MEU SHOW</div>
-  <div class="menu-item" onclick="trocarAba('painel');fecharMenu()">🎤 Meu Painel <span>Ver pedidos →</span></div>
-  <div class="menu-item" onclick="abrirModal('modalConfig');fecharMenu()">⚙️ Configurar Cantor <span>Nome, foto, PIX →</span></div>
-  <div class="menu-item" onclick="abrirEditorFoto();fecharMenu()">✂️ Ajustar Foto <span>Caber no quadrado →</span></div>
-  <div class="menu-item" onclick="abrirModal('modalRepertorio');fecharMenu()">🎵 Meu Repertório <span>Adicionar música →</span></div>
-  <div class="menu-item" onclick="trocarAba('cantores');fecharMenu()">⭐ Cantores <span>Quem usa o sistema →</span></div>
-  <div class="menu-secao">🖨️ IMPRIMIR QR CODE</div>
-  <div class="menu-item" onclick="abrirModal('modalPrint');fecharMenu()">🖨️ Imprimir QR Code <span>Grade por folha A4 →</span></div>
-  <div class="menu-secao">💾 BACKUP E DADOS</div>
-  <div class="menu-item" onclick="exportarBackup()">📥 Exportar Backup <span>Baixar tudo</span></div>
-  <div class="menu-item" onclick="document.getElementById('inputBackup').click()">📤 Importar Backup <span>Restaurar</span></div>
-  <div class="menu-item" onclick="copiarBackup()">📋 Copiar Backup <span>Colar no WhatsApp</span></div>
-  <div class="menu-item" onclick="limparTudo()">🗑 Limpar Pedidos <span>Zerar fila</span></div>
-  <div class="menu-secao">🔗 COMPARTILHAR</div>
-  <div class="menu-item" onclick="copiarLinkCliente()">🔗 Copiar Link DO CLIENTE <span>Trava no cliente</span></div>
-  <div class="menu-item" onclick="copiarPix()">💛 Copiar PIX <span>30499462882</span></div>
-  <div class="menu-secao">ℹ️ SISTEMA</div>
-  <div class="menu-item">Versão <span>v15.0 - Ligação Direta</span></div>
-  <input type="file" id="inputBackup" accept=".json" style="display:none" onchange="importarBackup(event)">
+<!-- CRIAR CONTA -->
+<div id="criar" class="card hidden">
+  <h2>✨ Criar Meu PEDE AÍ</h2>
+  <input id="c_nome" placeholder="Nome artístico Ex: Bruno Viola">
+  <input id="c_sala" placeholder="Sua Sala Ex: BRUNO123 (sem espaço)">
+  <input id="c_pix" placeholder="Seu PIX">
+  <input id="c_wpp" placeholder="Seu WhatsApp Ex: 5511999999999">
+  <input id="c_foto" placeholder="Link da sua foto (ou deixa vazio)">
+  <label>Plano:</label>
+  <select id="c_plano">
+    <option value="basico">BÁSICO R$ 97 - Eu crio meu repertório</option>
+    <option value="premium">PREMIUM R$ 147 - Com Repertório do PEDE AÍ já pronto!</option>
+  </select>
+  <label><input type="checkbox" id="c_auto" checked style="width:auto"> ✅ Atualização automática do PEDE AÍ LIGADA</label>
+  <button onclick="criarConta()">CRIAR MEU PEDE AÍ 🚀</button>
+  <p id="criar_msg"></p>
+  <button onclick="show('home')">Voltar</button>
 </div>
 
-<div class="modal so-cantor" id="modalConfig"><div class="modal-box">
-  <h2 style="font-family:'Playfair Display',serif">⚙️ Configurar meu PEDE AÍ</h2>
-  <label>Código da sala</label><input id="cfgSala" value="TAKI123" style="text-transform:uppercase;font-weight:900;letter-spacing:2px;text-align:center">
-  <label>Nome artístico</label><input id="cfgNome" value="André Taki">
-  <label>Nome completo (PIX)</label><input id="cfgNomePix" value="André Furtado Silva">
-  <label>Chave PIX</label><input id="cfgPix" value="30499462882">
-  <label>📸 Sua foto - aparece no cliente também!</label>
-  <p style="font-size:12px;color:#6B665E;text-align:center">Escolhe a foto da galeria aqui embaixo. Ela vai direto pro celular do cliente, sem precisar de link! Quem comprar o sistema coloca a foto dele e passa confiança!</p>
-  <button class="btn btn-branco" onclick="document.getElementById('inputFoto2').click()">📸 ESCOLHER FOTO DA GALERIA</button>
-  <input type="file" id="inputFoto2" accept="image/*" style="display:none" onchange="trocarFoto(event)">
-  <button class="btn" onclick="fecharModal('modalConfig');abrirEditorFoto()">✂️ AJUSTAR FOTO NO QUADRADO</button>
-  <div style="text-align:center;margin:10px 0"><img id="previewFoto" style="width:120px;height:120px;object-fit:cover;border-radius:16px;border:2px solid #C9A86A" src=""></div>
-  <label>Ou colar link da foto (opcional)</label><input id="cfgFoto" placeholder="Cole o link aqui se quiser">
-  <label>Seu link público</label><input id="cfgLink" value="https://pedeai-andretaki.com">
-  <button class="btn" onclick="salvarConfig()">SALVAR TUDO ✅</button>
-  <button class="btn btn-branco" onclick="fecharModal('modalConfig')">FECHAR</button>
-</div></div>
+<!-- CLIENTE -->
+<div id="cliente" class="card hidden">
+  <h2>🎵 Pedir Música</h2>
+  <input id="cl_sala" placeholder="Digite a Sala do cantor Ex: TAKI123">
+  <button onclick="carregarCliente()">VER REPERTÓRIO</button>
+  <div id="cl_lista"></div>
+  <div id="cl_pedir" class="hidden">
+    <input id="cl_nome" placeholder="Seu nome">
+    <input id="cl_mesa" placeholder="Mesa Ex: Mesa 5">
+    <button class="green" onclick="enviarPedido()">ENVIAR PEDIDO 🎤</button>
+  </div>
+  <p id="cl_msg"></p>
+  <button onclick="show('home')">Voltar</button>
+</div>
 
-<div class="modal so-cantor" id="modalFoto"><div class="modal-box">
-  <h2 style="font-family:'Playfair Display',serif">✂️ Ajustar foto no quadrado</h2>
-  <p style="font-size:13px;color:#6B665E;text-align:center">Zoom de 10% até 200% • Use ENCHER SEM CORTAR pra foto inteira caber!</p>
-  <div class="editor-preview" id="editorPreview">
-    <img class="bg" id="editorBg" src="">
-    <img class="principal" id="editorImg" src="">
-    <div class="editor-grade"></div>
-  </div>
-  <p style="font-size:12px;color:#8A857B;text-align:center;margin-top:6px">👆 Arraste a foto com o dedo pra posicionar</p>
-  <div class="botoes-ajuste">
-    <button id="btnModoCover" onclick="setModoFoto('cover')">🖼️ PREENCHER<br><small>Enche, pode cortar</small></button>
-    <button id="btnModoEncher" class="ativo" onclick="setModoFoto('encher')">✨ ENCHER SEM CORTAR<br><small>Foto inteira + fundo embaçado</small></button>
-    <button id="btnModoContain" onclick="setModoFoto('contain')">📐 MOSTRAR INTEIRA<br><small>Com faixa preta</small></button>
-    <button onclick="centralizarFoto()">🎯 CENTRALIZAR<br><small>Rosto no meio</small></button>
-  </div>
-  <div class="slider-linha"><span>🔍 Zoom</span><input type="range" id="sliderZoom" min="10" max="200" value="85" oninput="atualizarEditor()"><output id="outZoom">85%</output></div>
-  <div class="slider-linha"><span>⬅️➡️ Lados</span><input type="range" id="sliderX" min="-150" max="150" value="0" oninput="atualizarEditor()"><output id="outX">0</output></div>
-  <div class="slider-linha"><span>⬆️⬇️ Cima/Baixo</span><input type="range" id="sliderY" min="-150" max="150" value="0" oninput="atualizarEditor()"><output id="outY">0</output></div>
-  <div style="display:flex;gap:8px">
-    <button class="btn btn-branco" style="flex:1" onclick="resetarFoto()">↩️ Voltar ao normal</button>
-    <button class="btn btn-branco" style="flex:1" onclick="document.getElementById('inputFoto3').click()">📸 Outra foto</button>
-    <input type="file" id="inputFoto3" accept="image/*" style="display:none" onchange="trocarFoto(event)">
-  </div>
-  <button class="btn" onclick="salvarAjusteFoto()">✅ SALVAR AJUSTE</button>
-  <button class="btn btn-branco" onclick="fecharModal('modalFoto')">FECHAR SEM SALVAR</button>
-</div></div>
+<!-- PAINEL CANTOR -->
+<div id="painel" class="card hidden">
+  <h2>🎸 Meu Painel</h2>
+  <input id="p_sala" placeholder="Sua Sala Ex: TAKI123">
+  <button onclick="carregarPainel()">ABRIR MEU PAINEL</button>
+  <div id="p_info"></div>
+  <h3>🔔 Pedidos que chegaram:</h3>
+  <div id="p_pedidos"></div>
+  <h3>🎵 Meu Repertório <span class="badge">Auto + 🗑️</span></h3>
+  <input id="p_nova" placeholder="Nova música Ex: Evidências - Chitãozinho">
+  <button onclick="addMinhaMusica()">+ ADICIONAR MINHA MÚSICA</button>
+  <div id="p_repertorio"></div>
+  <button onclick="show('home')">Voltar</button>
+</div>
 
-<div class="modal so-cantor" id="modalRepertorio"><div class="modal-box">
-  <h2 style="font-family:'Playfair Display',serif">🎵 Adicionar música</h2>
-  <p style="font-size:12px;color:#1FA855;font-weight:700;text-align:center">✅ Ao salvar aqui, atualiza na hora no cliente conectado!</p>
-  <label>Artista (pastinha)</label><input id="novoArtista" placeholder="Ex: Caetano Veloso">
-  <label>Música</label><input id="novaMusica" placeholder="Ex: Sozinho">
-  <button class="btn" onclick="adicionarMusica()">ADICIONAR MÚSICA ➕</button>
-  <div style="margin-top:16px"><h3 style="font-size:15px">Minhas músicas (clique no 🗑 pra excluir):</h3><div id="listaGerenciarModal"></div></div>
-  <button class="btn btn-branco" onclick="fecharModal('modalRepertorio')">FECHAR</button>
-</div></div>
-
-<div class="modal so-cantor" id="modalPrint"><div class="modal-box">
-  <h2 style="font-family:'Playfair Display',serif">🖨️ Imprimir QR Code - SÓ PRO CLIENTE!</h2>
-  <p style="font-size:13px;color:#6B665E;text-align:center">Esse QR já vem TRAVADO no modo cliente!</p>
-  <div style="background:#EAFBF0;border:1px solid #1FA855;border-radius:12px;padding:10px;text-align:center;font-size:12px;margin-bottom:10px"><b>✅ QR do cliente:</b> <span id="linkClientePreview">...</span></div>
-  <label>1. Tamanho do cartão</label>
-  <div class="opcao-print ativo" data-formato="mini" onclick="escolherFormato(this,'mini')"><b>1. Pequenininho - 10 x 15 cm</b><br><small>3x5 - o que você usa na mesa</small></div>
-  <div class="opcao-print" data-formato="a6" onclick="escolherFormato(this,'a6')"><b>2. A6 - 10,5 x 14,8 cm</b><br><small>Mesa normal</small></div>
-  <div class="opcao-print" data-formato="dl" onclick="escolherFormato(this,'dl')"><b>3. DL - 9,9 x 21 cm</b><br><small>Balcão / caixa</small></div>
-  <div class="opcao-print" data-formato="a5" onclick="escolherFormato(this,'a5')"><b>4. A5 - 14,8 x 21 cm</b><br><small>Mesa grande</small></div>
-  <div class="opcao-print" data-formato="a4" onclick="escolherFormato(this,'a4')"><b>5. A4 - 21 x 29,7 cm</b><br><small>Entrada - 1 por folha</small></div>
-  <label>2. Quantos por folha A4? (grade)</label>
-  <div class="grade-escolha" id="gradeEscolha">
-    <button onclick="escolherGrade(this,1)">1<br><small>1 folha</small></button>
-    <button onclick="escolherGrade(this,2)">2<br><small>lado a lado</small></button>
-    <button class="ativo" onclick="escolherGrade(this,4)">4<br><small>2x2</small></button>
-    <button onclick="escolherGrade(this,6)">6<br><small>2x3</small></button>
-    <button onclick="escolherGrade(this,8)">8<br><small>2x4</small></button>
-    <button onclick="escolherGrade(this,10)">10<br><small>2x5</small></button>
-    <button onclick="escolherGrade(this,12)">12<br><small>3x4</small></button>
-    <button onclick="escolherGrade(this,20)">20<br><small>4x5</small></button>
-  </div>
-  <div class="preview-grade" id="previewGrade">
-    <b>Prévia da folha A4:</b>
-    <div class="mini-grid" id="miniGrid" style="grid-template-columns:1fr 1fr"></div>
-    <span id="textoGrade">4 cartões por folha A4 - 2 do lado, 2 embaixo - 1 folha só!</span>
-  </div>
-  <label>3. Quantas folhas A4 quer imprimir?</label>
-  <select id="qtdFolhas"><option value="1">1 folha</option><option value="2">2 folhas</option><option value="5">5 folhas</option><option value="10">10 folhas</option></select>
-  <button class="btn" onclick="imprimirQR()">🖨️ IMPRIMIR QR DO CLIENTE AGORA!</button>
-  <button class="btn btn-branco" onclick="fecharModal('modalPrint')">FECHAR</button>
-</div></div>
-
-<div class="toast" id="toast"></div>
+<!-- MESTRE -->
+<div id="mestre" class="card hidden">
+  <h2>👑 Página de MESTRE - PEDE AÍ</h2>
+  <p>Só você, André! Aqui você atualiza todo mundo de uma vez!</p>
+  <input id="m_nova" placeholder="Nova música oficial Ex: Garçom - Reginaldo Rossi">
+  <button class="gold" onclick="addMestre()">+ ADICIONAR E ATUALIZAR TODOS 🚀</button>
+  <p>Quando você adiciona aqui, entra AUTOMÁTICO no repertório de todos os cantores Premium que deixaram o automático ligado!</p>
+  <div id="m_lista"></div>
+  <p>📊 Total de cantores cadastrados: <b id="m_total">0</b></p>
+  <button onclick="show('home')">Voltar</button>
+</div>
 
 <script>
-  // ===== v15 - LIGAÇÃO DIRETA (PeerJS) - SEM SERVIDOR! =====
-  // Como funciona: cantor abre MEU PAINEL e fica "escutando" no ID pedeai-taki123-cantor
-  // Cliente abre link ?modo=cliente e conecta DIRETO nesse ID. Pedido, repertório e FOTO vão direto, sem servidor no meio!
-  // Por isso não tem mais "servidor demorou"! Se o cantor não estiver com painel aberto, cliente vê "Cantor offline".
-  const paramsUrl = new URLSearchParams(window.location.search);
-  const MODO_CLIENTE = paramsUrl.get('modo') === 'cliente' || paramsUrl.get('cliente') === '1';
-  if(MODO_CLIENTE) document.body.classList.add('modo-cliente');
-  let salaAtual = ((paramsUrl.get('sala') || localStorage.getItem('pedeai_sala') || 'TAKI123')).toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(paramsUrl.get('sala')) localStorage.setItem('pedeai_sala', salaAtual);
-  function idCantor(){ return 'pedeai-' + salaAtual.toLowerCase() + '-cantor'; }
+// BANCO - localStorage = cada sala é um cantor separado
+function getDB(k,d){ try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d} }
+function setDB(k,v){ localStorage.setItem(k,JSON.stringify(v)) }
 
-  let REPERTORIO = JSON.parse(localStorage.getItem('pedeai_repertorio_v3')||'{"Caetano Veloso":["CHUVAS DE VERÃO","LEÃOZINHO","SOZINHO","BABY"],"Adriana Calcanhoto":["FICO ASSIM SEM VOCÊ"],"Marina Lima":["FULLGÁS"]}');
-  let gorjeta=0, formatoPrint='mini', qtdPorFolha=4, somEscolhido=localStorage.getItem('pedeai_som_v10')||'tamtaranana';
-  let pedidos=JSON.parse(localStorage.getItem('pedeai_pedidos')||'[]');
-  let cantores=JSON.parse(localStorage.getItem('pedeai_cantores')||'[{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}]');
-  let config=JSON.parse(localStorage.getItem('pedeai_config')||'{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","link":"https://pedeai-andretaki.com","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}');
-  let ajusteFoto = JSON.parse(localStorage.getItem('pedeai_ajuste_foto')||'{"zoom":85,"x":0,"y":0,"modo":"encher"}');
-  let audioCtx=null, tocandoAgora=false, timeoutParar=null;
-  let peer=null, connCantor=null, conexoesClientes=[];
-  let conectado=false, tentandoConectar=false;
+// REPERTÓRIO OFICIAL DO PEDE AÍ (MESTRE) - vem do seu repertório, mas com nome PEDE AÍ
+let master = getDB('pedeai_master', [
+  "Sozinho - Caetano Veloso","Como Nossos Pais - Elis Regina","Aquarela - Toquinho",
+  "Garçom - Reginaldo Rossi","Evidências - Chitãozinho & Xororó","Anna Julia - Los Hermanos",
+  "Oceano - Djavan","Trem Bala - Ana Vilela","Ai Se Eu Te Pego - Michel Teló","Meu Abrigo - Melim"
+]);
 
-  function toast(m){ const t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3200); }
-  function setStatusEnvio(txt, classe){ const el=document.getElementById('statusEnvio'); if(!el) return; el.innerText=txt; el.className='status-envio '+(classe||''); }
-  function setBoxConexao(txt, classe){
-    const box=document.getElementById('boxConexao'); if(box){ box.innerText=txt; box.className='conexao-box '+classe; }
-    const box2=document.getElementById('boxConexaoCliente'); if(box2 && MODO_CLIENTE){ box2.style.display='block'; box2.innerText=txt; box2.className='conexao-box '+classe; }
-    const st=document.getElementById('statusNuvem'); if(st) st.innerText = conectado ? '● CONECTADO' : '● '+txt;
-  }
-  function abrirMenu(){ if(MODO_CLIENTE) return; document.getElementById('menuLateral').classList.add('aberto'); document.getElementById('menuOverlay').classList.add('aberto'); }
-  function fecharMenu(){ document.getElementById('menuLateral').classList.remove('aberto'); document.getElementById('menuOverlay').classList.remove('aberto'); }
-  function irParaPainel(){ document.getElementById('alertaNovo').style.display='none'; trocarAba('painel'); }
-  function trocarAba(aba){
-    if(MODO_CLIENTE) return;
-    ['cliente','painel','cantores'].forEach(a=>{
-      document.getElementById('aba-'+a).classList.toggle('escondido',a!==aba);
-      document.getElementById('aba'+a.charAt(0).toUpperCase()+a.slice(1)+'Btn').classList.toggle('ativo',a===aba);
-    });
-    if(aba==='painel'){ atualizarPainel(); renderGerenciar(); atualizarSomUI(); iniciarCantor(); }
-    if(aba==='cantores') renderCantores();
-    window.scrollTo(0,0);
-  }
-  function abrirModal(id){ if(MODO_CLIENTE) return; document.getElementById(id).classList.add('aberto'); if(id==='modalRepertorio') renderGerenciarModal(); if(id==='modalConfig'){ document.getElementById('previewFoto').src=config.foto; document.getElementById('cfgSala').value=salaAtual; } if(id==='modalPrint'){ document.getElementById('linkClientePreview').innerText=getLinkCliente(); atualizarPreviewGrade(); } }
-  function fecharModal(id){ document.getElementById(id).classList.remove('aberto'); }
-  function getLinkCliente(){
-    let base = window.location.origin + window.location.pathname;
-    if(!base.startsWith('http')) base = config.link || 'https://pedeai-andretaki.com';
-    return base + '?modo=cliente&sala=' + salaAtual;
-  }
-  function copiarLinkCliente(){ navigator.clipboard.writeText(getLinkCliente()); toast('Link DO CLIENTE copiado! Abre SÓ a página do cliente! 🔗'); }
-  function copiarLink(){ copiarLinkCliente(); }
-  function trocarSala(){
-    const nova = (document.getElementById('inputSala').value.trim().toUpperCase() || 'TAKI123').replace(/[^A-Z0-9]/g,'');
-    salaAtual=nova; localStorage.setItem('pedeai_sala', nova);
-    document.getElementById('codigoSalaTela').innerText=nova;
-    document.getElementById('salaPainel').innerText=nova;
-    document.getElementById('footerSala').innerText='Sala: '+nova;
-    if(peer) { try{ peer.destroy(); }catch(e){} peer=null; }
-    conectado=false; iniciarCantor(); toast('Sala trocada! Agora é '+nova+' nos 2 celulares! 📱');
-  }
+function show(id){ ['home','criar','cliente','painel','mestre'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
 
-  // ===== LIGAÇÃO DIRETA =====
-  function comprimirFoto(dataUrl, cb){
-    // Comprime a foto pra ficar levinha e viajar rápido pro cliente - sem perder qualidade visível!
-    const img=new Image();
-    img.onload=function(){
-      const maxLado=700;
-      let w=img.width, h=img.height;
-      if(w>maxLado || h>maxLado){ const r=Math.min(maxLado/w, maxLado/h); w=Math.round(w*r); h=Math.round(h*r); }
-      const c=document.createElement('canvas'); c.width=w; c.height=h;
-      const ctx=c.getContext('2d'); ctx.drawImage(img,0,0,w,h);
-      try{ cb(c.toDataURL('image/jpeg', 0.72)); }catch(e){ cb(dataUrl); }
-    };
-    img.onerror=function(){ cb(dataUrl); };
-    img.src=dataUrl;
-  }
-  function fotoParaEnviar(cb){
-    if(config.foto && config.foto.startsWith('data:')) comprimirFoto(config.foto, cb);
-    else cb(config.foto);
-  }
-  function iniciarCantor(){
-    if(MODO_CLIENTE) return;
-    if(peer) return; // já está ligado
-    setBoxConexao('🟡 Ligando recepção...', 'off');
-    try{
-      peer = new Peer(idCantor(), {debug:0});
-      peer.on('open', function(id){
-        conectado=true;
-        setBoxConexao('🟢 Recepção LIGADA! Pode receber pedidos! Sala: '+salaAtual, 'on');
-        const el=document.getElementById('ultimaSync'); if(el) el.innerText='Recepção ligada - aguardando cliente...';
-        const t=document.getElementById('testeConexao'); if(t) t.innerText='✅ Você está online! Cliente consegue te achar!';
-      });
-      peer.on('connection', function(conn){
-        conexoesClientes.push(conn);
-        conn.on('open', function(){
-          // Cliente acabou de conectar - manda repertório + nome + PIX + FOTO na hora!
-          fotoParaEnviar(function(fotoPequena){
-            try{ conn.send({tipo:'bemvindo', repertorio:REPERTORIO, config:{nome:config.nome, pix:config.pix, pixNome:config.pixNome, foto:fotoPequena, ajusteFoto:ajusteFoto}}); }catch(e){}
-          });
-          setBoxConexao('🟢 Cliente conectado! '+conexoesClientes.length+' cliente(s) online', 'on');
-        });
-        conn.on('data', function(dados){
-          if(dados && dados.tipo==='pedido'){ receberPedido(dados); }
-          if(dados && dados.tipo==='ping'){ try{ conn.send({tipo:'pong'}); }catch(e){} }
-        });
-        conn.on('close', function(){ conexoesClientes=conexoesClientes.filter(c=>c!==conn); });
-      });
-      peer.on('error', function(err){
-        // Se o ID já estiver em uso (outra aba aberta), tenta de novo com sufixo
-        if(err && err.type==='unavailable-id'){
-          peer=null; setTimeout(()=>{ if(!MODO_CLIENTE) iniciarCantor(); }, 1500);
-        } else {
-          setBoxConexao('🟡 Tentando ligar de novo...', 'off');
-        }
-      });
-    }catch(e){ setBoxConexao('🔴 Erro ao ligar. Recarrega a página.', 'erro'); }
-  }
-  function iniciarCliente(){
-    if(!MODO_CLIENTE) return;
-    if(tentandoConectar) return;
-    tentandoConectar=true;
-    setBoxConexao('🟡 Conectando com o cantor...', 'off');
-    setStatusEnvio('🟡 Conectando com o cantor...', 'tentando');
-    try{
-      peer = new Peer(); // ID aleatório pro cliente
-      peer.on('open', function(){
-        connCantor = peer.connect(idCantor(), {reliable:true});
-        connCantor.on('open', function(){
-          conectado=true; tentandoConectar=false;
-          setBoxConexao('🟢 Conectado com '+config.nome+'! Pode pedir!', 'on');
-          setStatusEnvio('🟢 Conectado! Pode pedir sua música!', 'ok');
-          // Pede os dados atualizados
-          try{ connCantor.send({tipo:'ping'}); }catch(e){}
-        });
-        connCantor.on('data', function(dados){
-          if(!dados) return;
-          if(dados.tipo==='bemvindo' || dados.tipo==='atualizacao'){
-            if(dados.repertorio && Object.keys(dados.repertorio).length>0){
-              REPERTORIO=dados.repertorio; localStorage.setItem('pedeai_repertorio_v3', JSON.stringify(REPERTORIO));
-              renderRepertorio(document.getElementById('buscaMusica') ? document.getElementById('buscaMusica').value : '');
-              const av=document.getElementById('avisoRepertorio'); if(av){ av.style.display='block'; setTimeout(()=>av.style.display='none',3000); }
-            }
-            if(dados.config){
-              config.nome=dados.config.nome||config.nome; config.pix=dados.config.pix||config.pix; config.pixNome=dados.config.pixNome||config.pixNome;
-              if(dados.config.foto) config.foto=dados.config.foto;
-              if(dados.config.ajusteFoto) ajusteFoto=dados.config.ajusteFoto;
-              aplicarConfig();
-            }
-          }
-          if(dados.tipo==='confirmacao'){
-            setStatusEnvio('✅ Pedido confirmado pelo cantor! Ele já viu!', 'ok');
-            document.getElementById('msgEnviado').classList.remove('escondido');
-            setTimeout(()=>document.getElementById('msgEnviado').classList.add('escondido'),4000);
-          }
-        });
-        connCantor.on('close', function(){
-          conectado=false; tentandoConectar=false;
-          setBoxConexao('🔴 Cantor saiu. Tenta de novo em 3s...', 'erro');
-          setTimeout(()=>{ if(MODO_CLIENTE) iniciarCliente(); }, 3000);
-        });
-        connCantor.on('error', function(){
-          conectado=false; tentandoConectar=false;
-          setBoxConexao('🔴 Cantor offline. Deixa o painel do cantor aberto e recarrega essa página!', 'erro');
-          setStatusEnvio('🔴 Cantor offline. Pede pro cantor abrir o MEU PAINEL e clicar em LIGAR RECEPÇÃO!', 'erro');
-        });
-      });
-      peer.on('error', function(){
-        tentandoConectar=false;
-        setBoxConexao('🔴 Cantor offline. Pede pro cantor deixar o painel aberto!', 'erro');
-        setStatusEnvio('🔴 Cantor offline. Pede pro cantor abrir o MEU PAINEL!', 'erro');
-        setTimeout(()=>{ if(MODO_CLIENTE && !conectado) iniciarCliente(); }, 5000);
-      });
-    }catch(e){ tentandoConectar=false; setBoxConexao('🔴 Erro ao conectar. Recarrega a página.', 'erro'); }
-  }
-  function enviarParaClientes(obj){
-    conexoesClientes.forEach(conn=>{ try{ if(conn.open) conn.send(obj); }catch(e){} });
-  }
-  function receberPedido(pedido){
-    if(pedidos.some(p=>p.id===pedido.id)) return;
-    pedidos.unshift(pedido);
-    pedidos.sort((a,b)=>(b.criado||0)-(a.criado||0));
-    localStorage.setItem('pedeai_pedidos', JSON.stringify(pedidos));
-    atualizarPainel();
-    const badge=document.getElementById('badgePedidos');
-    const qtdNovos=pedidos.filter(p=>p.novo).length;
-    if(badge){ badge.style.display=qtdNovos>0?'inline':'none'; badge.innerText=qtdNovos; }
-    tocarAlerta();
-    const alerta=document.getElementById('alertaNovo');
-    alerta.innerHTML='🔔 NOVO PEDIDO! '+pedido.musica+' - CLICA PRA VER! <button onclick="event.stopPropagation();pararSom()">⏹ PARAR SOM</button>';
-    alerta.style.display='block';
-    if(navigator.vibrate) navigator.vibrate([300,100,300]);
-    // Confirma pro cliente que chegou!
-    conexoesClientes.forEach(conn=>{ try{ if(conn.open) conn.send({tipo:'confirmacao', id:pedido.id}); }catch(e){} });
-  }
+function criarConta(){
+  let nome=document.getElementById('c_nome').value.trim();
+  let sala=document.getElementById('c_sala').value.trim().toUpperCase();
+  let pix=document.getElementById('c_pix').value.trim();
+  let wpp=document.getElementById('c_wpp').value.trim();
+  let foto=document.getElementById('c_foto').value.trim();
+  let plano=document.getElementById('c_plano').value;
+  let auto=document.getElementById('c_auto').checked;
+  if(!nome||!sala||!pix){ alert('Preenche nome, sala e PIX!'); return; }
+  let cantores=getDB('pedeai_cantores',{});
+  // Se Premium, copia Repertório do PEDE AÍ já pronto!
+  let rep = plano==='premium' ? [...master] : [];
+  cantores[sala]={nome,sala,pix,wpp,foto,plano,auto,repertorio:rep,excluidas:[],pedidos:[]};
+  setDB('pedeai_cantores',cantores);
+  document.getElementById('criar_msg').innerHTML=`✅ Pronto, ${nome}! Sua sala é <b>${sala}</b><br>Seu link pro cliente: <b>pedeai.com.br/?sala=${sala}</b><br>${plano==='premium'?'🎵 Você ganhou o Repertório do PEDE AÍ com '+rep.length+' músicas!':''}<br><br>Agora é só imprimir seu QR e vender!`;
+  // Cria conta demo TAKI123 se não existir, pra você testar
+}
 
-  function aplicarAjusteNaFoto(){
-    const img=document.getElementById('fotoCantor'), bg=document.getElementById('fotoBg');
-    img.src=config.foto; bg.src=config.foto;
-    if(ajusteFoto.modo==='encher'){ bg.style.display='block'; img.style.objectFit='contain'; }
-    else if(ajusteFoto.modo==='contain'){ bg.style.display='none'; img.style.objectFit='contain'; }
-    else { bg.style.display='none'; img.style.objectFit='cover'; }
-    img.style.transform = `translate(${ajusteFoto.x}px, ${ajusteFoto.y}px) scale(${ajusteFoto.zoom/100})`;
-  }
-  function aplicarConfig(){
-    document.getElementById('nomeCantorTela').innerText=config.nome;
-    document.getElementById('pixTexto').innerText=config.pix;
-    document.getElementById('nomePixTexto').innerText=config.pixNome;
-    document.getElementById('chavePix').innerText=config.pix;
-    const m=(id)=>document.getElementById(id);
-    if(m('cfgNome')) m('cfgNome').value=config.nome; if(m('cfgNomePix')) m('cfgNomePix').value=config.pixNome; if(m('cfgPix')) m('cfgPix').value=config.pix; if(m('cfgFoto')) m('cfgFoto').value=(config.foto && config.foto.startsWith('http'))?config.foto:''; if(m('cfgLink')) m('cfgLink').value=config.link;
-    const prev=document.getElementById('previewFoto'); if(prev) prev.src=config.foto;
-    const cod=document.getElementById('codigoSalaTela'); if(cod) cod.innerText=salaAtual;
-    const inp=document.getElementById('inputSala'); if(inp) inp.value=salaAtual;
-    const sp=document.getElementById('salaPainel'); if(sp) sp.innerText=salaAtual;
-    const ft=document.getElementById('footerSala'); if(ft) ft.innerText='Sala: '+salaAtual;
-    aplicarAjusteNaFoto();
-  }
-  function trocarFoto(event){
-    if(MODO_CLIENTE) return;
-    const file=event.target.files[0]; if(!file) return;
-    const reader=new FileReader();
-    reader.onload=function(e){
-      // Comprime na hora pra viajar rápido pro cliente!
-      comprimirFoto(e.target.result, function(pequena){
-        config.foto=pequena; localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig();
-        toast('Foto trocada! Ela vai aparecer no cliente também! 📸');
-        // Manda a foto nova pra quem já estiver conectado!
-        enviarParaClientes({tipo:'atualizacao', repertorio:REPERTORIO, config:{nome:config.nome, pix:config.pix, pixNome:config.pixNome, foto:pequena, ajusteFoto:ajusteFoto}});
-        setTimeout(()=>abrirEditorFoto(), 600);
-      });
-    };
-    reader.readAsDataURL(file);
-  }
-  function salvarConfig(){
-    const linkFoto=document.getElementById('cfgFoto').value;
-    const novaSala = (document.getElementById('cfgSala').value.trim().toUpperCase() || salaAtual).replace(/[^A-Z0-9]/g,'');
-    salaAtual = novaSala; localStorage.setItem('pedeai_sala', novaSala);
-    config={nome:document.getElementById('cfgNome').value||'André Taki',pixNome:document.getElementById('cfgNomePix').value,pix:document.getElementById('cfgPix').value,foto:linkFoto||config.foto,link:document.getElementById('cfgLink').value};
-    localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); fecharModal('modalConfig'); toast('Salvo! ✅');
-    fotoParaEnviar(function(pequena){ enviarParaClientes({tipo:'atualizacao', repertorio:REPERTORIO, config:{nome:config.nome, pix:config.pix, pixNome:config.pixNome, foto:pequena, ajusteFoto:ajusteFoto}}); });
-  }
-  let arrastando=false, startX=0, startY=0, baseX=0, baseY=0;
-  function abrirEditorFoto(){
-    if(MODO_CLIENTE) return;
-    document.getElementById('modalFoto').classList.add('aberto');
-    document.getElementById('editorImg').src=config.foto;
-    document.getElementById('editorBg').src=config.foto;
-    document.getElementById('sliderZoom').value=ajusteFoto.zoom;
-    document.getElementById('sliderX').value=ajusteFoto.x;
-    document.getElementById('sliderY').value=ajusteFoto.y;
-    atualizarBotoesModo(); atualizarEditor();
-    const preview=document.getElementById('editorPreview');
-    preview.ontouchstart=preview.onmousedown=function(e){ arrastando=true; const p=e.touches?e.touches[0]:e; startX=p.clientX; startY=p.clientY; baseX=ajusteFoto.x; baseY=ajusteFoto.y; };
-    preview.ontouchmove=function(e){ if(!arrastando) return; e.preventDefault(); const p=e.touches?e.touches[0]:e; ajusteFoto.x=Math.max(-150,Math.min(150, baseX+(p.clientX-startX))); ajusteFoto.y=Math.max(-150,Math.min(150, baseY+(p.clientY-startY))); document.getElementById('sliderX').value=ajusteFoto.x; document.getElementById('sliderY').value=ajusteFoto.y; atualizarEditor(); };
-    preview.ontouchend=preview.onmouseup=function(){ arrastando=false; };
-    preview.onmouseleave=function(){ arrastando=false; };
-  }
-  function atualizarBotoesModo(){
-    document.getElementById('btnModoCover').classList.toggle('ativo', ajusteFoto.modo==='cover');
-    document.getElementById('btnModoEncher').classList.toggle('ativo', ajusteFoto.modo==='encher');
-    document.getElementById('btnModoContain').classList.toggle('ativo', ajusteFoto.modo==='contain');
-  }
-  function atualizarEditor(){
-    ajusteFoto.zoom=parseInt(document.getElementById('sliderZoom').value);
-    ajusteFoto.x=parseInt(document.getElementById('sliderX').value);
-    ajusteFoto.y=parseInt(document.getElementById('sliderY').value);
-    document.getElementById('outZoom').innerText=ajusteFoto.zoom+'%';
-    document.getElementById('outX').innerText=ajusteFoto.x;
-    document.getElementById('outY').innerText=ajusteFoto.y;
-    const img=document.getElementById('editorImg'), bg=document.getElementById('editorBg');
-    if(ajusteFoto.modo==='encher'){ bg.style.display='block'; img.style.objectFit='contain'; }
-    else if(ajusteFoto.modo==='contain'){ bg.style.display='none'; img.style.objectFit='contain'; }
-    else { bg.style.display='none'; img.style.objectFit='cover'; }
-    img.style.transform = `translate(${ajusteFoto.x}px, ${ajusteFoto.y}px) scale(${ajusteFoto.zoom/100})`;
-  }
-  function setModoFoto(modo){ ajusteFoto.modo=modo; if(modo==='encher' && ajusteFoto.zoom>100){ ajusteFoto.zoom=85; document.getElementById('sliderZoom').value=85; } atualizarBotoesModo(); atualizarEditor(); }
-  function centralizarFoto(){ ajusteFoto.x=0; ajusteFoto.y=0; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; atualizarEditor(); toast('Centralizado! 🎯'); }
-  function resetarFoto(){ ajusteFoto={zoom:85,x:0,y:0,modo:'encher'}; document.getElementById('sliderZoom').value=85; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; atualizarBotoesModo(); atualizarEditor(); }
-  function salvarAjusteFoto(){ localStorage.setItem('pedeai_ajuste_foto', JSON.stringify(ajusteFoto)); aplicarAjusteNaFoto(); fecharModal('modalFoto'); toast('Foto ajustada e salva! ✅'); fotoParaEnviar(function(pequena){ enviarParaClientes({tipo:'atualizacao', repertorio:REPERTORIO, config:{nome:config.nome, pix:config.pix, pixNome:config.pixNome, foto:pequena, ajusteFoto:ajusteFoto}}); }); }
+// CLIENTE
+let salaAtual='';
+function carregarCliente(){
+  salaAtual=document.getElementById('cl_sala').value.trim().toUpperCase();
+  let cantores=getDB('pedeai_cantores',{});
+  // Se for TAKI123 e não existir, cria seu demo automático
+  if(salaAtual==='TAKI123' && !cantores[salaAtual]){ cantores[salaAtual]={nome:'André Taki',sala:'TAKI123',pix:'30499462882',wpp:'5512992209787',foto:'',plano:'premium',auto:true,repertorio:[...master],excluidas:[],pedidos:[]}; setDB('pedeai_cantores',cantores); }
+  let c=cantores[salaAtual];
+  if(!c){ document.getElementById('cl_msg').innerHTML='Sala não encontrada! Confere com o cantor!'; return; }
+  document.getElementById('cl_msg').innerHTML=`🎤 Você está pedindo para <b>${c.nome}</b> • PIX: ${c.pix}`;
+  document.getElementById('cl_pedir').classList.remove('hidden');
+  let html='';
+  c.repertorio.forEach(m=>{ html+=`<div class="song"><span>${m}</span><button style="width:80px" onclick="selMusica('${m.replace(/'/g,"")}')">PEDIR</button></div>` });
+  document.getElementById('cl_lista').innerHTML=html;
+}
+let musicaSel='';
+function selMusica(m){ musicaSel=m; document.getElementById('cl_msg').innerHTML=`Você escolheu: <b>${m}</b> • Agora coloca seu nome e mesa e envia!`; }
+function enviarPedido(){
+  let cantores=getDB('pedeai_cantores',{}); let c=cantores[salaAtual];
+  let nome=document.getElementById('cl_nome').value||'Cliente'; let mesa=document.getElementById('cl_mesa').value||'Mesa ?';
+  if(!musicaSel){ alert('Escolhe uma música primeiro!'); return; }
+  c.pedidos.push({musica:musicaSel,nome,mesa,hora:new Date().toLocaleTimeString()});
+  setDB('pedeai_cantores',cantores);
+  document.getElementById('cl_msg').innerHTML=`✅ Pedido enviado! <b>${musicaSel}</b> para ${c.nome} - ${mesa}<br>💰 Não esquece a caixinha no PIX: <b>${c.pix}</b><br><a href="https://wa.me/${c.wpp}?text=Oi! Quero pedir ${encodeURIComponent(musicaSel)} - ${mesa}" target="_blank">📱 Se falhar, enviar pelo WhatsApp</a>`;
+  // Toca som no painel se estiver aberto na mesma aba
+  try{ new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play(); }catch(e){}
+}
 
-  function pararSom(){
-    tocandoAgora=false;
-    if(timeoutParar) clearTimeout(timeoutParar);
-    try{ if(audioCtx){ audioCtx.close(); audioCtx=null; } }catch(e){}
-    document.getElementById('alertaNovo').style.display='none';
-    document.querySelectorAll('.som-opcao').forEach(el=>el.classList.remove('tocando'));
-  }
-  function desbloquearSom(){
-    try{
-      if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==='suspended') audioCtx.resume();
-    }catch(e){}
-    toast('Som liberado! 🔊 Agora é Tamtaranana!');
-    setTimeout(()=>tocarAlerta(somEscolhido, true), 300);
-  }
-  function tocarSino(ctx, dest, freq, inicio, vol, duracao){
-    const parciais=[ [1,1], [2.76,0.5], [5.40,0.25], [8.93,0.12] ];
-    parciais.forEach(([mult, amp])=>{
-      const osc=ctx.createOscillator(), g=ctx.createGain();
-      osc.connect(g); g.connect(dest);
-      osc.frequency.value=freq*mult; osc.type='sine';
-      g.gain.setValueAtTime(0.0001, inicio);
-      g.gain.exponentialRampToValueAtTime(vol*amp, inicio+0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, inicio+(duracao||1.2));
-      osc.start(inicio); osc.stop(inicio+(duracao||1.2)+0.05);
-    });
-  }
-  function tocarBumbo(ctx, dest, inicio, vol){
-    const osc=ctx.createOscillator(), g=ctx.createGain();
-    osc.connect(g); g.connect(dest);
-    osc.frequency.setValueAtTime(150, inicio);
-    osc.frequency.exponentialRampToValueAtTime(45, inicio+0.18);
-    g.gain.setValueAtTime(vol, inicio);
-    g.gain.exponentialRampToValueAtTime(0.001, inicio+0.22);
-    osc.start(inicio); osc.stop(inicio+0.25);
-  }
-  function tocarCaixa(ctx, dest, inicio, vol){
-    const len=ctx.sampleRate*0.12;
-    const buf=ctx.createBuffer(1, len, ctx.sampleRate);
-    const d=buf.getChannelData(0);
-    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
-    const src=ctx.createBufferSource(); src.buffer=buf;
-    const f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; f.Q.value=0.8;
-    const g=ctx.createGain(); g.gain.value=vol*0.6;
-    src.connect(f); f.connect(g); g.connect(dest);
-    src.start(inicio);
-  }
-  function tocarChimbal(ctx, dest, inicio, vol){
-    const len=ctx.sampleRate*0.05;
-    const buf=ctx.createBuffer(1, len, ctx.sampleRate);
-    const d=buf.getChannelData(0);
-    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
-    const src=ctx.createBufferSource(); src.buffer=buf;
-    const f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value=7000;
-    const g=ctx.createGain(); g.gain.value=vol*0.3;
-    src.connect(f); f.connect(g); g.connect(dest);
-    src.start(inicio);
-  }
-  function tocarCordaViolao(ctx, dest, freq, inicio, vol){
-    [1,2,3,4].forEach((h,i)=>{
-      const osc=ctx.createOscillator(), g=ctx.createGain();
-      osc.connect(g); g.connect(dest);
-      osc.frequency.value=freq*h; osc.type='sine';
-      const v=vol/(i+1)*0.9;
-      g.gain.setValueAtTime(0.0001, inicio);
-      g.gain.exponentialRampToValueAtTime(v, inicio+0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, inicio+1.0);
-      osc.start(inicio); osc.stop(inicio+1.05);
-    });
-  }
-  function tocarAcordeSolMaior(ctx, dest, inicio, vol){
-    const notas=[98, 123.47, 146.83, 196, 246.94, 392];
-    notas.forEach((freq, i)=>{ tocarCordaViolao(ctx, dest, freq, inicio + i*0.05, vol); });
-  }
-  function tocarAcordeSolMaiorDedilhado(ctx, dest, inicio, vol){
-    const notas=[98, 146.83, 196, 246.94, 392, 493.88];
-    notas.forEach((freq, i)=>{ tocarCordaViolao(ctx, dest, freq, inicio + i*0.14, vol); });
-    tocarCordaViolao(ctx, dest, 196, inicio+0.95, vol*0.8);
-    tocarCordaViolao(ctx, dest, 392, inicio+1.05, vol*0.7);
-  }
-  function tocarTamtaranana(ctx, dest, t0, vol){
-    tocarSino(ctx, dest, 392, t0, vol*0.9, 1.0);
-    tocarSino(ctx, dest, 784, t0, vol*0.35, 0.8);
-    tocarBumbo(ctx, dest, t0, vol);
-    tocarAcordeSolMaior(ctx, dest, t0, vol*0.7);
-    tocarChimbal(ctx, dest, t0, vol*0.4);
-    tocarSino(ctx, dest, 493.88, t0+0.28, vol*0.45, 0.35);
-    tocarCaixa(ctx, dest, t0+0.28, vol*0.5);
-    tocarSino(ctx, dest, 587.33, t0+0.46, vol*0.45, 0.35);
-    tocarChimbal(ctx, dest, t0+0.46, vol*0.4);
-    tocarSino(ctx, dest, 493.88, t0+0.64, vol*0.45, 0.35);
-    tocarCaixa(ctx, dest, t0+0.64, vol*0.4);
-    tocarSino(ctx, dest, 587.33, t0+0.82, vol*0.45, 0.35);
-    tocarSino(ctx, dest, 659.25, t0+1.00, vol*0.5, 0.4);
-    tocarBumbo(ctx, dest, t0+1.00, vol*0.6);
-    tocarSino(ctx, dest, 392, t0+1.30, vol*0.95, 1.2);
-    tocarSino(ctx, dest, 784, t0+1.30, vol*0.4, 1.0);
-    tocarBumbo(ctx, dest, t0+1.30, vol);
-    tocarCaixa(ctx, dest, t0+1.30, vol*0.7);
-    tocarAcordeSolMaior(ctx, dest, t0+1.30, vol*0.8);
-    tocarSino(ctx, dest, 392, t0+1.65, vol*1.0, 1.4);
-    tocarSino(ctx, dest, 587.33, t0+1.65, vol*0.6, 1.2);
-    tocarSino(ctx, dest, 784, t0+1.65, vol*0.45, 1.0);
-    tocarBumbo(ctx, dest, t0+1.65, vol);
-    tocarCaixa(ctx, dest, t0+1.65, vol*0.8);
-    tocarAcordeSolMaior(ctx, dest, t0+1.65, vol*0.9);
-    tocarChimbal(ctx, dest, t0+1.65, vol*0.5);
-  }
-  function tocarAlerta(tipo, forcar){
-    if(MODO_CLIENTE) return;
-    if(tocandoAgora) pararSom();
-    if(!forcar && !document.getElementById('somAtivo').checked) return;
-    const escolha = tipo || somEscolhido;
-    const volEl=document.getElementById('volumeSom');
-    const vol = volEl ? parseInt(volEl.value)/100 : 0.9;
-    try{
-      if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==='suspended') audioCtx.resume();
-      const dest=audioCtx.destination;
-      const t0=audioCtx.currentTime+0.05;
-      tocandoAgora=true;
-      document.querySelectorAll('.som-opcao').forEach(el=>el.classList.remove('tocando'));
-      const elAtivo=document.getElementById('som-'+escolha); if(elAtivo) elAtivo.classList.add('tocando');
-      if(escolha==='solmaior'){ tocarAcordeSolMaiorDedilhado(audioCtx, dest, t0, vol); }
-      else { tocarTamtaranana(audioCtx, dest, t0, vol); }
-      timeoutParar=setTimeout(()=>{ tocandoAgora=false; document.querySelectorAll('.som-opcao').forEach(el=>el.classList.remove('tocando')); }, 3200);
-    }catch(e){ tocandoAgora=false; }
-    if(document.getElementById('vibrarAtivo').checked && navigator.vibrate){ navigator.vibrate([200,80,200,80,300]); }
-    if(!tipo){
-      const alerta=document.getElementById('alertaNovo');
-      alerta.style.display='block';
-      setTimeout(()=>{ if(!tocandoAgora) alerta.style.display='none'; }, 6000);
+// PAINEL CANTOR
+function carregarPainel(){
+  let sala=document.getElementById('p_sala').value.trim().toUpperCase();
+  let cantores=getDB('pedeai_cantores',{}); let c=cantores[sala];
+  if(!c){ alert('Sala não encontrada! Cria sua conta primeiro!'); return; }
+  document.getElementById('p_info').innerHTML=`<b>${c.nome}</b> • Sala ${c.sala} • Plano ${c.plano.toUpperCase()} • PIX ${c.pix} • Whats ${c.wpp}<br>Link cliente: pedeai.com.br/?sala=${c.sala}`;
+  let hp=''; c.pedidos.slice().reverse().forEach(p=>{ hp+=`<div class="song"><span>🔔 ${p.musica} - ${p.nome} - ${p.mesa} - ${p.hora}</span></div>` });
+  document.getElementById('p_pedidos').innerHTML=hp||'Nenhum pedido ainda...';
+  let hr=''; c.repertorio.forEach(m=>{ hr+=`<div class="song"><span>${m}</span><button class="del" onclick="excluirMusica('${sala}','${m.replace(/'/g,"")}')">🗑️</button></div>` });
+  document.getElementById('p_repertorio').innerHTML=hr;
+  // Salva sala atual pra facilitar
+  localStorage.setItem('pedeai_sala_atual',sala);
+}
+function excluirMusica(sala,musica){
+  let cantores=getDB('pedeai_cantores',{}); let c=cantores[sala];
+  c.repertorio=c.repertorio.filter(m=>m!==musica);
+  if(!c.excluidas.includes(musica)) c.excluidas.push(musica); // Nunca mais volta automático!
+  setDB('pedeai_cantores',cantores);
+  carregarPainel();
+}
+function addMinhaMusica(){
+  let sala=localStorage.getItem('pedeai_sala_atual'); let v=document.getElementById('p_nova').value.trim();
+  if(!sala||!v) return; let cantores=getDB('pedeai_cantores',{}); cantores[sala].repertorio.push(v); setDB('pedeai_cantores',cantores); document.getElementById('p_nova').value=''; carregarPainel();
+}
+
+// MESTRE - Você adiciona 1 vez, atualiza todos!
+function renderMestre(){
+  let cantores=getDB('pedeai_cantores',{});
+  document.getElementById('m_total').innerText=Object.keys(cantores).length;
+  let html=''; master.forEach(m=>{ html+=`<div class="song"><span>${m}</span><button class="del" onclick="delMestre('${m.replace(/'/g,"")}')">🗑️</button></div>` });
+  document.getElementById('m_lista').innerHTML=html;
+}
+function addMestre(){
+  let v=document.getElementById('m_nova').value.trim(); if(!v) return;
+  if(!master.includes(v)) master.push(v); setDB('pedeai_master',master);
+  // ATUALIZAÇÃO AUTOMÁTICA - Soca em todo mundo!
+  let cantores=getDB('pedeai_cantores',{});
+  Object.values(cantores).forEach(c=>{
+    if(c.plano==='premium' && c.auto && !c.repertorio.includes(v) && !c.excluidas.includes(v)){
+      c.repertorio.push(v);
     }
-  }
-  function escolherSom(tipo){ somEscolhido=tipo; localStorage.setItem('pedeai_som_v10', tipo); atualizarSomUI(); tocarAlerta(tipo, true); }
-  function atualizarSomUI(){
-    ['tamtaranana','solmaior'].forEach(s=>{
-      const el=document.getElementById('som-'+s); if(el) el.classList.toggle('ativo', s===somEscolhido);
-    });
-  }
-  function testarSom(tipo){ tocarAlerta(tipo, true); toast(tipo==='solmaior' ? 'Ouviu? Só violão Sol Maior! 🎸' : 'Ouviu? Tamtaranana Tam Tam! 🔔🥁🎸'); }
-  function testarSomAtual(){ tocarAlerta(somEscolhido, true); toast('Esse é o som que vai tocar quando chegar pedido! 🎶'); }
+  });
+  setDB('pedeai_cantores',cantores);
+  document.getElementById('m_nova').value='';
+  alert('✅ Socado! Atualizou todos os cantores Premium automaticamente!');
+  renderMestre();
+}
+function delMestre(m){ master=master.filter(x=>x!==m); setDB('pedeai_master',master); renderMestre(); }
+renderMestre();
 
-  function escolherFormato(el, formato){ document.querySelectorAll('.opcao-print').forEach(d=>d.classList.remove('ativo')); el.classList.add('ativo'); formatoPrint=formato; atualizarPreviewGrade(); }
-  function escolherGrade(el, qtd){ document.querySelectorAll('#gradeEscolha button').forEach(b=>b.classList.remove('ativo')); el.classList.add('ativo'); qtdPorFolha=qtd; atualizarPreviewGrade(); }
-  function gradeCols(qtd){ if(qtd<=1) return 1; if(qtd===2) return 2; if(qtd===4) return 2; if(qtd===6) return 2; if(qtd===8) return 2; if(qtd===10) return 2; if(qtd===12) return 3; if(qtd===20) return 4; return 2; }
-  function atualizarPreviewGrade(){
-    const cols=gradeCols(qtdPorFolha); const rows=Math.ceil(qtdPorFolha/cols);
-    const grid=document.getElementById('miniGrid'); if(!grid) return;
-    grid.style.gridTemplateColumns=`repeat(${cols},1fr)`; grid.innerHTML='';
-    for(let i=0;i<qtdPorFolha;i++){ const d=document.createElement('div'); d.innerText='QR'; grid.appendChild(d); }
-    document.getElementById('textoGrade').innerText=`${qtdPorFolha} cartões por folha A4 - ${cols} do lado, ${rows} embaixo - 1 folha só!`;
-  }
-  function imprimirQR(){
-    fecharModal('modalPrint');
-    const linkCliente = getLinkCliente();
-    const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=500x500&data='+encodeURIComponent(linkCliente);
-    const qtdFolhas=parseInt(document.getElementById('qtdFolhas').value||1);
-    const cols=gradeCols(qtdPorFolha); const rows=Math.ceil(qtdPorFolha/cols);
-    const cartao=`<div style="border:1.5px solid #141311;border-radius:10px;padding:8px;text-align:center;font-family:Arial;background:#FAF7F1;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0"><div style="font-size:14px;font-weight:900;letter-spacing:1px">PEDE <span style="color:#C9A86A">AÍ</span> 🎤</div><div style="font-size:13px;font-weight:700;margin:2px 0">${config.nome}</div><div style="font-size:11px;font-weight:800;color:#A68B4F">SALA: ${salaAtual}</div><img src="${qrUrl}" style="width:58%;aspect-ratio:1;object-fit:contain"><div style="font-size:11px;font-weight:700;margin-top:2px">Escaneie e peça sua música!</div><div style="font-size:11px;font-weight:900;line-height:1.3;margin-top:3px">OBRIGADO POR APOIAR UM ARTISTA 🙏🏻<br>DEUS ABENÇOE 🙏</div><div style="font-size:11px;margin-top:3px">PIX: ${config.pix}<br>${config.pixNome}</div><div style="font-size:8px;color:#888;margin-top:2px">Corte aqui ✂️</div></div>`;
-    let paginas='';
-    for(let f=0;f<qtdFolhas;f++){ let cards=''; for(let i=0;i<qtdPorFolha;i++) cards+=cartao; paginas+=`<div style="width:210mm;height:297mm;padding:8mm;box-sizing:border-box;display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr);gap:4mm;page-break-after:always;background:#fff">${cards}</div>`; }
-    const win=window.open('','_blank');
-    win.document.write(`<html><head><title>QR CLIENTE - ${config.nome} - Sala ${salaAtual}</title><style>@page{size:A4;margin:0} *{margin:0;padding:0;box-sizing:border-box} body{background:#fff} @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>${paginas}<script>window.onload=function(){setTimeout(()=>window.print(),800)}<\/script></body></html>`);
-    win.document.close(); toast(`Imprimindo QR DO CLIENTE, Sala ${salaAtual}! 🖨️`);
-  }
-  function renderRepertorio(filtro){
-    const box=document.getElementById('repertorio');
-    const chaves=Object.keys(REPERTORIO);
-    if(chaves.length===0){ box.innerHTML='<p style="text-align:center;color:#8A857B;padding:14px;background:#FAF7F1;border-radius:14px">Carregando repertório... 🎵</p>'; return; }
-    let html=''; const f=(filtro||'').toLowerCase();
-    chaves.forEach(artista=>{
-      const musicas=REPERTORIO[artista].filter(m=> (artista+' '+m).toLowerCase().includes(f));
-      if(f && musicas.length===0) return;
-      html+=`<div class="pasta"><div class="pasta-topo" onclick="this.nextElementSibling.classList.toggle('aberta')"><b>📁 ${artista}</b><small>${musicas.length} músicas</small></div><div class="pasta-musicas ${f?'aberta':''}">`+musicas.map(m=>`<div class="musica-item"><span>${m}</span><button onclick="selecionarMusica('${artista} - ${m}')">PEDIR</button></div>`).join('')+`</div></div>`;
-    });
-    box.innerHTML=html||'<p style="text-align:center;color:#8A857B">Nenhuma música encontrada.</p>';
-  }
-  function filtrarRepertorio(v){ renderRepertorio(v); }
-  function selecionarMusica(m){ document.getElementById('musica').value=m; toast('Escolhida: '+m+' 🎵'); }
-  function adicionarMusica(){
-    const artista=document.getElementById('novoArtista').value.trim()||'Outros';
-    const musica=document.getElementById('novaMusica').value.trim(); if(!musica){ toast('Coloca o nome da música'); return; }
-    if(!REPERTORIO[artista]) REPERTORIO[artista]=[];
-    REPERTORIO[artista].push(musica); salvarRepertorio();
-    document.getElementById('novoArtista').value=''; document.getElementById('novaMusica').value='';
-    renderGerenciarModal(); renderGerenciar(); toast('Música adicionada! Já atualizou no cliente! ✅');
-  }
-  function salvarRepertorio(){
-    localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); renderRepertorio('');
-    fotoParaEnviar(function(pequena){ enviarParaClientes({tipo:'atualizacao', repertorio:REPERTORIO, config:{nome:config.nome, pix:config.pix, pixNome:config.pixNome, foto:pequena, ajusteFoto:ajusteFoto}}); });
-  }
-  function excluirMusica(artista, idx){
-    if(!confirm('Excluir "'+REPERTORIO[artista][idx]+'"?')) return;
-    REPERTORIO[artista].splice(idx,1); if(REPERTORIO[artista].length===0) delete REPERTORIO[artista];
-    salvarRepertorio(); renderGerenciar(); renderGerenciarModal(); toast('Música excluída! 🗑');
-  }
-  function excluirArtista(artista){
-    if(!confirm('Excluir pastinha "'+artista+'"?')) return;
-    delete REPERTORIO[artista]; salvarRepertorio(); renderGerenciar(); renderGerenciarModal(); toast('Pastinha excluída! 🗑');
-  }
-  function limparRepertorio(){ if(!confirm('Limpar TUDO?')) return; REPERTORIO={}; salvarRepertorio(); renderGerenciar(); renderGerenciarModal(); toast('Repertório limpo! 🎵'); }
-  function renderGerenciar(){
-    const box=document.getElementById('gerenciarRepertorio'); if(!box) return;
-    const chaves=Object.keys(REPERTORIO);
-    if(chaves.length===0){ box.innerHTML='<p style="text-align:center;color:#8A857B">Limpo! Adiciona suas músicas aqui embaixo 👇</p>'; return; }
-    box.innerHTML=chaves.map(artista=>`<div style="margin-bottom:10px"><b>📁 ${artista}</b> <button onclick="excluirArtista('${artista.replace(/'/g,"")}')" style="padding:4px 8px;border-radius:999px;border:1px solid #E11D2E;background:#fff;color:#E11D2E;font-weight:700;cursor:pointer;font-size:12px">🗑 Excluir pastinha</button>`+REPERTORIO[artista].map((m,i)=>`<div class="gerenciar-item"><span>${m}</span><button onclick="excluirMusica('${artista.replace(/'/g,"")}',${i})">🗑 Excluir</button></div>`).join('')+`</div>`).join('');
-  }
-  function renderGerenciarModal(){
-    const box=document.getElementById('listaGerenciarModal'); if(!box) return;
-    const chaves=Object.keys(REPERTORIO);
-    if(chaves.length===0){ box.innerHTML='<p style="color:#8A857B">Nenhuma música ainda.</p>'; return; }
-    box.innerHTML=chaves.map(artista=>`<div><b>📁 ${artista}</b>`+REPERTORIO[artista].map((m,i)=>`<div class="gerenciar-item"><span>${m}</span><button onclick="excluirMusica('${artista.replace(/'/g,"")}',${i})">🗑</button></div>`).join('')+`</div>`).join('');
-  }
-  function escolherGorjeta(btn,v){ document.querySelectorAll('.gorjetas button').forEach(b=>b.classList.remove('ativo')); btn.classList.add('ativo'); gorjeta=v; }
-
-  function enviarPedido(){
-    if(!conectado || !connCantor || !connCantor.open){
-      setStatusEnvio('🔴 Cantor offline! Pede pro cantor abrir o MEU PAINEL e clicar em LIGAR RECEPÇÃO, depois recarrega essa página!', 'erro');
-      toast('Cantor offline! Pede pra ele abrir o painel! 🔴');
-      // Tenta reconectar sozinho
-      if(MODO_CLIENTE) { tentandoConectar=false; iniciarCliente(); }
-      return;
-    }
-    const btn=document.getElementById('btnEnviar');
-    const nome=document.getElementById('nomeCliente').value||'Cliente';
-    const mesa=document.getElementById('mesaCliente').value;
-    const musica=document.getElementById('musica').value||'Música não informada';
-    const recado=document.getElementById('recado').value;
-    const outro=document.getElementById('valorOutro').value;
-    const valor=outro?Number(outro):gorjeta;
-    const forma=document.getElementById('formaPagamento').value;
-    const novoPedido={tipo:'pedido', id:'pedido_'+Date.now()+'_'+Math.floor(Math.random()*10000),nome,mesa,musica,recado,valor,forma,tocado:false,novo:true,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),criado:Date.now(),sala:salaAtual};
-    try{
-      connCantor.send(novoPedido);
-      setStatusEnvio('✅ Pedido enviado direto pro cantor!', 'ok');
-      document.getElementById('msgEnviado').classList.remove('escondido');
-      document.getElementById('nomeCliente').value=''; document.getElementById('musica').value=''; document.getElementById('recado').value=''; document.getElementById('mesaCliente').value='';
-      toast('Pedido enviado! Chegou no celular do cantor! 🙏');
-      setTimeout(()=>document.getElementById('msgEnviado').classList.add('escondido'),4000);
-    }catch(e){
-      setStatusEnvio('🔴 Falhou ao enviar. Recarrega a página e tenta de novo!', 'erro');
-    }
-    btn.innerText='ENVIAR PEDIDO 🎤'; btn.disabled=false;
-  }
-  function atualizarPainel(){
-    if(MODO_CLIENTE) return;
-    document.getElementById('totalPedidos').innerText=pedidos.length;
-    document.getElementById('statPedidos').innerText=pedidos.length;
-    document.getElementById('statCaixinha').innerText='R$ '+pedidos.reduce((s,p)=>s+(Number(p.valor)||0),0);
-    document.getElementById('statTocadas').innerText=pedidos.filter(p=>p.tocado).length;
-    const badge=document.getElementById('badgePedidos');
-    const qtdNovos=pedidos.filter(p=>p.novo).length;
-    if(badge){ badge.style.display=qtdNovos>0?'inline':'none'; badge.innerText=qtdNovos; }
-    const lista=document.getElementById('listaPedidos');
-    if(!pedidos.length){ lista.innerHTML='<p style="text-align:center;color:#8A857B">Nenhum pedido ainda... Deixa essa tela aberta que quando o cliente pedir em outro celular, aparece aqui!</p>'; }
-    else{ lista.innerHTML=pedidos.map((p,i)=>`<div class="pedido ${p.tocado?'tocado':''} ${p.novo?'novo':''}"><b>🎵 ${p.musica}</b>${p.novo?'<span style="background:#E11D2E;color:#fff;padding:2px 7px;border-radius:999px;font-size:11px;margin-left:6px">NOVO!</span>':''}<div class="meta">De: ${p.nome} ${p.mesa?' • '+p.mesa:''} • ${p.hora} ${p.valor?' • Caixinha: R$ '+p.valor+' ('+p.forma+')':''}</div>${p.recado?`<div>💬 "${p.recado}"</div>`:''}<div class="acoes"><button onclick="marcarTocado(${i})">${p.tocado?'✅ TOCADA':'✅ JÁ TOQUEI'}</button><button onclick="excluirPedido(${i})">🗑 Excluir</button></div></div>`).join(''); }
-  }
-  function marcarTocado(i){ pedidos[i].tocado=!pedidos[i].tocado; pedidos[i].novo=false; localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); atualizarPainel(); }
-  function excluirPedido(i){ pedidos.splice(i,1); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); atualizarPainel(); }
-  function limparTocadas(){ pedidos=pedidos.filter(p=>!p.tocado); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); atualizarPainel(); }
-  function limparTudo(){ if(confirm('Limpar todos os pedidos?')){ pedidos=[]; localStorage.setItem('pedeai_pedidos','[]'); atualizarPainel(); toast('Pedidos limpos! 🧹'); } }
-  function atualizarStatus(){ const el=document.getElementById('statusTexto'); if(el) el.innerText=document.getElementById('aceitando').checked?'AO VIVO':'PAUSADO'; }
-  function copiarPix(){ navigator.clipboard.writeText(config.pix); toast('Chave PIX copiada! 🙏'); }
-  function renderCantores(){ if(MODO_CLIENTE) return; document.getElementById('listaCantores').innerHTML=cantores.map((c,i)=>`<div class="pedido"><b>${c.nome}</b><div class="meta">PIX: ${c.pix} - ${c.pixNome}</div><div class="acoes"><button onclick="usarCantor(${i})">USAR ESSE CANTOR</button><button onclick="removerCantor(${i})">Excluir</button></div></div>`).join(''); }
-  function cadastrarCantor(){
-    const nome=document.getElementById('novoNome').value; if(!nome){ toast('Coloca o nome do cantor'); return; }
-    cantores.push({nome,pixNome:document.getElementById('novoNomePix').value,pix:document.getElementById('novoPix').value,foto:config.foto});
-    localStorage.setItem('pedeai_cantores',JSON.stringify(cantores));
-    document.getElementById('novoNome').value=''; document.getElementById('novoNomePix').value=''; document.getElementById('novoPix').value='';
-    renderCantores(); toast('Cantor cadastrado! ⭐');
-  }
-  function usarCantor(i){ const c=cantores[i]; config.nome=c.nome; config.pix=c.pix; config.pixNome=c.pixNome; config.foto=c.foto; localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); trocarAba('cliente'); toast('Agora é '+c.nome+'! 🎤'); }
-  function removerCantor(i){ cantores.splice(i,1); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); renderCantores(); }
-  function exportarBackup(){
-    const dados={config,pedidos,cantores,REPERTORIO,ajusteFoto,somEscolhido,sala:salaAtual,data:new Date().toISOString()};
-    const blob=new Blob([JSON.stringify(dados,null,2)],{type:'application/json'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='pedeai-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); toast('Backup baixado! 💾');
-  }
-  function copiarBackup(){ navigator.clipboard.writeText(JSON.stringify({config,pedidos,cantores,REPERTORIO,ajusteFoto,sala:salaAtual})); toast('Backup copiado! 📋'); }
-  function importarBackup(e){
-    const file=e.target.files[0]; if(!file) return;
-    const reader=new FileReader(); reader.onload=function(){
-      try{
-        const d=JSON.parse(reader.result);
-        if(d.config) config=d.config; if(d.pedidos) pedidos=d.pedidos; if(d.cantores) cantores=d.cantores; if(d.REPERTORIO) REPERTORIO=d.REPERTORIO; if(d.ajusteFoto) ajusteFoto=d.ajusteFoto; if(d.somEscolhido) somEscolhido=d.somEscolhido; if(d.sala) { salaAtual=d.sala; localStorage.setItem('pedeai_sala', salaAtual); }
-        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_ajuste_foto',JSON.stringify(ajusteFoto)); localStorage.setItem('pedeai_som_v10', somEscolhido);
-        aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); fecharMenu(); toast('Backup restaurado! ✅');
-      }catch(err){ toast('Arquivo de backup inválido'); }
-    }; reader.readAsText(file);
-  }
-  // Inicia sozinho: se for cliente, conecta no cantor. Se for cantor, deixa pronto pra ligar quando abrir o painel.
-  aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); atualizarSomUI(); atualizarPreviewGrade();
-  if(MODO_CLIENTE){
-    // Cliente conecta sozinho, sem clicar em nada!
-    setTimeout(()=>iniciarCliente(), 800);
-  } else {
-    // Cantor: já deixa ligado pra não perder pedido!
-    setTimeout(()=>iniciarCantor(), 800);
-  }
+// Auto-ler ?sala= na URL
+let params=new URLSearchParams(location.search); if(params.get('sala')){ document.getElementById('cl_sala').value=params.get('sala'); show('cliente'); carregarCliente(); }
 </script>
 </body>
 </html>
