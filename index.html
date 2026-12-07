@@ -6,7 +6,7 @@
 <title>PEDE AÍ - André Taki</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--gold:#C9A86A;--gold2:#E8D5A8;--gold-dark:#A68B4F;--black:#141311;--charcoal:#1E1D1A;--cream:#FAF7F1;--cream2:#F1EBDD;--muted:#8A857B;--green:#1FA855;--red:#E11D2E}
+  :root{--gold:#C9A86A;--gold2:#E8D5A8;--gold-dark:#A68B4F;--black:#141311;--cream:#FAF7F1;--cream2:#F1EBDD;--muted:#8A857B;--green:#1FA855;--red:#E11D2E}
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,Arial,sans-serif}
   body{background:#0E0D0B;display:flex;justify-content:center}
   .app{width:100%;max-width:430px;background:linear-gradient(180deg,#FAF7F1 0%,#F1EBDD 100%);min-height:100vh;padding:0 0 40px;position:relative}
@@ -20,7 +20,7 @@
   .sub{font-size:13px;color:#8A857B;letter-spacing:.8px;text-transform:uppercase;font-weight:600;margin:6px 0 12px}
   .tabs{display:flex;gap:8px;padding:0 16px;margin:4px 0 14px}
   .tabs button{flex:1;padding:11px 6px;border:1px solid #E5DDCC;border-radius:999px;background:#fff;font-weight:700;font-size:13px;cursor:pointer;color:#141311}
-  .tabs button.ativo{background:#141311;color:#fff;border-color:#141311;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .tabs button.ativo{background:#141311;color:#fff;border-color:#141311}
   .foto-wrap{position:relative;margin:0 16px;height:270px;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 16px 32px rgba(0,0,0,.22);border:1px solid rgba(201,168,106,.6)}
   .foto-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(20px) brightness(.6);transform:scale(1.2);display:none}
   .foto{position:relative;width:100%;height:100%;display:block;transform-origin:center;z-index:2}
@@ -31,7 +31,6 @@
   .card{background:#fff;border:1px solid #EDE6D6;border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(20,19,17,.06);margin:0 16px 12px}
   .card h2{font-family:'Playfair Display',serif;font-size:20px;text-align:center;margin-bottom:6px}
   .card p{font-size:14px;color:#6B665E;text-align:center;margin-bottom:8px;line-height:1.5}
-  .qr{display:block;margin:8px auto;width:180px;height:180px}
   .agradecimento{font-weight:800;font-size:15px;line-height:1.4;text-align:center;margin-top:10px;color:#141311}
   label{font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;display:block;margin:14px 0 6px;text-align:left;color:#141311}
   input,select,textarea{width:100%;padding:13px 14px;border:1px solid #E5DDCC;border-radius:14px;font-size:15px;background:#FFFEFB;outline:none}
@@ -64,7 +63,7 @@
   .alerta-novo{position:fixed;top:0;left:0;right:0;background:#E11D2E;color:#fff;text-align:center;padding:14px;font-weight:900;font-size:16px;letter-spacing:.5px;z-index:999;display:none}
   .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:80}
   .menu-overlay.aberto{display:block}
-  .menu-lateral{position:fixed;top:0;right:0;width:310px;max-width:88vw;height:100vh;background:#FAF7F1;z-index:90;padding:20px;overflow:auto;transform:translateX(100%);transition:.3s;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+  .menu-lateral{position:fixed;top:0;right:0;width:310px;max-width:88vw;height:100vh;background:#FAF7F1;z-index:90;padding:20px;overflow:auto;transform:translateX(100%);transition:.3s}
   .menu-lateral.aberto{transform:translateX(0)}
   .menu-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #EDE6D6;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;font-weight:700}
   .menu-item span{font-size:12px;font-weight:500;color:#8A857B}
@@ -86,6 +85,12 @@
   .gerenciar-item button{padding:6px 10px;border-radius:999px;border:1px solid #E11D2E;background:#fff;color:#E11D2E;font-weight:700;cursor:pointer}
   .opcao-print{border:1px solid #EDE6D6;border-radius:16px;padding:13px;margin-bottom:10px;cursor:pointer;background:#fff}
   .opcao-print.ativo{border-color:#C9A86A;background:#FFF8E6;box-shadow:0 0 0 3px rgba(201,168,106,.15)}
+  .grade-escolha{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:8px 0}
+  .grade-escolha button{padding:11px 4px;border:1px solid #E5DDCC;border-radius:12px;background:#fff;font-weight:800;cursor:pointer;font-size:13px}
+  .grade-escolha button.ativo{background:#141311;color:#fff}
+  .preview-grade{border:1px dashed #C9A86A;border-radius:12px;padding:10px;background:#fff;margin-top:8px;text-align:center;font-size:12px;color:#6B665E}
+  .preview-grade .mini-grid{display:grid;gap:4px;margin:8px auto;max-width:180px}
+  .preview-grade .mini-grid div{background:#FAF7F1;border:1px solid #C9A86A;border-radius:4px;height:22px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700}
   .editor-preview{width:100%;height:270px;border:1px solid #C9A86A;border-radius:20px;overflow:hidden;background:#000;position:relative;touch-action:none}
   .editor-preview .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(20px) brightness(.6);transform:scale(1.2)}
   .editor-preview img.principal{position:relative;width:100%;height:100%;object-fit:cover;transform-origin:center;pointer-events:none;z-index:2}
@@ -103,9 +108,10 @@
 </head>
 <body>
 <div class="alerta-novo" id="alertaNovo">🔔 NOVO PEDIDO! 🔔</div>
+<audio id="audioAlerta" preload="auto"><source src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg" type="audio/ogg"><source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg"></audio>
 <div class="app">
   <div class="topbar">
-    <span class="badge"><i></i> AO VIVO</span>
+    <span class="badge"><i></i> <span id="statusTexto">AO VIVO</span></span>
     <div style="display:flex;gap:6px">
       <button class="icon-btn" onclick="abrirModal('modalConfig')">⚙️</button>
       <button class="icon-btn" onclick="abrirMenu()">☰ MENU</button>
@@ -170,22 +176,23 @@
       <div class="stat"><b id="statCaixinha">R$ 0</b><span>Caixinha</span></div>
       <div class="stat"><b id="statTocadas">0</b><span>Tocadas</span></div>
     </div>
-    <div class="switch"><span>🔔 Som de alerta grave</span><input type="checkbox" id="somAtivo" checked></div>
-    <div class="switch"><span>📳 Vibrar quando chegar pedido</span><input type="checkbox" id="vibrarAtivo" checked></div>
+    <div class="switch"><span>🔔 Som de alerta ALTO</span><input type="checkbox" id="somAtivo" checked></div>
+    <div class="switch"><span>📳 Vibrar forte quando chegar pedido</span><input type="checkbox" id="vibrarAtivo" checked></div>
     <div class="switch"><span>🎤 Aceitando pedidos agora</span><input type="checkbox" id="aceitando" checked onchange="atualizarStatus()"></div>
     <div class="card">
-      <h2>🔔 Som grave e realista</h2>
-      <p>Igual 99 / iFood de verdade - grave, encorpado, de aparelho profissional. Testa de fone!</p>
-      <div class="som-opcao ativo" id="som-grave" onclick="escolherSom('grave')"><span><b>🔊 Grave Profissional</b><br><small>Recomendado - Tum-tum grave igual 99</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('grave')">▶️ Ouvir</button></div>
-      <div class="som-opcao" id="som-sino-grave" onclick="escolherSom('sino-grave')"><span><b>🔔 Sino Grave</b><br><small>Sino de igreja, grave e elegante</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('sino-grave')">▶️ Ouvir</button></div>
-      <div class="som-opcao" id="som-99grave" onclick="escolherSom('99grave')"><span><b>🚕 99 Grave</b><br><small>Bi-bi grave igual corrida chegando</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('99grave')">▶️ Ouvir</button></div>
-      <label>Volume do alerta - grave</label>
-      <input type="range" id="volumeSom" min="10" max="100" value="90" oninput="document.getElementById('outVol').innerText=this.value+'%'">
-      <div style="text-align:right;font-size:12px;font-weight:700"><span id="outVol">90%</span></div>
-      <label>Grave / Agudo</label>
-      <input type="range" id="graveSom" min="0" max="100" value="85" oninput="document.getElementById('outGrave').innerText=this.value+'% grave'">
-      <div style="text-align:right;font-size:12px;font-weight:700"><span id="outGrave">85% grave</span></div>
-      <button class="btn btn-preto" onclick="testarSomAtual()">🔔 TESTAR O SOM ESCOLHIDO</button>
+      <h2>🔔 Som ALTO igual 99 / iFood</h2>
+      <p>Agora BEM ALTO! Dá pra ouvir do outro lado do bar. Clica em Ouvir e aumenta o volume do celular!</p>
+      <div class="som-opcao ativo" id="som-99alto" onclick="escolherSom('99alto')"><span><b>🚕 99 ALTO - Recomendado</b><br><small>Bi-bi-bi FORTE igual corrida chegando</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('99alto')">▶️ Ouvir</button></div>
+      <div class="som-opcao" id="som-ifoodalto" onclick="escolherSom('ifoodalto')"><span><b>🛵 iFood ALTO</b><br><small>Plim-plim FORTE igual delivery</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('ifoodalto')">▶️ Ouvir</button></div>
+      <div class="som-opcao" id="som-grave" onclick="escolherSom('grave')"><span><b>🔊 Grave Profissional</b><br><small>Tum-tum grave e encorpado</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('grave')">▶️ Ouvir</button></div>
+      <label>Volume do alerta - deixa no máximo!</label>
+      <input type="range" id="volumeSom" min="10" max="150" value="150" oninput="document.getElementById('outVol').innerText=this.value+'% - MÁXIMO!'">
+      <div style="text-align:right;font-size:12px;font-weight:700"><span id="outVol">150% - MÁXIMO!</span></div>
+      <label>Repetir quantas vezes?</label>
+      <select id="repetirSom"><option value="3">3 vezes - igual 99 (recomendado)</option><option value="1">1 vez</option><option value="5">5 vezes - bem alto</option><option value="10">Até eu ver (10x)</option></select>
+      <button class="btn btn-preto" onclick="testarSomAtual()">🔊 TESTAR O SOM BEM ALTO</button>
+      <button class="btn btn-branco" onclick="desbloquearSom()">🔓 LIBERAR SOM ALTO NO CELULAR (clica 1x antes do show)</button>
+      <p style="font-size:12px;margin-top:8px">⚠️ Dica: antes do show, clica em LIBERAR SOM, deixa o volume do celular no máximo e não deixa no silencioso!</p>
     </div>
     <div style="display:flex;gap:8px;margin:0 16px 12px">
       <button class="btn btn-branco" style="margin:0" onclick="limparTocadas()">🧹 Limpar tocadas</button>
@@ -224,7 +231,7 @@
   <div class="menu-item" onclick="abrirModal('modalRepertorio');fecharMenu()">🎵 Meu Repertório <span>Adicionar música →</span></div>
   <div class="menu-item" onclick="trocarAba('cantores');fecharMenu()">⭐ Cantores <span>Quem usa o sistema →</span></div>
   <div class="menu-secao">🖨️ IMPRIMIR QR CODE</div>
-  <div class="menu-item" onclick="abrirModal('modalPrint');fecharMenu()">🖨️ Imprimir QR Code <span>5 tamanhos de display →</span></div>
+  <div class="menu-item" onclick="abrirModal('modalPrint');fecharMenu()">🖨️ Imprimir QR Code <span>Grade por folha A4 →</span></div>
   <div class="menu-secao">💾 BACKUP E DADOS</div>
   <div class="menu-item" onclick="exportarBackup()">📥 Exportar Backup <span>Baixar tudo</span></div>
   <div class="menu-item" onclick="document.getElementById('inputBackup').click()">📤 Importar Backup <span>Restaurar</span></div>
@@ -234,7 +241,7 @@
   <div class="menu-item" onclick="copiarLink()">🔗 Copiar Meu Link <span>QR do show</span></div>
   <div class="menu-item" onclick="copiarPix()">💛 Copiar PIX <span>30499462882</span></div>
   <div class="menu-secao">ℹ️ SISTEMA</div>
-  <div class="menu-item">Versão <span>v7.0 Premium</span></div>
+  <div class="menu-item">Versão <span>v8.0 - Som Alto + Grade A4</span></div>
   <input type="file" id="inputBackup" accept=".json" style="display:none" onchange="importarBackup(event)">
 </div>
 
@@ -291,30 +298,51 @@
 </div></div>
 
 <div class="modal" id="modalPrint"><div class="modal-box">
-  <h2 style="font-family:'Playfair Display',serif">🖨️ Imprimir SÓ o QR Code</h2>
-  <p style="font-size:13px;color:#6B665E;text-align:center">Sem foto, sem menu! Só QR + frase + PIX. Premium!</p>
-  <div class="opcao-print ativo" data-formato="mini" onclick="escolherFormato(this,'mini')"><b>1. Display Pequenininho - 10 x 15 cm</b><br><small>3x5 - o que você usa na mesa • 20 por folha A4</small></div>
-  <div class="opcao-print" data-formato="a6" onclick="escolherFormato(this,'a6')"><b>2. A6 - 10,5 x 14,8 cm</b><br><small>Mesa normal • 4 por folha</small></div>
-  <div class="opcao-print" data-formato="dl" onclick="escolherFormato(this,'dl')"><b>3. DL - 9,9 x 21 cm</b><br><small>Balcão / caixa • 3 por folha</small></div>
-  <div class="opcao-print" data-formato="a5" onclick="escolherFormato(this,'a5')"><b>4. A5 - 14,8 x 21 cm</b><br><small>Mesa grande • 2 por folha</small></div>
-  <div class="opcao-print" data-formato="a4" onclick="escolherFormato(this,'a4')"><b>5. A4 - 21 x 29,7 cm</b><br><small>Entrada • 1 por folha</small></div>
-  <label>Quantas cópias por folha?</label>
-  <select id="qtdPrint"><option value="auto">Automático (enche a folha)</option><option value="1">Só 1</option><option value="4">4</option><option value="8">8</option><option value="20">20</option></select>
-  <button class="btn" onclick="imprimirQR()">🖨️ IMPRIMIR AGORA</button>
+  <h2 style="font-family:'Playfair Display',serif">🖨️ Imprimir QR Code - Grade A4</h2>
+  <p style="font-size:13px;color:#6B665E;text-align:center">Agora tudo numa folha só! Um do lado do outro e um embaixo do outro, como você falou!</p>
+  <label>1. Tamanho do cartão</label>
+  <div class="opcao-print ativo" data-formato="mini" onclick="escolherFormato(this,'mini')"><b>1. Pequenininho - 10 x 15 cm</b><br><small>3x5 - o que você usa na mesa</small></div>
+  <div class="opcao-print" data-formato="a6" onclick="escolherFormato(this,'a6')"><b>2. A6 - 10,5 x 14,8 cm</b><br><small>Mesa normal</small></div>
+  <div class="opcao-print" data-formato="dl" onclick="escolherFormato(this,'dl')"><b>3. DL - 9,9 x 21 cm</b><br><small>Balcão / caixa</small></div>
+  <div class="opcao-print" data-formato="a5" onclick="escolherFormato(this,'a5')"><b>4. A5 - 14,8 x 21 cm</b><br><small>Mesa grande</small></div>
+  <div class="opcao-print" data-formato="a4" onclick="escolherFormato(this,'a4')"><b>5. A4 - 21 x 29,7 cm</b><br><small>Entrada - 1 por folha</small></div>
+
+  <label>2. Quantos por folha A4? (grade)</label>
+  <div class="grade-escolha" id="gradeEscolha">
+    <button onclick="escolherGrade(this,1)">1<br><small>1 folha</small></button>
+    <button onclick="escolherGrade(this,2)">2<br><small>lado a lado</small></button>
+    <button class="ativo" onclick="escolherGrade(this,4)">4<br><small>2x2</small></button>
+    <button onclick="escolherGrade(this,6)">6<br><small>2x3</small></button>
+    <button onclick="escolherGrade(this,8)">8<br><small>2x4</small></button>
+    <button onclick="escolherGrade(this,10)">10<br><small>2x5</small></button>
+    <button onclick="escolherGrade(this,12)">12<br><small>3x4</small></button>
+    <button onclick="escolherGrade(this,20)">20<br><small>4x5</small></button>
+  </div>
+  <div class="preview-grade" id="previewGrade">
+    <b>Prévia da folha A4:</b>
+    <div class="mini-grid" id="miniGrid" style="grid-template-columns:1fr 1fr"></div>
+    <span id="textoGrade">4 cartões por folha A4 - 2 do lado, 2 embaixo - 1 folha só!</span>
+  </div>
+
+  <label>3. Quantas folhas A4 quer imprimir?</label>
+  <select id="qtdFolhas"><option value="1">1 folha</option><option value="2">2 folhas</option><option value="5">5 folhas</option><option value="10">10 folhas</option></select>
+  <button class="btn" onclick="imprimirQR()">🖨️ IMPRIMIR AGORA - TUDO NUMA FOLHA SÓ!</button>
   <button class="btn btn-branco" onclick="fecharModal('modalPrint')">FECHAR</button>
+  <p style="font-size:12px;color:#8A857B;margin-top:8px">⚠️ Na tela de impressão do celular: escolha "Salvar como PDF", papel A4, e marque "Sem margens" ou "Margens: Nenhuma" pra caber tudo!</p>
 </div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
   let REPERTORIO = JSON.parse(localStorage.getItem('pedeai_repertorio_v3')||'{}');
-  let gorjeta=0, formatoPrint='mini', somEscolhido=localStorage.getItem('pedeai_som_v7')||'grave';
+  let gorjeta=0, formatoPrint='mini', qtdPorFolha=4, somEscolhido=localStorage.getItem('pedeai_som_v8')||'99alto';
   let pedidos=JSON.parse(localStorage.getItem('pedeai_pedidos')||'[]');
   let cantores=JSON.parse(localStorage.getItem('pedeai_cantores')||'[{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}]');
   let config=JSON.parse(localStorage.getItem('pedeai_config')||'{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","link":"https://pedeai-andretaki.com","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}');
   let ajusteFoto = JSON.parse(localStorage.getItem('pedeai_ajuste_foto')||'{"zoom":85,"x":0,"y":0,"modo":"encher"}');
+  let audioCtx=null;
 
-  function toast(m){ const t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
+  function toast(m){ const t=document.getElementById('toast'); t.innerText=m; t.style.display='block'; setTimeout(()=>t.style.display='none',2800); }
   function abrirMenu(){ document.getElementById('menuLateral').classList.add('aberto'); document.getElementById('menuOverlay').classList.add('aberto'); }
   function fecharMenu(){ document.getElementById('menuLateral').classList.remove('aberto'); document.getElementById('menuOverlay').classList.remove('aberto'); }
   function trocarAba(aba){
@@ -326,7 +354,7 @@
     if(aba==='cantores') renderCantores();
     window.scrollTo(0,0);
   }
-  function abrirModal(id){ document.getElementById(id).classList.add('aberto'); if(id==='modalRepertorio') renderGerenciarModal(); if(id==='modalConfig') document.getElementById('previewFoto').src=config.foto; }
+  function abrirModal(id){ document.getElementById(id).classList.add('aberto'); if(id==='modalRepertorio') renderGerenciarModal(); if(id==='modalConfig') document.getElementById('previewFoto').src=config.foto; if(id==='modalPrint') atualizarPreviewGrade(); }
   function fecharModal(id){ document.getElementById(id).classList.remove('aberto'); }
   function aplicarAjusteNaFoto(){
     const img=document.getElementById('fotoCantor'), bg=document.getElementById('fotoBg');
@@ -396,88 +424,123 @@
   function resetarFoto(){ ajusteFoto={zoom:85,x:0,y:0,modo:'encher'}; document.getElementById('sliderZoom').value=85; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; atualizarBotoesModo(); atualizarEditor(); }
   function salvarAjusteFoto(){ localStorage.setItem('pedeai_ajuste_foto', JSON.stringify(ajusteFoto)); aplicarAjusteNaFoto(); fecharModal('modalFoto'); toast('Foto ajustada e salva! ✅'); }
 
-  // SOM GRAVE E REALISTA - IGUAL 99 / IFOOD DE VERDADE
-  function tocarNotaGrave(ctx, freq, inicio, duracao, volume, tipo, graveQtd){
-    // Nota grave com harmônicos pra parecer sino / aparelho de verdade, não apito
-    const osc=ctx.createOscillator(), gain=ctx.createGain(), osc2=ctx.createOscillator(), gain2=ctx.createGain();
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc2.connect(gain2); gain2.connect(ctx.destination);
-    osc.frequency.value=freq; osc.type=tipo||'sine';
-    osc2.frequency.value=freq*2; osc2.type='sine';
-    // graveQtd controla quanto de grave: mais grave = mais baixo
-    const graveFator = (graveQtd||85)/100;
-    gain.gain.setValueAtTime(0.0001, inicio);
-    gain.gain.exponentialRampToValueAtTime(volume, inicio+0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, inicio+duracao);
-    gain2.gain.setValueAtTime(0.0001, inicio);
-    gain2.gain.exponentialRampToValueAtTime(volume*0.25*(1-graveFator*0.5), inicio+0.02);
-    gain2.gain.exponentialRampToValueAtTime(0.0001, inicio+duracao*0.6);
-    osc.start(inicio); osc.stop(inicio+duracao+0.05);
-    osc2.start(inicio); osc2.stop(inicio+duracao*0.6+0.05);
+  // SOM BEM ALTO - IGUAL 99 / IFOOD QUANDO CHEGA CORRIDA
+  function desbloquearSom(){
+    try{
+      if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const osc=audioCtx.createOscillator(), g=audioCtx.createGain();
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.frequency.value=880; g.gain.value=0.0001; osc.start(); osc.stop(audioCtx.currentTime+0.05);
+    }catch(e){}
+    const a=document.getElementById('audioAlerta'); if(a){ a.volume=1; a.play().catch(()=>{}); }
+    toast('Som liberado! 🔊 Agora vai tocar BEM ALTO!');
+    // Toca o teste alto na hora pra confirmar
+    setTimeout(()=>tocarAlerta(somEscolhido, true), 300);
   }
-  function tocarAlerta(tipo){
+  function tocarBipe(ctx, destino, freq, inicio, duracao, volume, tipo){
+    const osc=ctx.createOscillator(), gain=ctx.createGain();
+    osc.connect(gain); gain.connect(destino);
+    osc.frequency.value=freq; osc.type=tipo||'square';
+    // Ataque rápido e volume ALTO, sem ficar baixinho
+    gain.gain.setValueAtTime(0.0001, inicio);
+    gain.gain.exponentialRampToValueAtTime(volume, inicio+0.015);
+    gain.gain.setValueAtTime(volume, inicio+duracao*0.7);
+    gain.gain.exponentialRampToValueAtTime(0.0001, inicio+duracao);
+    osc.start(inicio); osc.stop(inicio+duracao+0.05);
+  }
+  function tocarAlerta(tipo, forcar){
+    if(!forcar && !document.getElementById('somAtivo').checked) return;
     const escolha = tipo || somEscolhido;
     const volEl=document.getElementById('volumeSom');
-    const vol = ((volEl?parseInt(volEl.value):90)/100)*0.9;
-    const graveEl=document.getElementById('graveSom');
-    const graveQtd = graveEl?parseInt(graveEl.value):85;
-    // Frequências GRAVES: 220Hz, 330Hz, 440Hz - igual aparelho de 99 / iFood, não agudo 1300Hz!
-    const base = 220 + (100-graveQtd)*1.2; // quanto mais grave, mais baixo
+    const volBase = volEl?parseInt(volEl.value):150;
+    const vol = Math.min(volBase/100, 1.5); // até 150% - BEM ALTO!
+    const repetir = forcar ? 1 : parseInt(document.getElementById('repetirSom')?.value||3);
     try{
-      const ctx=new (window.AudioContext||window.webkitAudioContext)();
-      const t=ctx.currentTime;
-      if(escolha==='grave'){
-        // Grave Profissional: tum - tum grave, igual 99 quando chega corrida
-        tocarNotaGrave(ctx, base, t, 0.45, vol, 'sine', graveQtd);
-        tocarNotaGrave(ctx, base*1.5, t+0.30, 0.55, vol, 'sine', graveQtd);
-      } else if(escolha==='sino-grave'){
-        // Sino Grave: sino de igreja grave, elegante
-        tocarNotaGrave(ctx, base*1.5, t, 1.0, vol*0.7, 'sine', graveQtd);
-        tocarNotaGrave(ctx, base, t+0.08, 1.0, vol*0.6, 'sine', graveQtd);
-        tocarNotaGrave(ctx, base*2, t+0.05, 0.7, vol*0.3, 'sine', graveQtd);
-      } else if(escolha==='99grave'){
-        // 99 Grave: bi-bi grave duplo
-        tocarNotaGrave(ctx, base*1.25, t, 0.22, vol, 'triangle', graveQtd);
-        tocarNotaGrave(ctx, base*1.25, t+0.32, 0.22, vol, 'triangle', graveQtd);
-        tocarNotaGrave(ctx, base*1.5, t+0.64, 0.45, vol, 'triangle', graveQtd);
-      } else {
-        tocarNotaGrave(ctx, base, t, 0.45, vol, 'sine', graveQtd);
-        tocarNotaGrave(ctx, base*1.5, t+0.30, 0.55, vol, 'sine', graveQtd);
+      if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const comp=audioCtx.createDynamicsCompressor();
+      comp.threshold.value=-10; comp.ratio.value=12; comp.connect(audioCtx.destination);
+      for(let r=0;r<repetir;r++){
+        const t0=audioCtx.currentTime + r*0.9 + 0.05;
+        if(escolha==='99alto'){
+          // 99: bi-bi-bi FORTE, igual corrida chegando - 880Hz bem alto + 1320Hz
+          tocarBipe(audioCtx, comp, 880, t0, 0.22, vol, 'square');
+          tocarBipe(audioCtx, comp, 880, t0+0.30, 0.22, vol, 'square');
+          tocarBipe(audioCtx, comp, 1320, t0+0.60, 0.35, vol, 'square');
+        } else if(escolha==='ifoodalto'){
+          // iFood: plim-plim FORTE
+          tocarBipe(audioCtx, comp, 1046, t0, 0.25, vol, 'triangle');
+          tocarBipe(audioCtx, comp, 1568, t0+0.28, 0.40, vol, 'triangle');
+        } else {
+          // Grave: tum-tum grave mas ALTO
+          tocarBipe(audioCtx, comp, 220, t0, 0.45, vol, 'sine');
+          tocarBipe(audioCtx, comp, 330, t0+0.35, 0.55, vol, 'sine');
+        }
       }
     }catch(e){}
-    if(!tipo && document.getElementById('vibrarAtivo').checked && navigator.vibrate){ navigator.vibrate([180,80,180,80,300]); }
+    // Fallback: arquivo de áudio alto também
+    try{ const a=document.getElementById('audioAlerta'); if(a){ a.volume=1; a.currentTime=0; a.play().catch(()=>{}); } }catch(e){}
+    if(document.getElementById('vibrarAtivo').checked && navigator.vibrate){ navigator.vibrate([300,100,300,100,500,100,300]); }
     if(!tipo){
       const alerta=document.getElementById('alertaNovo');
-      alerta.style.display='block'; setTimeout(()=>alerta.style.display='none',4000);
+      alerta.style.display='block'; setTimeout(()=>alerta.style.display='none',5000);
     }
   }
-  function escolherSom(tipo){ somEscolhido=tipo; localStorage.setItem('pedeai_som_v7', tipo); atualizarSomUI(); tocarAlerta(tipo); }
+  function escolherSom(tipo){ somEscolhido=tipo; localStorage.setItem('pedeai_som_v8', tipo); atualizarSomUI(); tocarAlerta(tipo, true); }
   function atualizarSomUI(){
-    ['grave','sino-grave','99grave'].forEach(s=>{
+    ['99alto','ifoodalto','grave'].forEach(s=>{
       const el=document.getElementById('som-'+s); if(el) el.classList.toggle('ativo', s===somEscolhido);
     });
   }
-  function testarSom(tipo){ tocarAlerta(tipo); toast('Ouviu? Esse é grave e realista! 🔊'); }
-  function testarSomAtual(){ tocarAlerta(somEscolhido); toast('Esse é o som que vai tocar quando chegar pedido! 🔊'); }
-  function escolherFormato(el, formato){ document.querySelectorAll('.opcao-print').forEach(d=>d.classList.remove('ativo')); el.classList.add('ativo'); formatoPrint=formato; }
+  function testarSom(tipo){ tocarAlerta(tipo, true); toast('Ouviu? Agora tá BEM ALTO! 🔊'); }
+  function testarSomAtual(){ tocarAlerta(somEscolhido, true); toast('Esse é o som que vai tocar BEM ALTO quando chegar pedido! 🔊'); }
+
+  // IMPRESSÃO GRADE A4 - UM DO LADO DO OUTRO E UM EMBAIXO DO OUTRO!
+  function escolherFormato(el, formato){
+    document.querySelectorAll('.opcao-print').forEach(d=>d.classList.remove('ativo'));
+    el.classList.add('ativo'); formatoPrint=formato; atualizarPreviewGrade();
+  }
+  function escolherGrade(el, qtd){
+    document.querySelectorAll('#gradeEscolha button').forEach(b=>b.classList.remove('ativo'));
+    el.classList.add('ativo'); qtdPorFolha=qtd; atualizarPreviewGrade();
+  }
+  function gradeCols(qtd){
+    if(qtd<=1) return 1;
+    if(qtd===2) return 2;
+    if(qtd===4) return 2;
+    if(qtd===6) return 2;
+    if(qtd===8) return 2;
+    if(qtd===10) return 2;
+    if(qtd===12) return 3;
+    if(qtd===20) return 4;
+    return 2;
+  }
+  function atualizarPreviewGrade(){
+    const cols=gradeCols(qtdPorFolha);
+    const rows=Math.ceil(qtdPorFolha/cols);
+    const grid=document.getElementById('miniGrid'); if(!grid) return;
+    grid.style.gridTemplateColumns=`repeat(${cols},1fr)`;
+    grid.innerHTML='';
+    for(let i=0;i<qtdPorFolha;i++){ const d=document.createElement('div'); d.innerText='QR'; grid.appendChild(d); }
+    document.getElementById('textoGrade').innerText=`${qtdPorFolha} cartões por folha A4 - ${cols} do lado, ${rows} embaixo - 1 folha só!`;
+  }
   function imprimirQR(){
     fecharModal('modalPrint');
-    const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data='+encodeURIComponent(config.link);
-    const formatos={
-      mini:{titulo:'10 x 15 cm - Premium', w:'10cm', h:'15cm', qtd:20, qr:'65px', fonte:'9px'},
-      a6:{titulo:'A6 - 10,5 x 14,8 cm', w:'10.5cm', h:'14.8cm', qtd:4, qr:'75px', fonte:'10px'},
-      dl:{titulo:'DL - 9,9 x 21 cm', w:'9.9cm', h:'21cm', qtd:3, qr:'85px', fonte:'10px'},
-      a5:{titulo:'A5 - 14,8 x 21 cm', w:'14.8cm', h:'21cm', qtd:2, qr:'110px', fonte:'13px'},
-      a4:{titulo:'A4 - 21 x 29,7 cm', w:'21cm', h:'29.7cm', qtd:1, qr:'180px', fonte:'16px'}
-    };
-    const f=formatos[formatoPrint];
-    let qtdSel=document.getElementById('qtdPrint').value;
-    let qtd = qtdSel==='auto' ? f.qtd : parseInt(qtdSel);
-    let cartao=`<div style="width:${f.w};height:${f.h};border:1px solid #C9A86A;border-radius:10px;padding:10px;text-align:center;font-family:Arial;background:#FAF7F1;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;page-break-inside:avoid"><div style="font-size:${f.fonte};font-weight:900;letter-spacing:1px">PEDE <span style="color:#C9A86A">AÍ</span> 🎤</div><div style="font-size:${f.fonte};font-weight:700;margin:3px 0">${config.nome}</div><img src="${qrUrl}" style="width:${f.qr};height:${f.qr};border:2px solid #141311;border-radius:8px"><div style="font-size:${f.fonte};font-weight:700;margin-top:3px">Escaneie e peça sua música!</div><div style="font-size:${f.fonte};font-weight:900;line-height:1.3;margin-top:4px">OBRIGADO POR APOIAR UM ARTISTA 🙏🏻<br>DEUS ABENÇOE 🙏</div><div style="font-size:${f.fonte};margin-top:4px">PIX: ${config.pix}<br>${config.pixNome}</div></div>`;
-    let todos=''; for(let i=0;i<qtd;i++) todos+=cartao;
+    const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=500x500&data='+encodeURIComponent(config.link);
+    const qtdFolhas=parseInt(document.getElementById('qtdFolhas').value||1);
+    const cols=gradeCols(qtdPorFolha);
+    const rows=Math.ceil(qtdPorFolha/cols);
+    // Card flexível que preenche a grade, sem tamanho fixo em cm que quebra a folha!
+    const cartao=`<div style="border:1.5px solid #141311;border-radius:10px;padding:8px;text-align:center;font-family:Arial;background:#FAF7F1;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0"><div style="font-size:14px;font-weight:900;letter-spacing:1px">PEDE <span style="color:#C9A86A">AÍ</span> 🎤</div><div style="font-size:13px;font-weight:700;margin:2px 0">${config.nome}</div><img src="${qrUrl}" style="width:62%;aspect-ratio:1;object-fit:contain"><div style="font-size:11px;font-weight:700;margin-top:2px">Escaneie e peça sua música!</div><div style="font-size:11px;font-weight:900;line-height:1.3;margin-top:3px">OBRIGADO POR APOIAR UM ARTISTA 🙏🏻<br>DEUS ABENÇOE 🙏</div><div style="font-size:11px;margin-top:3px">PIX: ${config.pix}<br>${config.pixNome}</div><div style="font-size:8px;color:#888;margin-top:2px">Corte aqui ✂️</div></div>`;
+    let paginas='';
+    for(let f=0;f<qtdFolhas;f++){
+      let cards=''; for(let i=0;i<qtdPorFolha;i++) cards+=cartao;
+      paginas+=`<div style="width:210mm;height:297mm;padding:8mm;box-sizing:border-box;display:grid;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr);gap:4mm;page-break-after:always;background:#fff">${cards}</div>`;
+    }
     const win=window.open('','_blank');
-    win.document.write(`<html><head><title>QR Premium - ${config.nome} - ${f.titulo}</title><style>@page{size:A4;margin:5mm} body{margin:0;padding:5mm;display:flex;flex-wrap:wrap;gap:4mm;justify-content:center;background:#fff}</style></head><body>${todos}<script>window.onload=function(){setTimeout(()=>window.print(),600)}<\/script></body></html>`);
-    win.document.close(); toast('Imprimindo Premium: '+f.titulo+'! 🖨️');
+    win.document.write(`<html><head><title>QR Grade A4 - ${config.nome} - ${qtdPorFolha} por folha</title><style>@page{size:A4;margin:0} *{margin:0;padding:0;box-sizing:border-box} body{background:#fff} @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>${paginas}<script>window.onload=function(){setTimeout(()=>window.print(),800)}<\/script></body></html>`);
+    win.document.close(); toast(`Imprimindo: ${qtdPorFolha} por folha, ${qtdFolhas} folha(s) - tudo numa folha só! 🖨️`);
   }
   function renderRepertorio(filtro){
     const box=document.getElementById('repertorio');
@@ -579,12 +642,12 @@
       try{
         const d=JSON.parse(reader.result);
         if(d.config) config=d.config; if(d.pedidos) pedidos=d.pedidos; if(d.cantores) cantores=d.cantores; if(d.REPERTORIO) REPERTORIO=d.REPERTORIO; if(d.ajusteFoto) ajusteFoto=d.ajusteFoto; if(d.somEscolhido) somEscolhido=d.somEscolhido;
-        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_ajuste_foto',JSON.stringify(ajusteFoto)); localStorage.setItem('pedeai_som_v7', somEscolhido);
+        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_ajuste_foto',JSON.stringify(ajusteFoto)); localStorage.setItem('pedeai_som_v8', somEscolhido);
         aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); fecharMenu(); toast('Backup restaurado! ✅');
       }catch(err){ toast('Arquivo de backup inválido'); }
     }; reader.readAsText(file);
   }
-  aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); atualizarSomUI();
+  aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); atualizarSomUI(); atualizarPreviewGrade();
 </script>
 </body>
 </html>
