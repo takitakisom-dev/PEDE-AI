@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEDE AÍ v17.1 - Completo</title>
+<title>PEDE AÍ v17.2 - QR pra Imprimir</title>
 <style>
 *{box-sizing:border-box} body{font-family:system-ui;background:#0f0f1a;color:#fff;margin:0;padding:0;padding-bottom:80px}
 .top{padding:16px} .card{background:#1e1e2e;border-radius:16px;padding:16px;margin:12px}
@@ -18,13 +18,15 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 .menu button{background:none;width:auto;font-size:12px;padding:6px}
 .menu button.ativo{color:#FFD700}
 .stats{display:flex;gap:10px} .stat{flex:1;background:#2a2a3d;border-radius:12px;padding:12px;text-align:center}
-.qr{font-size:80px;text-align:center}
+.poster{background:#fff;color:#000;border-radius:16px;padding:20px;text-align:center}
+.poster img{width:220px;height:220px}
+@media print{ body{background:#fff} .menu,.no-print{display:none!important} .top,.card{margin:0} #painel .card:not(#aba_qr){display:none!important} #aba_qr{display:block!important} }
 </style>
 </head>
 <body>
 <div class="top">
-<h1>🎤 PEDE AÍ <span class="badge">v17.1 COMPLETO</span></h1>
-<p id="top_nome">By Taki Artesanal</p>
+<h1>🎤 PEDE AÍ <span class="badge">v17.2 QR PRA IMPRIMIR</span></h1>
+<p>By Taki Artesanal</p>
 
 <div id="tela_login" class="card">
   <h2>Entrar / Criar</h2>
@@ -37,7 +39,6 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
     <input id="c_wpp" placeholder="WhatsApp Ex: 5511999999999">
     <select id="c_plano"><option value="basico">BÁSICO R$97 - Eu crio meu repertório</option><option value="premium">PREMIUM R$147 - Com Repertório do PEDE AÍ já pronto!</option></select>
     <button class="green" onclick="criar()">CRIAR AGORA 🚀</button>
-    <p style="font-size:13px">No PREMIUM, o Repertório do PEDE AÍ já vem pronto! No BÁSICO, você cria do zero, mas depois pode apertar o botão dourado dentro do Repertório pra pegar pronto também!</p>
   </div>
   <button class="gold" onclick="entrarMestre()">👑 SOU MESTRE - André</button>
 </div>
@@ -45,20 +46,14 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 <div id="painel" class="hidden">
   <div id="aba_inicio" class="card">
     <h2>🏠 Olá, <span id="p_nome"></span>!</h2>
-    <div class="stats">
-      <div class="stat"><b id="st_hoje">R$ 0</b><br>Hoje</div>
-      <div class="stat"><b id="st_pedidos">0</b><br>Pedidos</div>
-      <div class="stat"><b id="st_musicas">0</b><br>Músicas</div>
-    </div>
+    <div class="stats"><div class="stat"><b id="st_hoje">R$ 0</b><br>Hoje</div><div class="stat"><b id="st_pedidos">0</b><br>Pedidos</div><div class="stat"><b id="st_musicas">0</b><br>Músicas</div></div>
     <p>🔗 Seu link: <b id="p_link"></b></p>
     <button class="green" onclick="copiarLink()">📋 COPIAR LINK PRA MESA</button>
     <button onclick="irAba('pedidos')">🔔 VER PEDIDOS QUE CHEGARAM</button>
-    <p>💡 Dica: Coloca seu QR na mesa que a caixinha vem!</p>
   </div>
 
   <div id="aba_pedidos" class="card hidden">
     <h2>🔔 Pedidos Ao Vivo</h2>
-    <p>Quando chegar pedido, toca um som e aparece aqui!</p>
     <div id="lista_pedidos"></div>
     <button class="gray" onclick="limparPedidos()">Limpar pedidos já tocados</button>
   </div>
@@ -66,7 +61,7 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
   <div id="aba_repertorio" class="card hidden">
     <h2>🎵 Meu Repertório <span class="badge">Auto + 🗑️</span></h2>
     <button class="gold" onclick="pegarRepertorioPedeAi()">🎵 QUERO COMEÇAR COM O REPERTÓRIO DO PEDE AÍ JÁ PRONTO!</button>
-    <p style="font-size:13px">Aperta aqui que vem todas as músicas mais pedidas de uma vez! Depois você só apaga as que não canta com o 🗑️!</p>
+    <p style="font-size:13px">Aperta aqui que vem todas as músicas mais pedidas de uma vez! Depois só apaga as que não canta com o 🗑️!</p>
     <input id="nova_musica" placeholder="Nova música Ex: Evidências - Chitãozinho">
     <button onclick="addMusica()">+ ADICIONAR MINHA MÚSICA</button>
     <input id="busca" placeholder="🔍 Buscar música..." oninput="render()">
@@ -79,16 +74,28 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
     <p>Seu PIX: <b id="caixinha_pix"></b></p>
     <input id="add_valor" type="number" placeholder="Valor que recebeu Ex: 20">
     <button class="green" onclick="addCaixinha()">+ REGISTRAR QUE RECEBI</button>
-    <p>Todo pedido que chega, o cliente já vê seu PIX pra te dar gorjeta!</p>
   </div>
 
   <div id="aba_qr" class="card hidden">
-    <h2>📱 Meu QR / Compartilhar</h2>
-    <div class="qr">📷</div>
-    <p style="text-align:center"><b id="qr_sala"></b><br>Aponta a câmera!</p>
-    <button class="green" onclick="copiarLink()">📋 COPIAR LINK</button>
-    <button onclick="compartilharWpp()">📱 MANDAR NO WHATSAPP</button>
-    <p>Imprime esse QR e coloca na mesa do show!</p>
+    <h2>📱 Meu QR / Compartilhar - IGUAL O SEU!</h2>
+    <!-- POSTER PRA IMPRIMIR - IGUAL O SEU LÁ! -->
+    <div class="poster" id="poster">
+      <div style="font-size:32px;font-weight:900">🎤 PEDE AÍ</div>
+      <div style="font-size:20px;font-weight:800;margin:6px 0">PEDE SUA MÚSICA!<br><span id="qr_nome">ANDRÉ TAKI</span></div>
+      <img id="qr_img" src="" alt="QR Code">
+      <div style="font-size:16px;font-weight:800;margin:8px 0">📱 APONTA A CÂMERA!</div>
+      <div style="font-size:14px">1. Aponta a câmera<br>2. Escolhe sua música<br>3. Manda pro cantor!</div>
+      <div style="margin-top:12px;background:#ff2d55;color:#fff;padding:10px;border-radius:10px">
+        <div style="font-size:13px">💰 CAIXINHA - PIX</div>
+        <div id="qr_pix" style="font-size:18px;font-weight:900">30499462882</div>
+        <div style="font-size:12px">Sua gorjeta faz o show continuar!</div>
+      </div>
+      <div style="font-size:12px;margin-top:8px">Sala: <b id="qr_sala_txt"></b> • pedeai.com.br/?sala=<span id="qr_sala2"></span></div>
+    </div>
+    <button class="green no-print" onclick="imprimirQR()">🖨️ IMPRIMIR MEU QR PRA COLOCAR NA MESA</button>
+    <button class="no-print" onclick="copiarLink()">📋 COPIAR LINK</button>
+    <button class="no-print" onclick="compartilharWpp()">📱 MANDAR NO WHATSAPP</button>
+    <p class="no-print">Imprime, coloca num porta-retrato na mesa, e deixa o cliente pedir sozinho!</p>
   </div>
 
   <div id="aba_config" class="card hidden">
@@ -110,7 +117,7 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
   </div>
 </div>
 
-<div class="card">
+<div class="card no-print">
   <h3>🎵 Teste como Cliente:</h3>
   <input id="cl_sala" placeholder="Sala do cantor Ex: TAKI123">
   <button class="gray" onclick="verComoCliente()">VER COMO CLIENTE VÊ</button>
@@ -132,7 +139,7 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 function getDB(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function setDB(k,v){localStorage.setItem(k,JSON.stringify(v))}
 let master=getDB('pedeai_master',["Sozinho - Caetano Veloso","Como Nossos Pais - Elis Regina","Aquarela - Toquinho","Garçom - Reginaldo Rossi","Evidências - Chitãozinho & Xororó","Anna Julia - Los Hermanos","Oceano - Djavan","Trem Bala - Ana Vilela","Ai Se Eu Te Pego - Michel Teló","Meu Abrigo - Melim"]);
-let salaAtual=''; let isMestre=false;
+let salaAtual='';
 function mostrarCriar(){document.getElementById('criar_box').classList.remove('hidden')}
 function criar(){
   let sala=document.getElementById('l_sala').value.trim().toUpperCase();
@@ -150,11 +157,10 @@ function entrar(){
   let cs=getDB('pedeai_cantores',{});
   if(salaAtual==='TAKI123' && !cs[salaAtual]){cs[salaAtual]={nome:'André Taki',sala:'TAKI123',pix:'30499462882',wpp:'5512992209787',plano:'premium',auto:true,repertorio:[...master],excluidas:[],pedidos:[],caixinha:0,foto:''};setDB('pedeai_cantores',cs);}
   if(!cs[salaAtual]){alert('Sala não encontrada! Cria primeiro!');return;}
-  isMestre = salaAtual==='TAKI123';
   document.getElementById('tela_login').classList.add('hidden');
   document.getElementById('painel').classList.remove('hidden');
   document.getElementById('menu').classList.remove('hidden');
-  if(isMestre) document.getElementById('m_mestre').classList.remove('hidden');
+  if(salaAtual==='TAKI123') document.getElementById('m_mestre').classList.remove('hidden');
   render(); irAba('inicio');
 }
 function entrarMestre(){document.getElementById('l_sala').value='TAKI123'; entrar(); irAba('mestre');}
@@ -176,32 +182,29 @@ function render(){
   document.getElementById('st_hoje').innerText='R$ '+c.caixinha.toFixed(2);
   document.getElementById('caixinha_valor').innerText='R$ '+c.caixinha.toFixed(2);
   document.getElementById('caixinha_pix').innerText=c.pix;
-  document.getElementById('qr_sala').innerText=c.sala;
+  // QR DE VERDADE - IGUAL O SEU!
+  document.getElementById('qr_nome').innerText=c.nome.toUpperCase();
+  document.getElementById('qr_pix').innerText=c.pix;
+  document.getElementById('qr_sala_txt').innerText=c.sala;
+  document.getElementById('qr_sala2').innerText=c.sala;
+  let link='https://pedeai.com.br/?sala='+c.sala;
+  document.getElementById('qr_img').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(link);
   document.getElementById('cfg_pix').value=c.pix; document.getElementById('cfg_wpp').value=c.wpp||''; document.getElementById('cfg_auto').checked=c.auto;
   let busca=(document.getElementById('busca').value||'').toLowerCase();
-  let html=''; c.repertorio.filter(m=>m.toLowerCase().includes(busca)).forEach(m=>{
-    html+=`<div class="song"><span>${m}</span><button class="del" onclick="excluir('${m.replace(/'/g,"")}')">🗑️</button></div>`;
-  });
-  document.getElementById('lista_rep').innerHTML=html||'Sem música ainda... Aperta o botão dourado lá em cima pra pegar o Repertório do PEDE AÍ pronto!';
+  let html=''; c.repertorio.filter(m=>m.toLowerCase().includes(busca)).forEach(m=>{ html+=`<div class="song"><span>${m}</span><button class="del" onclick="excluir('${m.replace(/'/g,"")}')">🗑️</button></div>`; });
+  document.getElementById('lista_rep').innerHTML=html||'Sem música ainda... Aperta o botão dourado lá em cima!';
   let hp=''; c.pedidos.slice().reverse().forEach(p=>{ hp+=`<div class="song"><span>🔔 ${p.musica} - ${p.nome} - ${p.mesa}</span><button style="width:80px;background:#25D366" onclick="marcarTocado()">✅ TOQUEI</button></div>` });
   document.getElementById('lista_pedidos').innerHTML=hp||'Nenhum pedido ainda...';
 }
 function addMusica(){let v=document.getElementById('nova_musica').value.trim(); if(!v)return; let cs=getDB('pedeai_cantores',{}); cs[salaAtual].repertorio.push(v); setDB('pedeai_cantores',cs); document.getElementById('nova_musica').value=''; render();}
 function excluir(m){let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual]; c.repertorio=c.repertorio.filter(x=>x!==m); if(!c.excluidas.includes(m)) c.excluidas.push(m); setDB('pedeai_cantores',cs); render();}
-function pegarRepertorioPedeAi(){
-  let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual];
-  let faltam=master.filter(m=>!c.repertorio.includes(m) && !c.excluidas.includes(m));
-  if(faltam.length===0){alert('Você já tem todo o Repertório do PEDE AÍ! 🎵'); return;}
-  c.repertorio=[...c.repertorio, ...faltam];
-  setDB('pedeai_cantores',cs);
-  alert('✅ Pronto! Socado '+faltam.length+' músicas do PEDE AÍ no seu repertório!');
-  render();
-}
+function pegarRepertorioPedeAi(){let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual]; let faltam=master.filter(m=>!c.repertorio.includes(m) && !c.excluidas.includes(m)); if(faltam.length===0){alert('Você já tem todo o Repertório do PEDE AÍ! 🎵'); return;} c.repertorio=[...c.repertorio, ...faltam]; setDB('pedeai_cantores',cs); alert('✅ Pronto! Socado '+faltam.length+' músicas do PEDE AÍ!'); render();}
 function addCaixinha(){let v=parseFloat(document.getElementById('add_valor').value||0); let cs=getDB('pedeai_cantores',{}); cs[salaAtual].caixinha+=v; setDB('pedeai_cantores',cs); document.getElementById('add_valor').value=''; render(); alert('Registrado! 💰');}
 function limparPedidos(){let cs=getDB('pedeai_cantores',{}); cs[salaAtual].pedidos=[]; setDB('pedeai_cantores',cs); render();}
 function marcarTocado(){alert('Boa! Marcado como tocado! 🎤');}
 function copiarLink(){let cs=getDB('pedeai_cantores',{}); let link='pedeai.com.br/?sala='+cs[salaAtual].sala; navigator.clipboard.writeText(link); alert('Copiado! '+link);}
 function compartilharWpp(){let cs=getDB('pedeai_cantores',{}); window.open('https://wa.me/?text='+encodeURIComponent('Pede sua música aqui! pedeai.com.br/?sala='+cs[salaAtual].sala));}
+function imprimirQR(){ window.print(); }
 function salvarCfg(){let cs=getDB('pedeai_cantores',{}); cs[salaAtual].pix=document.getElementById('cfg_pix').value; cs[salaAtual].wpp=document.getElementById('cfg_wpp').value; cs[salaAtual].auto=document.getElementById('cfg_auto').checked; setDB('pedeai_cantores',cs); document.getElementById('cfg_msg').innerText='✅ Salvo!'; render();}
 function renderMestre(){let cs=getDB('pedeai_cantores',{}); document.getElementById('m_total').innerText=Object.keys(cs).length; let h=''; master.forEach(m=>{h+=`<div class="song"><span>${m}</span><button class="del" onclick="delM('${m.replace(/'/g,"")}')">🗑️</button></div>`}); document.getElementById('m_lista').innerHTML=h;}
 function addMestre(){let v=document.getElementById('m_nova').value.trim(); if(!v)return; if(!master.includes(v)) master.push(v); setDB('pedeai_master',master); let cs=getDB('pedeai_cantores',{}); Object.values(cs).forEach(c=>{if(c.plano==='premium'&&c.auto&&!c.repertorio.includes(v)&&!c.excluidas.includes(v)) c.repertorio.push(v)}); setDB('pedeai_cantores',cs); document.getElementById('m_nova').value=''; alert('✅ Socado em todos!'); renderMestre(); render();}
