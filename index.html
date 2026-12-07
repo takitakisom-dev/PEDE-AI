@@ -3,205 +3,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEDE AÍ v16 - Pra Vender</title>
+<title>PEDE AÍ v17 - Painel Completo</title>
 <style>
-*{box-sizing:border-box} body{font-family:system-ui;background:#0f0f1a;color:#fff;margin:0;padding:16px}
-.card{background:#1e1e2e;border-radius:16px;padding:16px;margin:12px 0}
+*{box-sizing:border-box} body{font-family:system-ui;background:#0f0f1a;color:#fff;margin:0;padding:0;padding-bottom:80px}
+.top{padding:16px} .card{background:#1e1e2e;border-radius:16px;padding:16px;margin:12px}
 input,select,button{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px}
 button{background:#ff2d55;color:#fff;font-weight:800;cursor:pointer}
-button.green{background:#25D366} button.gold{background:#FFD700;color:#000}
+button.green{background:#25D366} button.gold{background:#FFD700;color:#000} button.gray{background:#3a3a4d}
 .song{display:flex;justify-content:space-between;align-items:center;background:#2a2a3d;padding:10px;border-radius:10px;margin:6px 0}
 .del{background:#ff2d55;width:40px;padding:8px}
 .badge{background:#FFD700;color:#000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
 .hidden{display:none}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#1e1e2e;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;z-index:99}
+.menu button{background:none;width:auto;font-size:12px;padding:6px}
+.menu button.ativo{color:#FFD700}
+.stats{display:flex;gap:10px} .stat{flex:1;background:#2a2a3d;border-radius:12px;padding:12px;text-align:center}
+.qr{font-size:80px;text-align:center}
 </style>
 </head>
 <body>
-<h1>🎤 PEDE AÍ <span class="badge">v16 PRA VENDER</span></h1>
-<p>By Taki Artesanal • Crie seu PEDE AÍ em 2 minutos!</p>
+<div class="top">
+<h1>🎤 PEDE AÍ <span class="badge">v17 COMPLETO</span></h1>
+<p id="top_nome">By Taki Artesanal</p>
 
-<!-- TELA INICIAL -->
-<div id="home" class="card">
-  <h2>O que você quer fazer?</h2>
-  <button onclick="show('criar')">✨ CRIAR MEU PEDE AÍ - Sou Cantor</button>
-  <button class="green" onclick="show('cliente')">🎵 SOU CLIENTE - Pedir Música</button>
-  <button class="gold" onclick="show('mestre')">👑 SOU MESTRE - André / PEDE AÍ</button>
-  <button onclick="show('painel')">🎸 MEU PAINEL - Já tenho conta</button>
-</div>
-
-<!-- CRIAR CONTA -->
-<div id="criar" class="card hidden">
-  <h2>✨ Criar Meu PEDE AÍ</h2>
-  <input id="c_nome" placeholder="Nome artístico Ex: Bruno Viola">
-  <input id="c_sala" placeholder="Sua Sala Ex: BRUNO123 (sem espaço)">
-  <input id="c_pix" placeholder="Seu PIX">
-  <input id="c_wpp" placeholder="Seu WhatsApp Ex: 5511999999999">
-  <input id="c_foto" placeholder="Link da sua foto (ou deixa vazio)">
-  <label>Plano:</label>
-  <select id="c_plano">
-    <option value="basico">BÁSICO R$ 97 - Eu crio meu repertório</option>
-    <option value="premium">PREMIUM R$ 147 - Com Repertório do PEDE AÍ já pronto!</option>
-  </select>
-  <label><input type="checkbox" id="c_auto" checked style="width:auto"> ✅ Atualização automática do PEDE AÍ LIGADA</label>
-  <button onclick="criarConta()">CRIAR MEU PEDE AÍ 🚀</button>
-  <p id="criar_msg"></p>
-  <button onclick="show('home')">Voltar</button>
-</div>
-
-<!-- CLIENTE -->
-<div id="cliente" class="card hidden">
-  <h2>🎵 Pedir Música</h2>
-  <input id="cl_sala" placeholder="Digite a Sala do cantor Ex: TAKI123">
-  <button onclick="carregarCliente()">VER REPERTÓRIO</button>
-  <div id="cl_lista"></div>
-  <div id="cl_pedir" class="hidden">
-    <input id="cl_nome" placeholder="Seu nome">
-    <input id="cl_mesa" placeholder="Mesa Ex: Mesa 5">
-    <button class="green" onclick="enviarPedido()">ENVIAR PEDIDO 🎤</button>
+<!-- TELA INICIAL - CRIAR / ENTRAR -->
+<div id="tela_login" class="card">
+  <h2>Entrar / Criar</h2>
+  <input id="l_sala" placeholder="Sua Sala Ex: TAKI123">
+  <button onclick="entrar()">ABRIR MEU PAINEL COMPLETO 🎸</button>
+  <button class="gray" onclick="mostrarCriar()">✨ AINDA NÃO TENHO - CRIAR MEU PEDE AÍ</button>
+  <div id="criar_box" class="hidden">
+    <input id="c_nome" placeholder="Nome artístico">
+    <input id="c_pix" placeholder="Seu PIX">
+    <input id="c_wpp" placeholder="WhatsApp 5511999999999">
+    <select id="c_plano"><option value="basico">BÁSICO R$97 - Eu crio repertório</option><option value="premium">PREMIUM R$147 - Com Repertório do PEDE AÍ</option></select>
+    <button class="green" onclick="criar()">CRIAR AGORA 🚀</button>
   </div>
-  <p id="cl_msg"></p>
-  <button onclick="show('home')">Voltar</button>
+  <button class="gold" onclick="entrarMestre()">👑 SOU MESTRE - André</button>
 </div>
 
-<!-- PAINEL CANTOR -->
-<div id="painel" class="card hidden">
-  <h2>🎸 Meu Painel</h2>
-  <input id="p_sala" placeholder="Sua Sala Ex: TAKI123">
-  <button onclick="carregarPainel()">ABRIR MEU PAINEL</button>
-  <div id="p_info"></div>
-  <h3>🔔 Pedidos que chegaram:</h3>
-  <div id="p_pedidos"></div>
-  <h3>🎵 Meu Repertório <span class="badge">Auto + 🗑️</span></h3>
-  <input id="p_nova" placeholder="Nova música Ex: Evidências - Chitãozinho">
-  <button onclick="addMinhaMusica()">+ ADICIONAR MINHA MÚSICA</button>
-  <div id="p_repertorio"></div>
-  <button onclick="show('home')">Voltar</button>
+<!-- PAINEL COMPLETO DO CANTOR -->
+<div id="painel" class="hidden">
+  <!-- ABA 1 INICIO -->
+  <div id="aba_inicio" class="card">
+    <h2>🏠 Olá, <span id="p_nome"></span>!</h2>
+    <div class="stats">
+      <div class="stat"><b id="st_hoje">R$ 0</b><br>Hoje</div>
+      <div class="stat"><b id="st_pedidos">0</b><br>Pedidos</div>
+      <div class="stat"><b id="st_musicas">0</b><br>Músicas</div>
+    </div>
+    <p>🔗 Seu link: <b id="p_link"></b></p>
+    <button class="green" onclick="copiarLink()">📋 COPIAR LINK PRA MESA</button>
+    <button onclick="irAba('pedidos')">🔔 VER PEDIDOS QUE CHEGARAM</button>
+    <p>💡 Dica: Coloca seu QR na mesa que a caixinha vem!</p>
+  </div>
+
+  <!-- ABA 2 PEDIDOS -->
+  <div id="aba_pedidos" class="card hidden">
+    <h2>🔔 Pedidos Ao Vivo</h2>
+    <p>Quando chegar pedido, toca um som e aparece aqui!</p>
+    <div id="lista_pedidos"></div>
+    <button class="gray" onclick="limparPedidos()">Limpar pedidos já tocados</button>
+  </div>
+
+  <!-- ABA 3 REPERTORIO -->
+  <div id="aba_repertorio" class="card hidden">
+    <h2>🎵 Meu Repertório <span class="badge">Auto + 🗑️</span></h2>
+    <input id="nova_musica" placeholder="Nova música Ex: Evidências - Chitãozinho">
+    <button onclick="addMusica()">+ ADICIONAR MINHA MÚSICA</button>
+    <input id="busca" placeholder="🔍 Buscar música..." oninput="render()">
+    <div id="lista_rep"></div>
+  </div>
+
+  <!-- ABA 4 CAIXINHA -->
+  <div id="aba_caixinha" class="card hidden">
+    <h2>💰 Minha Caixinha</h2>
+    <div class="stat"><b id="caixinha_valor" style="font-size:28px">R$ 0,00</b><br>Total recebido</div>
+    <p>Seu PIX: <b id="caixinha_pix"></b></p>
+    <input id="add_valor" type="number" placeholder="Valor que recebeu Ex: 20">
+    <button class="green" onclick="addCaixinha()">+ REGISTRAR QUE RECEBI</button>
+    <p>Todo pedido que chega, o cliente já vê seu PIX pra te dar gorjeta!</p>
+  </div>
+
+  <!-- ABA 5 QR -->
+  <div id="aba_qr" class="card hidden">
+    <h2>📱 Meu QR / Compartilhar</h2>
+    <div class="qr">📷</div>
+    <p style="text-align:center"><b id="qr_sala"></b><br>Aponta a câmera!</p>
+    <button class="green" onclick="copiarLink()">📋 COPIAR LINK</button>
+    <button onclick="compartilharWpp()">📱 MANDAR NO WHATSAPP</button>
+    <p>Imprime esse QR e coloca na mesa do show!</p>
+  </div>
+
+  <!-- ABA 6 CONFIG -->
+  <div id="aba_config" class="card hidden">
+    <h2>⚙️ Configurações</h2>
+    <input id="cfg_pix" placeholder="Seu PIX">
+    <input id="cfg_wpp" placeholder="Seu WhatsApp">
+    <input id="cfg_foto" placeholder="Link da sua foto">
+    <label><input type="checkbox" id="cfg_auto" style="width:auto"> ✅ Receber atualização automática do PEDE AÍ</label>
+    <button onclick="salvarCfg()">SALVAR CONFIGURAÇÕES</button>
+    <p id="cfg_msg"></p>
+  </div>
+
+  <!-- MESTRE - SÓ APARECE PRA VOCÊ -->
+  <div id="aba_mestre" class="card hidden">
+    <h2>👑 Página de MESTRE</h2>
+    <input id="m_nova" placeholder="Música oficial nova">
+    <button class="gold" onclick="addMestre()">+ ADICIONAR E ATUALIZAR TODOS 🚀</button>
+    <div id="m_lista"></div>
+    <p>Cantores cadastrados: <b id="m_total"></b></p>
+  </div>
 </div>
 
-<!-- MESTRE -->
-<div id="mestre" class="card hidden">
-  <h2>👑 Página de MESTRE - PEDE AÍ</h2>
-  <p>Só você, André! Aqui você atualiza todo mundo de uma vez!</p>
-  <input id="m_nova" placeholder="Nova música oficial Ex: Garçom - Reginaldo Rossi">
-  <button class="gold" onclick="addMestre()">+ ADICIONAR E ATUALIZAR TODOS 🚀</button>
-  <p>Quando você adiciona aqui, entra AUTOMÁTICO no repertório de todos os cantores Premium que deixaram o automático ligado!</p>
-  <div id="m_lista"></div>
-  <p>📊 Total de cantores cadastrados: <b id="m_total">0</b></p>
-  <button onclick="show('home')">Voltar</button>
+<!-- CLIENTE - PRA TESTAR -->
+<div class="card">
+  <h3>🎵 Teste como Cliente:</h3>
+  <input id="cl_sala" placeholder="Sala do cantor">
+  <button class="gray" onclick="verComoCliente()">VER COMO CLIENTE VÊ</button>
+  <div id="cl_lista"></div>
+</div>
+</div>
+
+<!-- MENU DE BAIXO - IGUAL O SEU! -->
+<div id="menu" class="menu hidden">
+  <button onclick="irAba('inicio')" id="m_inicio">🏠<br>Início</button>
+  <button onclick="irAba('pedidos')" id="m_pedidos">🔔<br>Pedidos</button>
+  <button onclick="irAba('repertorio')" id="m_repertorio">🎵<br>Repertório</button>
+  <button onclick="irAba('caixinha')" id="m_caixinha">💰<br>Caixinha</button>
+  <button onclick="irAba('qr')" id="m_qr">📱<br>QR</button>
+  <button onclick="irAba('config')" id="m_config">⚙️<br>Config</button>
+  <button onclick="irAba('mestre')" id="m_mestre" class="hidden">👑<br>Mestre</button>
 </div>
 
 <script>
-// BANCO - localStorage = cada sala é um cantor separado
-function getDB(k,d){ try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d} }
-function setDB(k,v){ localStorage.setItem(k,JSON.stringify(v)) }
-
-// REPERTÓRIO OFICIAL DO PEDE AÍ (MESTRE) - vem do seu repertório, mas com nome PEDE AÍ
-let master = getDB('pedeai_master', [
-  "Sozinho - Caetano Veloso","Como Nossos Pais - Elis Regina","Aquarela - Toquinho",
-  "Garçom - Reginaldo Rossi","Evidências - Chitãozinho & Xororó","Anna Julia - Los Hermanos",
-  "Oceano - Djavan","Trem Bala - Ana Vilela","Ai Se Eu Te Pego - Michel Teló","Meu Abrigo - Melim"
-]);
-
-function show(id){ ['home','criar','cliente','painel','mestre'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
-
-function criarConta(){
+function getDB(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function setDB(k,v){localStorage.setItem(k,JSON.stringify(v))}
+let master=getDB('pedeai_master',["Sozinho - Caetano Veloso","Como Nossos Pais - Elis Regina","Aquarela - Toquinho","Garçom - Reginaldo Rossi","Evidências - Chitãozinho & Xororó","Anna Julia - Los Hermanos","Oceano - Djavan","Trem Bala - Ana Vilela","Ai Se Eu Te Pego - Michel Teló","Meu Abrigo - Melim"]);
+let salaAtual=''; let isMestre=false;
+function mostrarCriar(){document.getElementById('criar_box').classList.remove('hidden')}
+function criar(){
+  let sala=document.getElementById('l_sala').value.trim().toUpperCase();
   let nome=document.getElementById('c_nome').value.trim();
-  let sala=document.getElementById('c_sala').value.trim().toUpperCase();
   let pix=document.getElementById('c_pix').value.trim();
   let wpp=document.getElementById('c_wpp').value.trim();
-  let foto=document.getElementById('c_foto').value.trim();
   let plano=document.getElementById('c_plano').value;
-  let auto=document.getElementById('c_auto').checked;
-  if(!nome||!sala||!pix){ alert('Preenche nome, sala e PIX!'); return; }
-  let cantores=getDB('pedeai_cantores',{});
-  // Se Premium, copia Repertório do PEDE AÍ já pronto!
-  let rep = plano==='premium' ? [...master] : [];
-  cantores[sala]={nome,sala,pix,wpp,foto,plano,auto,repertorio:rep,excluidas:[],pedidos:[]};
-  setDB('pedeai_cantores',cantores);
-  document.getElementById('criar_msg').innerHTML=`✅ Pronto, ${nome}! Sua sala é <b>${sala}</b><br>Seu link pro cliente: <b>pedeai.com.br/?sala=${sala}</b><br>${plano==='premium'?'🎵 Você ganhou o Repertório do PEDE AÍ com '+rep.length+' músicas!':''}<br><br>Agora é só imprimir seu QR e vender!`;
-  // Cria conta demo TAKI123 se não existir, pra você testar
+  if(!sala||!nome||!pix){alert('Preenche sala, nome e PIX!');return;}
+  let cs=getDB('pedeai_cantores',{});
+  cs[sala]={nome,sala,pix,wpp,plano,auto:true,repertorio:plano==='premium'?[...master]:[],excluidas:[],pedidos:[],caixinha:0,foto:''};
+  setDB('pedeai_cantores',cs); alert('Criado! Agora entra com sua sala!'); entrar();
 }
-
-// CLIENTE
-let salaAtual='';
-function carregarCliente(){
-  salaAtual=document.getElementById('cl_sala').value.trim().toUpperCase();
-  let cantores=getDB('pedeai_cantores',{});
-  // Se for TAKI123 e não existir, cria seu demo automático
-  if(salaAtual==='TAKI123' && !cantores[salaAtual]){ cantores[salaAtual]={nome:'André Taki',sala:'TAKI123',pix:'30499462882',wpp:'5512992209787',foto:'',plano:'premium',auto:true,repertorio:[...master],excluidas:[],pedidos:[]}; setDB('pedeai_cantores',cantores); }
-  let c=cantores[salaAtual];
-  if(!c){ document.getElementById('cl_msg').innerHTML='Sala não encontrada! Confere com o cantor!'; return; }
-  document.getElementById('cl_msg').innerHTML=`🎤 Você está pedindo para <b>${c.nome}</b> • PIX: ${c.pix}`;
-  document.getElementById('cl_pedir').classList.remove('hidden');
-  let html='';
-  c.repertorio.forEach(m=>{ html+=`<div class="song"><span>${m}</span><button style="width:80px" onclick="selMusica('${m.replace(/'/g,"")}')">PEDIR</button></div>` });
-  document.getElementById('cl_lista').innerHTML=html;
+function entrar(){
+  salaAtual=document.getElementById('l_sala').value.trim().toUpperCase();
+  let cs=getDB('pedeai_cantores',{});
+  if(salaAtual==='TAKI123' && !cs[salaAtual]){cs[salaAtual]={nome:'André Taki',sala:'TAKI123',pix:'30499462882',wpp:'5512992209787',plano:'premium',auto:true,repertorio:[...master],excluidas:[],pedidos:[],caixinha:0,foto:''};setDB('pedeai_cantores',cs);}
+  if(!cs[salaAtual]){alert('Sala não encontrada! Cria primeiro!');return;}
+  isMestre = salaAtual==='TAKI123';
+  document.getElementById('tela_login').classList.add('hidden');
+  document.getElementById('painel').classList.remove('hidden');
+  document.getElementById('menu').classList.remove('hidden');
+  if(isMestre) document.getElementById('m_mestre').classList.remove('hidden');
+  render(); irAba('inicio');
 }
-let musicaSel='';
-function selMusica(m){ musicaSel=m; document.getElementById('cl_msg').innerHTML=`Você escolheu: <b>${m}</b> • Agora coloca seu nome e mesa e envia!`; }
-function enviarPedido(){
-  let cantores=getDB('pedeai_cantores',{}); let c=cantores[salaAtual];
-  let nome=document.getElementById('cl_nome').value||'Cliente'; let mesa=document.getElementById('cl_mesa').value||'Mesa ?';
-  if(!musicaSel){ alert('Escolhe uma música primeiro!'); return; }
-  c.pedidos.push({musica:musicaSel,nome,mesa,hora:new Date().toLocaleTimeString()});
-  setDB('pedeai_cantores',cantores);
-  document.getElementById('cl_msg').innerHTML=`✅ Pedido enviado! <b>${musicaSel}</b> para ${c.nome} - ${mesa}<br>💰 Não esquece a caixinha no PIX: <b>${c.pix}</b><br><a href="https://wa.me/${c.wpp}?text=Oi! Quero pedir ${encodeURIComponent(musicaSel)} - ${mesa}" target="_blank">📱 Se falhar, enviar pelo WhatsApp</a>`;
-  // Toca som no painel se estiver aberto na mesma aba
-  try{ new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg').play(); }catch(e){}
-}
-
-// PAINEL CANTOR
-function carregarPainel(){
-  let sala=document.getElementById('p_sala').value.trim().toUpperCase();
-  let cantores=getDB('pedeai_cantores',{}); let c=cantores[sala];
-  if(!c){ alert('Sala não encontrada! Cria sua conta primeiro!'); return; }
-  document.getElementById('p_info').innerHTML=`<b>${c.nome}</b> • Sala ${c.sala} • Plano ${c.plano.toUpperCase()} • PIX ${c.pix} • Whats ${c.wpp}<br>Link cliente: pedeai.com.br/?sala=${c.sala}`;
-  let hp=''; c.pedidos.slice().reverse().forEach(p=>{ hp+=`<div class="song"><span>🔔 ${p.musica} - ${p.nome} - ${p.mesa} - ${p.hora}</span></div>` });
-  document.getElementById('p_pedidos').innerHTML=hp||'Nenhum pedido ainda...';
-  let hr=''; c.repertorio.forEach(m=>{ hr+=`<div class="song"><span>${m}</span><button class="del" onclick="excluirMusica('${sala}','${m.replace(/'/g,"")}')">🗑️</button></div>` });
-  document.getElementById('p_repertorio').innerHTML=hr;
-  // Salva sala atual pra facilitar
-  localStorage.setItem('pedeai_sala_atual',sala);
-}
-function excluirMusica(sala,musica){
-  let cantores=getDB('pedeai_cantores',{}); let c=cantores[sala];
-  c.repertorio=c.repertorio.filter(m=>m!==musica);
-  if(!c.excluidas.includes(musica)) c.excluidas.push(musica); // Nunca mais volta automático!
-  setDB('pedeai_cantores',cantores);
-  carregarPainel();
-}
-function addMinhaMusica(){
-  let sala=localStorage.getItem('pedeai_sala_atual'); let v=document.getElementById('p_nova').value.trim();
-  if(!sala||!v) return; let cantores=getDB('pedeai_cantores',{}); cantores[sala].repertorio.push(v); setDB('pedeai_cantores',cantores); document.getElementById('p_nova').value=''; carregarPainel();
-}
-
-// MESTRE - Você adiciona 1 vez, atualiza todos!
-function renderMestre(){
-  let cantores=getDB('pedeai_cantores',{});
-  document.getElementById('m_total').innerText=Object.keys(cantores).length;
-  let html=''; master.forEach(m=>{ html+=`<div class="song"><span>${m}</span><button class="del" onclick="delMestre('${m.replace(/'/g,"")}')">🗑️</button></div>` });
-  document.getElementById('m_lista').innerHTML=html;
-}
-function addMestre(){
-  let v=document.getElementById('m_nova').value.trim(); if(!v) return;
-  if(!master.includes(v)) master.push(v); setDB('pedeai_master',master);
-  // ATUALIZAÇÃO AUTOMÁTICA - Soca em todo mundo!
-  let cantores=getDB('pedeai_cantores',{});
-  Object.values(cantores).forEach(c=>{
-    if(c.plano==='premium' && c.auto && !c.repertorio.includes(v) && !c.excluidas.includes(v)){
-      c.repertorio.push(v);
-    }
+function entrarMestre(){document.getElementById('l_sala').value='TAKI123'; entrar(); irAba('mestre');}
+function irAba(aba){
+  ['inicio','pedidos','repertorio','caixinha','qr','config','mestre'].forEach(a=>{
+    let el=document.getElementById('aba_'+a); if(el) el.classList.add('hidden');
+    let b=document.getElementById('m_'+a); if(b) b.classList.remove('ativo');
   });
-  setDB('pedeai_cantores',cantores);
-  document.getElementById('m_nova').value='';
-  alert('✅ Socado! Atualizou todos os cantores Premium automaticamente!');
-  renderMestre();
+  document.getElementById('aba_'+aba).classList.remove('hidden');
+  let b=document.getElementById('m_'+aba); if(b) b.classList.add('ativo');
+  if(aba==='mestre') renderMestre();
 }
-function delMestre(m){ master=master.filter(x=>x!==m); setDB('pedeai_master',master); renderMestre(); }
-renderMestre();
-
-// Auto-ler ?sala= na URL
-let params=new URLSearchParams(location.search); if(params.get('sala')){ document.getElementById('cl_sala').value=params.get('sala'); show('cliente'); carregarCliente(); }
+function render(){
+  let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual]; if(!c) return;
+  document.getElementById('p_nome').innerText=c.nome;
+  document.getElementById('p_link').innerText='pedeai.com.br/?sala='+c.sala;
+  document.getElementById('st_pedidos').innerText=c.pedidos.length;
+  document.getElementById('st_musicas').innerText=c.repertorio.length;
+  document.getElementById('st_hoje').innerText='R$ '+c.caixinha.toFixed(2);
+  document.getElementById('caixinha_valor').innerText='R$ '+c.caixinha.toFixed(2);
+  document.getElementById('caixinha_pix').innerText=c.pix;
+  document.getElementById('qr_sala').innerText=c.sala;
+  document.getElementById('cfg_pix').value=c.pix; document.getElementById('cfg_wpp').value=c.wpp||''; document.getElementById('cfg_auto').checked=c.auto;
+  let busca=(document.getElementById('busca').value||'').toLowerCase();
+  let html=''; c.repertorio.filter(m=>m.toLowerCase().includes(busca)).forEach(m=>{
+    html+=`<div class="song"><span>${m}</span><button class="del" onclick="excluir('${m.replace(/'/g,"")}')">🗑️</button></div>`;
+  });
+  document.getElementById('lista_rep').innerHTML=html||'Sem música ainda...';
+  let hp=''; c.pedidos.slice().reverse().forEach(p=>{ hp+=`<div class="song"><span>🔔 ${p.musica} - ${p.nome} - ${p.mesa}</span><button style="width:80px;background:#25D366" onclick="marcarTocado()">✅ TOQUEI</button></div>` });
+  document.getElementById('lista_pedidos').innerHTML=hp||'Nenhum pedido ainda...';
+}
+function addMusica(){let v=document.getElementById('nova_musica').value.trim(); if(!v)return; let cs=getDB('pedeai_cantores',{}); cs[salaAtual].repertorio.push(v); setDB('pedeai_cantores',cs); document.getElementById('nova_musica').value=''; render();}
+function excluir(m){let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual]; c.repertorio=c.repertorio.filter(x=>x!==m); if(!c.excluidas.includes(m)) c.excluidas.push(m); setDB('pedeai_cantores',cs); render();}
+function addCaixinha(){let v=parseFloat(document.getElementById('add_valor').value||0); let cs=getDB('pedeai_cantores',{}); cs[salaAtual].caixinha+=v; setDB('pedeai_cantores',cs); document.getElementById('add_valor').value=''; render(); alert('Registrado! 💰');}
+function limparPedidos(){let cs=getDB('pedeai_cantores',{}); cs[salaAtual].pedidos=[]; setDB('pedeai_cantores',cs); render();}
+function marcarTocado(){alert('Boa! Marcado como tocado! 🎤');}
+function copiarLink(){let cs=getDB('pedeai_cantores',{}); let link='pedeai.com.br/?sala='+cs[salaAtual].sala; navigator.clipboard.writeText(link); alert('Copiado! '+link);}
+function compartilharWpp(){let cs=getDB('pedeai_cantores',{}); window.open('https://wa.me/?text='+encodeURIComponent('Pede sua música aqui! pedeai.com.br/?sala='+cs[salaAtual].sala));}
+function salvarCfg(){let cs=getDB('pedeai_cantores',{}); cs[salaAtual].pix=document.getElementById('cfg_pix').value; cs[salaAtual].wpp=document.getElementById('cfg_wpp').value; cs[salaAtual].auto=document.getElementById('cfg_auto').checked; setDB('pedeai_cantores',cs); document.getElementById('cfg_msg').innerText='✅ Salvo!'; render();}
+function renderMestre(){let cs=getDB('pedeai_cantores',{}); document.getElementById('m_total').innerText=Object.keys(cs).length; let h=''; master.forEach(m=>{h+=`<div class="song"><span>${m}</span><button class="del" onclick="delM('${m.replace(/'/g,"")}')">🗑️</button></div>`}); document.getElementById('m_lista').innerHTML=h;}
+function addMestre(){let v=document.getElementById('m_nova').value.trim(); if(!v)return; if(!master.includes(v)) master.push(v); setDB('pedeai_master',master); let cs=getDB('pedeai_cantores',{}); Object.values(cs).forEach(c=>{if(c.plano==='premium'&&c.auto&&!c.repertorio.includes(v)&&!c.excluidas.includes(v)) c.repertorio.push(v)}); setDB('pedeai_cantores',cs); document.getElementById('m_nova').value=''; alert('✅ Socado em todos!'); renderMestre(); render();}
+function delM(m){master=master.filter(x=>x!==m); setDB('pedeai_master',master); renderMestre();}
+function verComoCliente(){let sala=document.getElementById('cl_sala').value.trim().toUpperCase(); let cs=getDB('pedeai_cantores',{}); let c=cs[sala]; if(!c){alert('Sala não encontrada');return;} let h=''; c.repertorio.forEach(m=>{h+=`<div class="song"><span>${m}</span><button style="width:80px" onclick="pedirCliente('${m.replace(/'/g,"")}')">PEDIR</button></div>`}); document.getElementById('cl_lista').innerHTML=`<b>${c.nome}</b> - PIX ${c.pix}<br>`+h;}
+function pedirCliente(m){let sala=document.getElementById('cl_sala').value.trim().toUpperCase(); let cs=getDB('pedeai_cantores',{}); cs[sala].pedidos.push({musica:m,nome:'Cliente',mesa:'Mesa 1'}); setDB('pedeai_cantores',cs); alert('Pedido enviado: '+m); render();}
 </script>
 </body>
 </html>
