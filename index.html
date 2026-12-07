@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -19,7 +18,9 @@
   .tabs{display:flex;gap:6px;margin:10px 0}
   .tabs button{flex:1;padding:10px;border:1px solid #000;border-radius:20px;background:#fff;font-weight:700;cursor:pointer}
   .tabs button.ativo{background:#F5B301}
+  .foto-wrap{position:relative}
   .foto{width:100%;height:230px;object-fit:cover;border-radius:14px;border:3px solid #000;background:#ddd;display:block}
+  .btn-foto{position:absolute;right:10px;bottom:10px;background:#fff;border:1px solid #000;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
   .nome{font-size:32px;font-weight:900;text-align:center;margin:12px 0 2px;text-transform:uppercase}
   .frase{text-align:center;font-size:15px;margin-bottom:12px}
   .card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.08);margin-bottom:12px}
@@ -36,7 +37,7 @@
   .btn{width:100%;background:#F5B301;color:#000;font-weight:900;font-size:16px;padding:14px;border:2px solid #000;border-radius:30px;cursor:pointer;margin-top:8px}
   .btn-verde{background:#25D366}
   .btn-branco{background:#fff}
-  .btn-preto{background:#000;color:#fff}
+  .btn-vermelho{background:#ffdddd;border-color:#cc0000;color:#900}
   .pix-box{background:#f7f7f7;border:1px dashed #999;padding:10px;border-radius:12px;text-align:center;font-size:14px;margin:8px 0;word-break:break-all}
   .pedido{background:#fff;border-left:5px solid #F5B301;border-radius:12px;padding:12px;margin-bottom:10px}
   .pedido.tocado{opacity:.6;border-left-color:#25D366}
@@ -50,31 +51,30 @@
   .footer{font-size:12px;color:#888;margin-top:18px;text-align:center;line-height:1.5}
   .escondido{display:none!important}
   .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#000;color:#fff;padding:12px 18px;border-radius:30px;font-size:14px;z-index:99;display:none}
-  /* MENU LATERAL */
   .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:80}
   .menu-overlay.aberto{display:block}
-  .menu-lateral{position:fixed;top:0;right:0;width:300px;max-width:85vw;height:100vh;background:#fff;z-index:90;padding:18px;overflow:auto;transform:translateX(100%);transition:.3s;box-shadow:-4px 0 20px rgba(0,0,0,.2)}
+  .menu-lateral{position:fixed;top:0;right:0;width:300px;max-width:85vw;height:100vh;background:#fff;z-index:90;padding:18px;overflow:auto;transform:translateX(100%);transition:.3s}
   .menu-lateral.aberto{transform:translateX(0)}
-  .menu-lateral h2{font-size:20px;margin-bottom:4px}
-  .menu-lateral small{color:#777}
   .menu-item{display:flex;justify-content:space-between;align-items:center;background:#FEF6DC;border-radius:12px;padding:13px;margin-top:10px;cursor:pointer;font-weight:700;border:1px solid #eee}
   .menu-item span{font-size:13px;font-weight:400;color:#666}
-  .menu-secao{font-size:12px;font-weight:900;color:#999;margin:18px 0 2px;letter-spacing:1px}
-  /* PASTINHAS REPERTORIO */
+  .menu-secao{font-size:12px;font-weight:900;color:#999;margin:18px 0 2px}
   .pasta{border:1px solid #ddd;border-radius:14px;margin-bottom:8px;overflow:hidden;background:#fff}
-  .pasta-topo{display:flex;justify-content:space-between;align-items:center;padding:13px;cursor:pointer;background:#fff}
+  .pasta-topo{display:flex;justify-content:space-between;align-items:center;padding:13px;cursor:pointer}
   .pasta-topo b{font-size:15px}
   .pasta-topo small{background:#F5B301;padding:3px 8px;border-radius:20px;font-size:12px}
   .pasta-musicas{display:none;padding:0 12px 12px}
   .pasta-musicas.aberta{display:block}
-  .musica-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee;cursor:pointer}
-  .musica-item:last-child{border:none}
-  .musica-item button{background:#F5B301;border:1px solid #000;padding:6px 12px;border-radius:20px;font-weight:700;cursor:pointer}
+  .musica-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee;gap:6px}
+  .musica-item button{border:1px solid #000;padding:6px 10px;border-radius:20px;font-weight:700;cursor:pointer;background:#F5B301;font-size:13px}
+  .musica-item button.excluir{background:#fff;color:#c00;border-color:#c00}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:100}
   .modal.aberto{display:flex}
-  .modal-box{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:18px;max-height:85vh;overflow:auto}
+  .modal-box{background:#fff;width:100%;max-width:430px;border-radius:20px 20px 0 0;padding:18px;max-height:88vh;overflow:auto}
   .switch{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:12px;margin-bottom:8px}
   .switch input{width:50px;height:26px;accent-color:#F5B301}
+  .gerenciar-item{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee}
+  .gerenciar-item button{padding:6px 10px;border-radius:20px;border:1px solid #c00;background:#fff;color:#c00;font-weight:700;cursor:pointer}
+  @media print{ body *{visibility:hidden} .print-cartaz,.print-cartaz *{visibility:visible} .print-cartaz{position:absolute;top:0;left:0;width:100%} }
 </style>
 </head>
 <body>
@@ -94,9 +94,12 @@
     <button id="abaCantoresBtn" onclick="trocarAba('cantores')">⭐ CANTORES</button>
   </div>
 
-  <!-- CLIENTE -->
   <div id="aba-cliente">
-    <img id="fotoCantor" class="foto" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80" alt="Cantor">
+    <div class="foto-wrap">
+      <img id="fotoCantor" class="foto" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80" alt="Cantor">
+      <button class="btn-foto" onclick="document.getElementById('inputFoto').click()">📸 TROCAR FOTO</button>
+      <input type="file" id="inputFoto" accept="image/*" style="display:none" onchange="trocarFoto(event)">
+    </div>
     <div class="nome" id="nomeCantorTela">ANDRÉ TAKI</div>
     <div class="frase">Pra fazer seu pedido, aponta a câmera pro QR Code 👇</div>
     <div class="card" style="text-align:center">
@@ -105,20 +108,14 @@
       <img id="qrImg" class="qr" src="" alt="QR Code">
       <p class="agradecimento">OBRIGADO POR APOIAR UM ARTISTA 🙏🏻<br>DEUS ABENÇOE 🙏</p>
     </div>
-
     <div class="card">
       <h2>🎵 Pedir uma música</h2>
-      <label>Seu nome:</label>
-      <input id="nomeCliente" placeholder="Ex: Maria da mesa 5">
-      <label>Mesa:</label>
-      <input id="mesaCliente" placeholder="Ex: Mesa 5">
-      <label>Busca rápida:</label>
-      <input id="buscaMusica" placeholder="Digite: Caetano, Adriana..." oninput="filtrarRepertorio(this.value)">
+      <label>Seu nome:</label><input id="nomeCliente" placeholder="Ex: Maria da mesa 5">
+      <label>Mesa:</label><input id="mesaCliente" placeholder="Ex: Mesa 5">
+      <label>Busca rápida:</label><input id="buscaMusica" placeholder="Digite: Caetano, Adriana..." oninput="filtrarRepertorio(this.value)">
       <div id="repertorio"></div>
-      <label>Música escolhida:</label>
-      <input id="musica" placeholder="Vai aparecer aqui quando você clicar" readonly style="background:#FFF8E1;font-weight:700">
-      <label>Recado pro cantor:</label>
-      <textarea id="recado" placeholder="Ex: Toca pra minha esposa!"></textarea>
+      <label>Música escolhida:</label><input id="musica" placeholder="Vai aparecer aqui quando você clicar" readonly style="background:#FFF8E1;font-weight:700">
+      <label>Recado pro cantor:</label><textarea id="recado" placeholder="Ex: Toca pra minha esposa!"></textarea>
       <label>Caixinha / Gorjeta:</label>
       <div class="gorjetas">
         <button onclick="escolherGorjeta(this,2)">R$ 2</button>
@@ -126,18 +123,12 @@
         <button onclick="escolherGorjeta(this,10)">R$ 10</button>
         <button onclick="escolherGorjeta(this,20)">R$ 20</button>
       </div>
-      <label>Outro valor:</label>
-      <input id="valorOutro" type="number" placeholder="Ex: 15">
+      <label>Outro valor:</label><input id="valorOutro" type="number" placeholder="Ex: 15">
       <label>Como quer pagar a caixinha?</label>
-      <select id="formaPagamento">
-        <option>PIX</option>
-        <option>Dinheiro</option>
-        <option>Cartão de Crédito</option>
-      </select>
+      <select id="formaPagamento"><option>PIX</option><option>Dinheiro</option><option>Cartão de Crédito</option></select>
       <button class="btn" onclick="enviarPedido()">ENVIAR PEDIDO 🎤</button>
       <div id="msgEnviado" class="escondido" style="text-align:center;margin-top:10px;font-weight:800;color:green">Pedido enviado! Obrigado! 🙏</div>
     </div>
-
     <div class="card">
       <h2>💛 Apoiar com PIX</h2>
       <p>Chave PIX: <b id="pixTexto">30499462882</b><br><span id="nomePixTexto">André Furtado Silva</span></p>
@@ -146,7 +137,6 @@
     </div>
   </div>
 
-  <!-- PAINEL -->
   <div id="aba-painel" class="escondido">
     <div class="stats">
       <div class="stat"><b id="statPedidos">0</b><span>Pedidos hoje</span></div>
@@ -161,23 +151,27 @@
     </div>
     <h3 style="margin-bottom:10px">Fila de pedidos (<span id="totalPedidos">0</span>)</h3>
     <div id="listaPedidos"></div>
+    <div class="card">
+      <h2>🎵 Gerenciar meu repertório</h2>
+      <p>Aqui você tira as músicas que você NÃO canta!</p>
+      <div id="gerenciarRepertorio"></div>
+      <button class="btn btn-vermelho" onclick="limparRepertorio()">🗑 LIMPAR TUDO E COMEÇAR DO ZERO</button>
+      <button class="btn" onclick="abrirModal('modalRepertorio')">➕ ADICIONAR MÚSICA</button>
+    </div>
   </div>
 
-  <!-- CANTORES -->
   <div id="aba-cantores" class="escondido">
-    <div class="card"><h2>⭐ Cantores do PEDE AÍ</h2><p>Cada cantor tem seu nome, foto, PIX e QR próprio</p><div id="listaCantores"></div></div>
+    <div class="card"><h2>⭐ Cantores do PEDE AÍ</h2><div id="listaCantores"></div></div>
     <div class="card"><h2>➕ Cadastrar novo cantor</h2>
       <label>Nome artístico:</label><input id="novoNome" placeholder="Ex: Bruno Viola">
       <label>Nome completo (PIX):</label><input id="novoNomePix" placeholder="Ex: Bruno da Silva">
       <label>Chave PIX:</label><input id="novoPix" placeholder="Ex: 11999999999">
-      <label>Link da foto:</label><input id="novoFoto" placeholder="Cole o link da foto">
       <button class="btn" onclick="cadastrarCantor()">CADASTRAR CANTOR</button>
     </div>
   </div>
   <div class="footer">PEDE AÍ - Sistema completo para artistas<br>OBRIGADO POR APOIAR UM ARTISTA 🙏🏻 DEUS ABENÇOE 🙏</div>
 </div>
 
-<!-- MENU LATERAL - O MENU QUE VOCÊ TINHA PERDIDO -->
 <div class="menu-overlay" id="menuOverlay" onclick="fecharMenu()"></div>
 <div class="menu-lateral" id="menuLateral">
   <h2>☰ MENU</h2><small>André Taki • PEDE AÍ</small>
@@ -195,48 +189,45 @@
   <div class="menu-secao">🔗 COMPARTILHAR</div>
   <div class="menu-item" onclick="copiarLink()">🔗 Copiar Meu Link <span>QR do show</span></div>
   <div class="menu-item" onclick="copiarPix()">💛 Copiar PIX <span>30499462882</span></div>
-  <div class="menu-item" onclick="window.print()">🖨️ Imprimir Cartaz <span>Pra colar na mesa</span></div>
+  <div class="menu-item" onclick="imprimirCartaz()">🖨️ Imprimir Cartaz <span>Só o cartaz limpo!</span></div>
   <div class="menu-secao">ℹ️ SISTEMA</div>
-  <div class="menu-item">Versão <span>v2.0 - Completo</span></div>
-  <div class="menu-item" onclick="alert('PEDE AÍ feito pra você, André! 🙏')">❤️ Sobre <span>Feito com carinho</span></div>
+  <div class="menu-item">Versão <span>v3.0 - Completo</span></div>
   <input type="file" id="inputBackup" accept=".json" style="display:none" onchange="importarBackup(event)">
 </div>
 
-<!-- MODAL CONFIG -->
 <div class="modal" id="modalConfig"><div class="modal-box">
   <h2>⚙️ Configurar meu PEDE AÍ</h2>
   <label>Nome artístico:</label><input id="cfgNome" value="André Taki">
   <label>Nome completo (PIX):</label><input id="cfgNomePix" value="André Furtado Silva">
   <label>Chave PIX:</label><input id="cfgPix" value="30499462882">
-  <label>Link da foto:</label><input id="cfgFoto" placeholder="Cole o link da sua foto">
+  <label>Foto do cantor:</label>
+  <button class="btn btn-branco" onclick="document.getElementById('inputFoto2').click()">📸 ESCOLHER FOTO DA GALERIA</button>
+  <input type="file" id="inputFoto2" accept="image/*" style="display:none" onchange="trocarFoto(event)">
+  <div style="text-align:center;margin:10px 0"><img id="previewFoto" style="width:120px;height:120px;object-fit:cover;border-radius:12px;border:2px solid #000" src=""></div>
+  <label>Ou colar link da foto (se quiser):</label><input id="cfgFoto" placeholder="Cole o link aqui">
   <label>Seu link público:</label><input id="cfgLink" value="https://pedeai-andretaki.com">
   <button class="btn" onclick="salvarConfig()">SALVAR TUDO ✅</button>
   <button class="btn btn-branco" onclick="fecharModal('modalConfig')">FECHAR</button>
 </div></div>
 
-<!-- MODAL REPERTORIO -->
 <div class="modal" id="modalRepertorio"><div class="modal-box">
   <h2>🎵 Adicionar música no repertório</h2>
   <label>Artista (pastinha):</label><input id="novoArtista" placeholder="Ex: Caetano Veloso">
   <label>Música:</label><input id="novaMusica" placeholder="Ex: Sozinho">
   <button class="btn" onclick="adicionarMusica()">ADICIONAR MÚSICA ➕</button>
+  <div style="margin-top:16px"><h3 style="font-size:15px">Minhas músicas (clique no 🗑 pra excluir):</h3><div id="listaGerenciarModal"></div></div>
   <button class="btn btn-branco" onclick="fecharModal('modalRepertorio')">FECHAR</button>
-  <p style="font-size:12px;color:#777;margin-top:8px">Dica: músicas do mesmo artista ficam na mesma pastinha automaticamente!</p>
 </div></div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-  // REPERTORIO AGRUPADO POR ARTISTA - PASTINHAS
-  let REPERTORIO = JSON.parse(localStorage.getItem('pedeai_repertorio')||JSON.stringify({
-    "Caetano Veloso":["Sozinho","Desde Que O Samba É Samba","Você É Linda","O Leãozinho"],
-    "Adriana Calcanhotto":["Metade","Vambora","Devolva-me","Fico Assim Sem Você"],
-    "Chitãozinho & Xororó":["Evidências","Fio de Cabelo","Sinônimos"],
-    "Almir Sater":["Chalana","Tocando em Frente","Um Violeiro Toca"],
-    "Bruno & Marrone":["Boate Azul","Dormi na Praça","Choram as Rosas"],
-    "Renato Teixeira":["Romaria","Amanheceu","Tocando em Frente"],
-    "Outros":["Garçom - Reginaldo Rossi","Ai Se Eu Te Pego - Michel Teló","Trem Bala - Ana Vilela"]
-  }));
+  // COMEÇA LIMPO! Você adiciona só o que você canta de verdade
+  let REPERTORIO = JSON.parse(localStorage.getItem('pedeai_repertorio_v3')||'{}');
+  // Se for a primeira vez e ainda tem o antigo, limpa e deixa você começar do zero como pediu
+  if(localStorage.getItem('pedeai_repertorio') && !localStorage.getItem('pedeai_repertorio_v3_migrado')){
+    REPERTORIO = {}; localStorage.setItem('pedeai_repertorio_v3', JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_repertorio_v3_migrado','1');
+  }
   let gorjeta=0;
   let pedidos=JSON.parse(localStorage.getItem('pedeai_pedidos')||'[]');
   let cantores=JSON.parse(localStorage.getItem('pedeai_cantores')||'[{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}]');
@@ -250,11 +241,11 @@
       document.getElementById('aba-'+a).classList.toggle('escondido',a!==aba);
       document.getElementById('aba'+a.charAt(0).toUpperCase()+a.slice(1)+'Btn').classList.toggle('ativo',a===aba);
     });
-    if(aba==='painel') atualizarPainel();
+    if(aba==='painel'){ atualizarPainel(); renderGerenciar(); }
     if(aba==='cantores') renderCantores();
     window.scrollTo(0,0);
   }
-  function abrirModal(id){ document.getElementById(id).classList.add('aberto'); }
+  function abrirModal(id){ document.getElementById(id).classList.add('aberto'); if(id==='modalRepertorio') renderGerenciarModal(); if(id==='modalConfig') document.getElementById('previewFoto').src=config.foto; }
   function fecharModal(id){ document.getElementById(id).classList.remove('aberto'); }
   function aplicarConfig(){
     document.getElementById('nomeCantorTela').innerText=config.nome;
@@ -264,23 +255,45 @@
     document.getElementById('chavePix').innerText=config.pix;
     document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=190x190&data='+encodeURIComponent(config.link);
     document.getElementById('cfgNome').value=config.nome; document.getElementById('cfgNomePix').value=config.pixNome;
-    document.getElementById('cfgPix').value=config.pix; document.getElementById('cfgFoto').value=config.foto; document.getElementById('cfgLink').value=config.link;
+    document.getElementById('cfgPix').value=config.pix; document.getElementById('cfgFoto').value=config.foto.startsWith('data:')?'':config.foto; document.getElementById('cfgLink').value=config.link;
+    const prev=document.getElementById('previewFoto'); if(prev) prev.src=config.foto;
+  }
+  // 1. FOTO DA GALERIA - AGORA SIM!
+  function trocarFoto(event){
+    const file=event.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=function(e){
+      config.foto=e.target.result;
+      localStorage.setItem('pedeai_config',JSON.stringify(config));
+      aplicarConfig(); toast('Foto trocada! 📸✅');
+    };
+    reader.readAsDataURL(file);
   }
   function salvarConfig(){
-    config={nome:document.getElementById('cfgNome').value||'André Taki',pixNome:document.getElementById('cfgNomePix').value,pix:document.getElementById('cfgPix').value,foto:document.getElementById('cfgFoto').value||config.foto,link:document.getElementById('cfgLink').value};
+    const linkFoto=document.getElementById('cfgFoto').value;
+    config={nome:document.getElementById('cfgNome').value||'André Taki',pixNome:document.getElementById('cfgNomePix').value,pix:document.getElementById('cfgPix').value,foto:linkFoto||config.foto,link:document.getElementById('cfgLink').value};
     localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); fecharModal('modalConfig'); toast('Salvo! ✅');
   }
-  // PASTINHAS
+  // 2. IMPRIMIR CARTAZ LIMPO - SEM MENU!
+  function imprimirCartaz(){
+    fecharMenu();
+    const qrUrl='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(config.link);
+    const win=window.open('','_blank');
+    win.document.write(`<html><head><title>Cartaz - ${config.nome}</title><style>body{font-family:Arial;text-align:center;background:#FEF6DC;margin:0;padding:20px} h1{font-size:52px;margin:0} h1 span{color:#F5B301} .foto{width:100%;max-width:420px;height:280px;object-fit:cover;border-radius:14px;border:3px solid #000} .box{background:#fff;border-radius:16px;padding:20px;max-width:420px;margin:16px auto} .qr{width:240px;height:240px} .agrad{font-weight:900;font-size:22px;line-height:1.3} button{display:none}</style></head><body><h1>PEDE <span>AÍ</span> 🎤</h1><p>Pede uma música para o cantor</p><img class="foto" src="${config.foto}"><h2 style="font-size:32px;margin:10px 0 0">${config.nome}</h2><p>Pra fazer seu pedido, aponta a câmera pro QR Code 👇</p><div class="box"><h3>Escaneie o QR Code</h3><p>Pede uma música e colabora com o artista</p><img class="qr" src="${qrUrl}"><p class="agrad">OBRIGADO POR APOIAR UM ARTISTA 🙏🏻<br>DEUS ABENÇOE 🙏</p><p>PIX: ${config.pix}<br>${config.pixNome}</p></div><p>PEDE AÍ - Feito com carinho para artistas</p><script>window.onload=function(){setTimeout(()=>window.print(),500)}<\/script></body></html>`);
+    win.document.close();
+  }
   function renderRepertorio(filtro){
     const box=document.getElementById('repertorio');
+    const chaves=Object.keys(REPERTORIO);
+    if(chaves.length===0){ box.innerHTML='<p style="text-align:center;color:#777;padding:12px;background:#fff;border-radius:12px">Seu repertório está limpo! 🎵<br>Vai em MENU > Meu Repertório e adiciona só o que você canta!</p>'; return; }
     let html='';
     const f=(filtro||'').toLowerCase();
-    Object.keys(REPERTORIO).forEach(artista=>{
+    chaves.forEach(artista=>{
       const musicas=REPERTORIO[artista].filter(m=> (artista+' '+m).toLowerCase().includes(f));
       if(f && musicas.length===0) return;
       html+=`<div class="pasta"><div class="pasta-topo" onclick="this.nextElementSibling.classList.toggle('aberta')"><b>📁 ${artista}</b><small>${musicas.length} músicas</small></div><div class="pasta-musicas ${f?'aberta':''}">`+musicas.map(m=>`<div class="musica-item"><span>${m}</span><button onclick="selecionarMusica('${artista} - ${m}')">PEDIR</button></div>`).join('')+`</div></div>`;
     });
-    box.innerHTML=html||'<p style="text-align:center;color:#777">Nenhuma música encontrada. Adicione no Menu > Meu Repertório!</p>';
+    box.innerHTML=html||'<p style="text-align:center;color:#777">Nenhuma música encontrada.</p>';
   }
   function filtrarRepertorio(v){ renderRepertorio(v); }
   function selecionarMusica(m){ document.getElementById('musica').value=m; toast('Escolhida: '+m+' 🎵'); document.getElementById('musica').scrollIntoView({behavior:'smooth',block:'center'}); }
@@ -289,9 +302,38 @@
     const musica=document.getElementById('novaMusica').value.trim(); if(!musica){ toast('Coloca o nome da música'); return; }
     if(!REPERTORIO[artista]) REPERTORIO[artista]=[];
     REPERTORIO[artista].push(musica);
-    localStorage.setItem('pedeai_repertorio',JSON.stringify(REPERTORIO));
+    salvarRepertorio();
     document.getElementById('novoArtista').value=''; document.getElementById('novaMusica').value='';
-    renderRepertorio(''); fecharModal('modalRepertorio'); toast('Música adicionada na pastinha '+artista+'! ✅');
+    renderGerenciarModal(); renderGerenciar(); toast('Música adicionada na pastinha '+artista+'! ✅');
+  }
+  function salvarRepertorio(){ localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); renderRepertorio(''); }
+  // 3. EXCLUIR MÚSICA E PASTINHA - BOTÃOZINHO QUE VOCÊ PEDIU!
+  function excluirMusica(artista, idx){
+    if(!confirm('Excluir "'+REPERTORIO[artista][idx]+'"?')) return;
+    REPERTORIO[artista].splice(idx,1);
+    if(REPERTORIO[artista].length===0) delete REPERTORIO[artista];
+    salvarRepertorio(); renderGerenciar(); renderGerenciarModal(); toast('Música excluída! 🗑');
+  }
+  function excluirArtista(artista){
+    if(!confirm('Excluir toda a pastinha "'+artista+'" com todas as músicas?')) return;
+    delete REPERTORIO[artista];
+    salvarRepertorio(); renderGerenciar(); renderGerenciarModal(); toast('Pastinha excluída! 🗑');
+  }
+  function limparRepertorio(){
+    if(!confirm('Limpar TUDO e começar do zero?')) return;
+    REPERTORIO={}; salvarRepertorio(); renderGerenciar(); renderGerenciarModal(); toast('Repertório limpo! Agora adiciona só o que você canta! 🎵');
+  }
+  function renderGerenciar(){
+    const box=document.getElementById('gerenciarRepertorio');
+    const chaves=Object.keys(REPERTORIO);
+    if(chaves.length===0){ box.innerHTML='<p style="text-align:center;color:#777">Limpo! Adiciona suas músicas aqui embaixo 👇</p>'; return; }
+    box.innerHTML=chaves.map(artista=>`<div style="margin-bottom:10px"><b>📁 ${artista}</b> <button onclick="excluirArtista('${artista.replace(/'/g,"")}')" style="padding:4px 8px;border-radius:20px;border:1px solid #c00;background:#fff;color:#c00;font-weight:700;cursor:pointer;font-size:12px">🗑 Excluir pastinha</button>`+REPERTORIO[artista].map((m,i)=>`<div class="gerenciar-item"><span>${m}</span><button onclick="excluirMusica('${artista.replace(/'/g,"")}',${i})">🗑 Excluir</button></div>`).join('')+`</div>`).join('');
+  }
+  function renderGerenciarModal(){
+    const box=document.getElementById('listaGerenciarModal'); if(!box) return;
+    const chaves=Object.keys(REPERTORIO);
+    if(chaves.length===0){ box.innerHTML='<p style="color:#777">Nenhuma música ainda. Adiciona acima!</p>'; return; }
+    box.innerHTML=chaves.map(artista=>`<div><b>📁 ${artista}</b>`+REPERTORIO[artista].map((m,i)=>`<div class="gerenciar-item"><span>${m}</span><button onclick="excluirMusica('${artista.replace(/'/g,"")}',${i})">🗑</button></div>`).join('')+`</div>`).join('');
   }
   function escolherGorjeta(btn,v){ document.querySelectorAll('.gorjetas button').forEach(b=>b.classList.remove('ativo')); btn.classList.add('ativo'); gorjeta=v; }
   function enviarPedido(){
@@ -330,37 +372,31 @@
   function renderCantores(){ document.getElementById('listaCantores').innerHTML=cantores.map((c,i)=>`<div class="pedido"><b>${c.nome}</b><div class="meta">PIX: ${c.pix} - ${c.pixNome}</div><div class="acoes"><button onclick="usarCantor(${i})">USAR ESSE CANTOR</button><button onclick="removerCantor(${i})">Excluir</button></div></div>`).join(''); }
   function cadastrarCantor(){
     const nome=document.getElementById('novoNome').value; if(!nome){ toast('Coloca o nome do cantor'); return; }
-    cantores.push({nome,pixNome:document.getElementById('novoNomePix').value,pix:document.getElementById('novoPix').value,foto:document.getElementById('novoFoto').value||config.foto});
+    cantores.push({nome,pixNome:document.getElementById('novoNomePix').value,pix:document.getElementById('novoPix').value,foto:config.foto});
     localStorage.setItem('pedeai_cantores',JSON.stringify(cantores));
-    document.getElementById('novoNome').value=''; document.getElementById('novoNomePix').value=''; document.getElementById('novoPix').value=''; document.getElementById('novoFoto').value='';
+    document.getElementById('novoNome').value=''; document.getElementById('novoNomePix').value=''; document.getElementById('novoPix').value='';
     renderCantores(); toast('Cantor cadastrado! ⭐');
   }
   function usarCantor(i){ const c=cantores[i]; config.nome=c.nome; config.pix=c.pix; config.pixNome=c.pixNome; config.foto=c.foto; localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); trocarAba('cliente'); toast('Agora é '+c.nome+'! 🎤'); }
   function removerCantor(i){ cantores.splice(i,1); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); renderCantores(); }
-  // BACKUP
   function exportarBackup(){
     const dados={config,pedidos,cantores,REPERTORIO,data:new Date().toISOString()};
     const blob=new Blob([JSON.stringify(dados,null,2)],{type:'application/json'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='pedeai-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
-    toast('Backup baixado! 💾');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='pedeai-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); toast('Backup baixado! 💾');
   }
-  function copiarBackup(){
-    const dados=JSON.stringify({config,pedidos,cantores,REPERTORIO});
-    navigator.clipboard.writeText(dados); toast('Backup copiado! Cola no WhatsApp pra guardar 📋');
-  }
+  function copiarBackup(){ navigator.clipboard.writeText(JSON.stringify({config,pedidos,cantores,REPERTORIO})); toast('Backup copiado! 📋'); }
   function importarBackup(e){
     const file=e.target.files[0]; if(!file) return;
     const reader=new FileReader(); reader.onload=function(){
       try{
         const d=JSON.parse(reader.result);
         if(d.config) config=d.config; if(d.pedidos) pedidos=d.pedidos; if(d.cantores) cantores=d.cantores; if(d.REPERTORIO) REPERTORIO=d.REPERTORIO;
-        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio',JSON.stringify(REPERTORIO));
-        aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); fecharMenu(); toast('Backup restaurado! ✅');
+        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO));
+        aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); fecharMenu(); toast('Backup restaurado! ✅');
       }catch(err){ toast('Arquivo de backup inválido'); }
     }; reader.readAsText(file);
   }
-  // Inicializar
-  aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores();
+  aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar();
 </script>
 </body>
 </html>
