@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEDE AÍ v17.3 - QR Vários Tamanhos</title>
+<title>PEDE AÍ v17.4 - Arrumadinha</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box} body{font-family:system-ui;background:#0f0f1a;color:#fff;margin:0;padding:0;padding-bottom:80px}
-.top{padding:16px} .card{background:#1e1e2e;border-radius:16px;padding:16px;margin:12px}
+.top{padding:16px;max-width:600px;margin:0 auto} .card{background:#1e1e2e;border-radius:16px;padding:16px;margin:12px 0}
 input,select,button{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px}
 button{background:#ff2d55;color:#fff;font-weight:800;cursor:pointer}
 button.green{background:#25D366} button.gold{background:#FFD700;color:#000} button.gray{background:#3a3a4d}
@@ -15,11 +15,12 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 .del{background:#ff2d55;width:40px;padding:8px}
 .badge{background:#FFD700;color:#000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
 .hidden{display:none}
-.menu{position:fixed;bottom:0;left:0;right:0;background:#1e1e2e;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;z-index:99}
+.menu{position:fixed;bottom:0;left:0;right:0;background:#1e1e2e;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #333;z-index:99;max-width:600px;margin:0 auto}
 .menu button{background:none;width:auto;font-size:12px;padding:6px}
 .menu button.ativo{color:#FFD700}
 .stats{display:flex;gap:10px} .stat{flex:1;background:#2a2a3d;border-radius:12px;padding:12px;text-align:center}
 .poster{background:#fff;color:#000;border-radius:12px;padding:12px;text-align:center;break-inside:avoid}
+.poster img,.poster canvas{width:140px;height:140px;margin:0 auto;display:block}
 .grid1{display:grid;grid-template-columns:1fr;gap:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -27,25 +28,24 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 .grid8{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
 .grid16{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}
 .grid20{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:6px}
-.grid16 .poster,.grid20 .poster{padding:6px}
-.grid16 .poster canvas,.grid20 .poster canvas{width:100px!important;height:100px!important}
-@media print{ body{background:#fff;padding:0} .menu,.no-print,.top,.card:not(#aba_qr){display:none!important} #painel{display:block!important} #aba_qr{display:block!important;background:#fff;margin:0;padding:0} .poster{border:1px dashed #ccc} }
+.grid16 .poster img,.grid16 .poster canvas,.grid20 .poster img,.grid20 .poster canvas{width:90px!important;height:90px!important}
+@media print{ body{background:#fff;padding:0} .menu,.no-print,.top>h1,.top>p,#tela_login{display:none!important} #painel{display:block!important} #aba_qr{display:block!important;background:#fff;margin:0;padding:0} .poster{border:1px dashed #ccc} }
 </style>
 </head>
 <body>
 <div class="top">
-<h1>🎤 PEDE AÍ <span class="badge">v17.3 QR VÁRIOS TAMANHOS</span></h1>
+<h1>🎤 PEDE AÍ <span class="badge">v17.4 ARRUMADINHA</span></h1>
 <p>By Taki Artesanal</p>
 
 <div id="tela_login" class="card">
   <h2>Entrar / Criar</h2>
-  <input id="l_sala" placeholder="Sua Sala Ex: TAKI123">
+  <input id="l_sala" placeholder="Sua Sala Ex: TAKI01 (pode digitar TAKI 01)">
   <button onclick="entrar()">ABRIR MEU PAINEL COMPLETO 🎸</button>
   <button class="gray" onclick="mostrarCriar()">✨ AINDA NÃO TENHO - CRIAR MEU PEDE AÍ</button>
   <div id="criar_box" class="hidden">
     <input id="c_nome" placeholder="Nome artístico Ex: Bruno Viola">
-    <input id="c_pix" placeholder="Seu PIX">
-    <input id="c_wpp" placeholder="WhatsApp Ex: 5511999999999">
+    <input id="c_pix" placeholder="Seu PIX - Ex: 99946288882">
+    <input id="c_wpp" placeholder="WhatsApp Ex: 5512994628882">
     <select id="c_plano"><option value="basico">BÁSICO R$97 - Eu crio meu repertório</option><option value="premium">PREMIUM R$147 - Com Repertório do PEDE AÍ já pronto!</option></select>
     <button class="green" onclick="criar()">CRIAR AGORA 🚀</button>
   </div>
@@ -68,7 +68,7 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
   </div>
 
   <div id="aba_repertorio" class="card hidden">
-    <h2>🎵 Meu Repertório <span class="badge">Auto + 🗑️</span></h2>
+    <h2>🎵 Meu Repertório</h2>
     <button class="gold" onclick="pegarRepertorioPedeAi()">🎵 QUERO COMEÇAR COM O REPERTÓRIO DO PEDE AÍ JÁ PRONTO!</button>
     <p style="font-size:13px">Aperta aqui que vem todas as músicas mais pedidas de uma vez! Depois só apaga as que não canta com o 🗑️!</p>
     <input id="nova_musica" placeholder="Nova música Ex: Evidências - Chitãozinho">
@@ -86,51 +86,54 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
   </div>
 
   <div id="aba_qr" class="card hidden">
-    <h2 class="no-print">📱 Meu QR - Escolhe quantos por folha!</h2>
+    <h2 class="no-print">📱 Meu QR</h2>
     <div class="no-print">
       <label>Quantos QRs numa folha A4?</label>
       <select id="qtd_qr">
-        <option value="1">1 GRANDE - 1 cartaz grandão pra porta</option>
+        <option value="1">1 GRANDE - Pra porta</option>
         <option value="2">2 - 2 médios</option>
         <option value="4" selected>4 - 4 numa folha (2x2) - Mais usado!</option>
         <option value="6">6 - 6 numa folha</option>
         <option value="8">8 - 8 numa folha</option>
         <option value="16">16 - 16 numa folha - Pra mesa</option>
-        <option value="20">20 - 20 numa folha - Pra espalhar em todas as mesas!</option>
+        <option value="20">20 - 20 numa folha - Pra espalhar!</option>
       </select>
       <button class="gold" onclick="gerarQRs()">✨ GERAR MEUS QRS</button>
       <button class="green" onclick="imprimirQR()">🖨️ IMPRIMIR FOLHA</button>
-      <button onclick="copiarLink()">📋 COPIAR LINK</button>
-      <button onclick="compartilharWpp()">📱 MANDAR NO WHATSAPP</button>
     </div>
     <div id="area_qr" style="margin-top:12px"></div>
-    <p class="no-print" style="font-size:13px">Dica: 4 é o melhor pra mesa! 20 é pra espalhar no bar todo! 1 grande é pra porta!</p>
   </div>
 
   <div id="aba_config" class="card hidden">
     <h2>⚙️ Configurações</h2>
-    <input id="cfg_pix" placeholder="Seu PIX">
+    <p>Sua sala: <b id="cfg_sala"></b></p>
+    <label>Seu PIX (não some mais!)</label>
+    <input id="cfg_pix" placeholder="Seu PIX Ex: 99946288882">
+    <label>Seu WhatsApp</label>
     <input id="cfg_wpp" placeholder="Seu WhatsApp">
     <input id="cfg_foto" placeholder="Link da sua foto">
     <label><input type="checkbox" id="cfg_auto" style="width:auto"> ✅ Receber atualização automática do PEDE AÍ</label>
     <button onclick="salvarCfg()">SALVAR CONFIGURAÇÕES</button>
     <p id="cfg_msg"></p>
+    <hr>
+    <button class="gray" onclick="sair()">🚪 SAIR DO SISTEMA</button>
+    <p style="font-size:12px">Só sai se você apertar aqui! Se atualizar a página, você continua na mesma tela!</p>
   </div>
 
   <div id="aba_mestre" class="card hidden">
     <h2>👑 Página de MESTRE</h2>
-    <input id="m_nova" placeholder="Música oficial nova Ex: Garçom - Reginaldo Rossi">
+    <input id="m_nova" placeholder="Música oficial nova">
     <button class="gold" onclick="addMestre()">+ ADICIONAR E ATUALIZAR TODOS 🚀</button>
     <div id="m_lista"></div>
     <p>Cantores cadastrados: <b id="m_total"></b></p>
   </div>
-</div>
 
-<div class="card no-print">
-  <h3>🎵 Teste como Cliente:</h3>
-  <input id="cl_sala" placeholder="Sala do cantor Ex: TAKI123">
-  <button class="gray" onclick="verComoCliente()">VER COMO CLIENTE VÊ</button>
-  <div id="cl_lista"></div>
+  <div class="card no-print">
+    <h3>🎵 Teste como Cliente:</h3>
+    <input id="cl_sala" placeholder="Sala do cantor">
+    <button class="gray" onclick="verComoCliente()">VER COMO CLIENTE VÊ</button>
+    <div id="cl_lista"></div>
+  </div>
 </div>
 </div>
 
@@ -147,38 +150,50 @@ button.green{background:#25D366} button.gold{background:#FFD700;color:#000} butt
 <script>
 function getDB(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 function setDB(k,v){localStorage.setItem(k,JSON.stringify(v))}
+// ARRUMA SALA - tira espaço, traço, tudo! TAKI 01 vira TAKI01, sempre igual!
+function limpaSala(v){ return (v||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
 let master=getDB('pedeai_master',["Sozinho - Caetano Veloso","Como Nossos Pais - Elis Regina","Aquarela - Toquinho","Garçom - Reginaldo Rossi","Evidências - Chitãozinho & Xororó","Anna Julia - Los Hermanos","Oceano - Djavan","Trem Bala - Ana Vilela","Ai Se Eu Te Pego - Michel Teló","Meu Abrigo - Melim"]);
-let salaAtual='';
+let salaAtual=localStorage.getItem('pedeai_sessao')||'';
+let abaAtual=localStorage.getItem('pedeai_aba')||'inicio';
 function mostrarCriar(){document.getElementById('criar_box').classList.remove('hidden')}
 function criar(){
-  let sala=document.getElementById('l_sala').value.trim().toUpperCase();
+  let sala=limpaSala(document.getElementById('l_sala').value);
   let nome=document.getElementById('c_nome').value.trim();
   let pix=document.getElementById('c_pix').value.trim();
   let wpp=document.getElementById('c_wpp').value.trim();
   let plano=document.getElementById('c_plano').value;
   if(!sala||!nome||!pix){alert('Preenche sala, nome e PIX!');return;}
   let cs=getDB('pedeai_cantores',{});
+  if(cs[sala]){ alert('Essa sala já existe! Aperta ABRIR MEU PAINEL!'); return; }
   cs[sala]={nome,sala,pix,wpp,plano,auto:true,repertorio:plano==='premium'?[...master]:[],excluidas:[],pedidos:[],caixinha:0,foto:''};
-  setDB('pedeai_cantores',cs); alert('Criado! Agora entra com sua sala!'); entrar();
+  setDB('pedeai_cantores',cs); alert('Criado! Sala '+sala+'! Agora você já vai entrar!'); entrarComSala(sala);
 }
-function entrar(){
-  salaAtual=document.getElementById('l_sala').value.trim().toUpperCase();
+function entrar(){ let sala=limpaSala(document.getElementById('l_sala').value); if(!sala){alert('Digita sua sala!');return;} entrarComSala(sala); }
+function entrarComSala(sala){
+  sala=limpaSala(sala); salaAtual=sala;
   let cs=getDB('pedeai_cantores',{});
-  if(salaAtual==='TAKI123' && !cs[salaAtual]){cs[salaAtual]={nome:'André Taki',sala:'TAKI123',pix:'30499462882',wpp:'5512992209787',plano:'premium',auto:true,repertorio:[...master],excluidas:[],pedidos:[],caixinha:0,foto:''};setDB('pedeai_cantores',cs);}
-  if(!cs[salaAtual]){alert('Sala não encontrada! Cria primeiro!');return;}
+  if(sala==='TAKI123' && !cs[sala]){cs[sala]={nome:'André Taki',sala:'TAKI123',pix:'30499462882',wpp:'5512992209787',plano:'premium',auto:true,repertorio:[...master],excluidas:[],pedidos:[],caixinha:0,foto:''};setDB('pedeai_cantores',cs);}
+  if(!cs[sala]){alert('Sala '+sala+' não encontrada! Cria primeiro!');return;}
+  localStorage.setItem('pedeai_sessao', sala); // FICA LOGADO! Não volta pra tela inicial!
   document.getElementById('tela_login').classList.add('hidden');
   document.getElementById('painel').classList.remove('hidden');
   document.getElementById('menu').classList.remove('hidden');
-  if(salaAtual==='TAKI123') document.getElementById('m_mestre').classList.remove('hidden');
-  render(); irAba('inicio');
+  if(sala==='TAKI123') document.getElementById('m_mestre').classList.remove('hidden');
+  render(); irAba(abaAtual);
 }
-function entrarMestre(){document.getElementById('l_sala').value='TAKI123'; entrar(); irAba('mestre');}
+function sair(){
+  if(!confirm('Quer sair mesmo?')) return;
+  localStorage.removeItem('pedeai_sessao'); localStorage.removeItem('pedeai_aba');
+  salaAtual=''; document.getElementById('painel').classList.add('hidden'); document.getElementById('menu').classList.add('hidden'); document.getElementById('tela_login').classList.remove('hidden');
+}
+function entrarMestre(){ entrarComSala('TAKI123'); irAba('mestre'); }
 function irAba(aba){
+  abaAtual=aba; localStorage.setItem('pedeai_aba', aba); // LEMBRA ONDE VOCÊ TAVA!
   ['inicio','pedidos','repertorio','caixinha','qr','config','mestre'].forEach(a=>{
     let el=document.getElementById('aba_'+a); if(el) el.classList.add('hidden');
     let b=document.getElementById('m_'+a); if(b) b.classList.remove('ativo');
   });
-  document.getElementById('aba_'+aba).classList.remove('hidden');
+  let el=document.getElementById('aba_'+aba); if(el) el.classList.remove('hidden');
   let b=document.getElementById('m_'+aba); if(b) b.classList.add('ativo');
   if(aba==='qr') gerarQRs();
   if(aba==='mestre') renderMestre();
@@ -192,7 +207,11 @@ function render(){
   document.getElementById('st_hoje').innerText='R$ '+c.caixinha.toFixed(2);
   document.getElementById('caixinha_valor').innerText='R$ '+c.caixinha.toFixed(2);
   document.getElementById('caixinha_pix').innerText=c.pix;
-  document.getElementById('cfg_pix').value=c.pix; document.getElementById('cfg_wpp').value=c.wpp||''; document.getElementById('cfg_auto').checked=c.auto;
+  document.getElementById('cfg_sala').innerText=c.sala;
+  // Só preenche PIX se o campo tiver vazio ou se acabou de entrar - pra não apagar o que você tá digitando!
+  if(document.activeElement!==document.getElementById('cfg_pix')) document.getElementById('cfg_pix').value=c.pix;
+  if(document.activeElement!==document.getElementById('cfg_wpp')) document.getElementById('cfg_wpp').value=c.wpp||'';
+  document.getElementById('cfg_auto').checked=c.auto;
   let busca=(document.getElementById('busca').value||'').toLowerCase();
   let html=''; c.repertorio.filter(m=>m.toLowerCase().includes(busca)).forEach(m=>{ html+=`<div class="song"><span>${m}</span><button class="del" onclick="excluir('${m.replace(/'/g,"")}')">🗑️</button></div>`; });
   document.getElementById('lista_rep').innerHTML=html||'Sem música ainda... Aperta o botão dourado lá em cima!';
@@ -209,10 +228,17 @@ function gerarQRs(){
   for(let i=0;i<qtd;i++){
     let div=document.createElement('div'); div.className='poster';
     let grande = qtd<=2;
-    div.innerHTML=`<div style="font-weight:900;font-size:${grande?'28px':'16px'}">🎤 PEDE AÍ</div><div style="font-weight:800;font-size:${grande?'18px':'13px'}">PEDE SUA MÚSICA!<br>${c.nome.toUpperCase()}</div><canvas id="qr_${i}"></canvas><div style="font-size:${grande?'14px':'11px'}">📱 APONTA A CÂMERA!</div><div style="background:#ff2d55;color:#fff;padding:6px;border-radius:8px;margin-top:6px"><div style="font-size:11px">💰 PIX CAIXINHA</div><div style="font-weight:900;font-size:${grande?'18px':'13px'}">${c.pix}</div></div><div style="font-size:10px;margin-top:4px">Sala ${c.sala}</div>`;
+    div.innerHTML=`<div style="font-weight:900;font-size:${grande?'28px':'16px'}">🎤 PEDE AÍ</div><div style="font-weight:800;font-size:${grande?'18px':'13px'}">PEDE SUA MÚSICA!<br>${c.nome.toUpperCase()}</div><div id="qr_hold_${i}"></div><div style="font-size:${grande?'14px':'11px'}">📱 APONTA A CÂMERA!</div><div style="background:#ff2d55;color:#fff;padding:6px;border-radius:8px;margin-top:6px"><div style="font-size:11px">💰 PIX CAIXINHA</div><div style="font-weight:900;font-size:${grande?'18px':'13px'}">${c.pix}</div></div><div style="font-size:10px;margin-top:4px">Sala ${c.sala}</div>`;
     area.appendChild(div);
-    // Gera QR de verdade no celular, sem site de fora!
-    try{ QRCode.toCanvas(document.getElementById('qr_'+i), link, {width: grande?200:140, margin:1}); }catch(e){ div.innerHTML+='<p>QR: '+link+'</p>'; }
+    let hold=document.getElementById('qr_hold_'+i);
+    // TENTA 1 - Gera no celular
+    try{
+      if(window.QRCode){ let cv=document.createElement('canvas'); hold.appendChild(cv); QRCode.toCanvas(cv, link, {width: grande?200:140, margin:1}, function(err){ if(err) throw err; }); }
+      else throw new Error('sem lib');
+    }catch(e){
+      // TENTA 2 - Se falhar, usa imagem de fora - sempre aparece!
+      hold.innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(link)}" alt="QR">`;
+    }
   }
 }
 function addMusica(){let v=document.getElementById('nova_musica').value.trim(); if(!v)return; let cs=getDB('pedeai_cantores',{}); cs[salaAtual].repertorio.push(v); setDB('pedeai_cantores',cs); document.getElementById('nova_musica').value=''; render();}
@@ -223,13 +249,24 @@ function limparPedidos(){let cs=getDB('pedeai_cantores',{}); cs[salaAtual].pedid
 function marcarTocado(){alert('Boa! Marcado como tocado! 🎤');}
 function copiarLink(){let cs=getDB('pedeai_cantores',{}); let link='pedeai.com.br/?sala='+cs[salaAtual].sala; navigator.clipboard.writeText(link); alert('Copiado! '+link);}
 function compartilharWpp(){let cs=getDB('pedeai_cantores',{}); window.open('https://wa.me/?text='+encodeURIComponent('Pede sua música aqui! pedeai.com.br/?sala='+cs[salaAtual].sala));}
-function imprimirQR(){ if(!document.getElementById('area_qr').innerHTML) gerarQRs(); window.print(); }
-function salvarCfg(){let cs=getDB('pedeai_cantores',{}); cs[salaAtual].pix=document.getElementById('cfg_pix').value; cs[salaAtual].wpp=document.getElementById('cfg_wpp').value; cs[salaAtual].auto=document.getElementById('cfg_auto').checked; setDB('pedeai_cantores',cs); document.getElementById('cfg_msg').innerText='✅ Salvo!'; render();}
+function imprimirQR(){ if(!document.getElementById('area_qr').innerHTML) gerarQRs(); setTimeout(()=>window.print(), 300); }
+function salvarCfg(){
+  let cs=getDB('pedeai_cantores',{}); let c=cs[salaAtual]; if(!c) return;
+  let novoPix=document.getElementById('cfg_pix').value.trim();
+  let novoWpp=document.getElementById('cfg_wpp').value.trim();
+  if(!novoPix){ alert('Coloca seu PIX!'); return; }
+  c.pix=novoPix; c.wpp=novoWpp; c.auto=document.getElementById('cfg_auto').checked;
+  setDB('pedeai_cantores',cs);
+  document.getElementById('cfg_msg').innerText='✅ Salvo! Seu PIX agora é: '+novoPix+' - Pode atualizar que não some mais!';
+  render();
+}
 function renderMestre(){let cs=getDB('pedeai_cantores',{}); document.getElementById('m_total').innerText=Object.keys(cs).length; let h=''; master.forEach(m=>{h+=`<div class="song"><span>${m}</span><button class="del" onclick="delM('${m.replace(/'/g,"")}')">🗑️</button></div>`}); document.getElementById('m_lista').innerHTML=h;}
 function addMestre(){let v=document.getElementById('m_nova').value.trim(); if(!v)return; if(!master.includes(v)) master.push(v); setDB('pedeai_master',master); let cs=getDB('pedeai_cantores',{}); Object.values(cs).forEach(c=>{if(c.plano==='premium'&&c.auto&&!c.repertorio.includes(v)&&!c.excluidas.includes(v)) c.repertorio.push(v)}); setDB('pedeai_cantores',cs); document.getElementById('m_nova').value=''; alert('✅ Socado em todos!'); renderMestre(); render();}
 function delM(m){master=master.filter(x=>x!==m); setDB('pedeai_master',master); renderMestre();}
-function verComoCliente(){let sala=document.getElementById('cl_sala').value.trim().toUpperCase(); let cs=getDB('pedeai_cantores',{}); let c=cs[sala]; if(!c){alert('Sala não encontrada');return;} let h=''; c.repertorio.forEach(m=>{h+=`<div class="song"><span>${m}</span><button style="width:80px" onclick="pedirCliente('${m.replace(/'/g,"")}')">PEDIR</button></div>`}); document.getElementById('cl_lista').innerHTML=`<b>${c.nome}</b> - PIX ${c.pix}<br>`+h;}
-function pedirCliente(m){let sala=document.getElementById('cl_sala').value.trim().toUpperCase(); let cs=getDB('pedeai_cantores',{}); cs[sala].pedidos.push({musica:m,nome:'Cliente',mesa:'Mesa 1'}); setDB('pedeai_cantores',cs); alert('Pedido enviado: '+m); render();}
+function verComoCliente(){let sala=limpaSala(document.getElementById('cl_sala').value); let cs=getDB('pedeai_cantores',{}); let c=cs[sala]; if(!c){alert('Sala não encontrada');return;} let h=''; c.repertorio.forEach(m=>{h+=`<div class="song"><span>${m}</span><button style="width:80px" onclick="pedirCliente('${m.replace(/'/g,"")}')">PEDIR</button></div>`}); document.getElementById('cl_lista').innerHTML=`<b>${c.nome}</b> - PIX ${c.pix}<br>`+h;}
+function pedirCliente(m){let sala=limpaSala(document.getElementById('cl_sala').value); let cs=getDB('pedeai_cantores',{}); cs[sala].pedidos.push({musica:m,nome:'Cliente',mesa:'Mesa 1'}); setDB('pedeai_cantores',cs); alert('Pedido enviado: '+m); render();}
+// SE JÁ TAVA LOGADO, CONTINUA NA MESMA TELA! Não volta pro início!
+if(salaAtual){ document.getElementById('l_sala').value=salaAtual; entrarComSala(salaAtual); }
 </script>
 </body>
 </html>
