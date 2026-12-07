@@ -100,9 +100,10 @@
   .slider-linha{display:flex;align-items:center;gap:8px;margin:8px 0}
   .slider-linha span{font-size:12px;font-weight:700;width:70px}
   .slider-linha output{font-size:12px;font-weight:700;width:45px;text-align:right}
-  .som-opcao{border:1px solid #EDE6D6;border-radius:16px;padding:13px;margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
+  .som-opcao{border:1px solid #EDE6D6;border-radius:16px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:#fff}
   .som-opcao.ativo{border-color:#C9A86A;background:#FFF8E6;box-shadow:0 0 0 3px rgba(201,168,106,.15)}
   .som-opcao.tocando{border-color:#1FA855;background:#EAFBF0}
+  .ritmo{font-family:monospace;font-weight:800;background:#141311;color:#C9A86A;padding:6px 10px;border-radius:8px;display:inline-block;margin-top:4px;font-size:13px;letter-spacing:1px}
   .badge-premium{display:inline-block;background:#141311;color:#C9A86A;font-size:10px;letter-spacing:1.2px;padding:5px 10px;border-radius:999px;font-weight:800;margin-bottom:8px}
 </style>
 </head>
@@ -175,15 +176,23 @@
       <div class="stat"><b id="statCaixinha">R$ 0</b><span>Caixinha</span></div>
       <div class="stat"><b id="statTocadas">0</b><span>Tocadas</span></div>
     </div>
-    <div class="switch"><span>🔔 Som de música - virada / violão</span><input type="checkbox" id="somAtivo" checked></div>
+    <div class="switch"><span>🔔 Som de música</span><input type="checkbox" id="somAtivo" checked></div>
     <div class="switch"><span>📳 Vibrar quando chegar pedido</span><input type="checkbox" id="vibrarAtivo" checked></div>
     <div class="switch"><span>🎤 Aceitando pedidos agora</span><input type="checkbox" id="aceitando" checked onchange="atualizarStatus()"></div>
     <div class="card">
-      <h2>🥁🎸 Som de MÚSICA, não de alarme!</h2>
-      <p>Sem bip, sem apito, sem alarme! Agora é virada de bateria e violão, igual você no show!</p>
-      <div class="som-opcao ativo" id="som-bateria-violao" onclick="escolherSom('bateria-violao')"><span><b>🥁🎸 Bateria + Violão - Recomendado</b><br><small>Virada + acorde de violão - o mais top!</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('bateria-violao')">▶️ Ouvir</button></div>
-      <div class="som-opcao" id="som-bateria" onclick="escolherSom('bateria')"><span><b>🥁 Virada de Bateria</b><br><small>Tum-tum-tá! Igual pra começar a música</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('bateria')">▶️ Ouvir</button></div>
-      <div class="som-opcao" id="som-violao" onclick="escolherSom('violao')"><span><b>🎸 Toque de Violão</b><br><small>Plim-plim de violão, suave e bonito</small></span><button style="padding:7px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer" onclick="event.stopPropagation();testarSom('violao')">▶️ Ouvir</button></div>
+      <h2>🔔🥁🎸 Som do jeito que você cantou!</h2>
+      <p>Sem alarme! Agora é música de verdade, do jeito que você fez: <b>Tamtaranana Tam Tam!</b></p>
+
+      <div class="som-opcao ativo" id="som-tamtaranana" onclick="escolherSom('tamtaranana')">
+        <span><b>🔔🥁🎸 Tamtaranana Tam Tam</b><br><small>Sinos + Bateria + Violão - Recomendado!</small><br><span class="ritmo">TAM - ta - ra - na - na - na - TAM - TAM!</span></span>
+        <button style="padding:8px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer;flex-shrink:0" onclick="event.stopPropagation();testarSom('tamtaranana')">▶️ Ouvir</button>
+      </div>
+
+      <div class="som-opcao" id="som-solmaior" onclick="escolherSom('solmaior')">
+        <span><b>🎸 Só Violão - SOL MAIOR</b><br><small>Só violão, acorde Sol Maior limpinho</small><br><span class="ritmo">G • SOL MAIOR • G - B - D</span></span>
+        <button style="padding:8px 12px;border-radius:999px;border:1px solid #E5DDCC;background:#fff;font-weight:700;cursor:pointer;flex-shrink:0" onclick="event.stopPropagation();testarSom('solmaior')">▶️ Ouvir</button>
+      </div>
+
       <label>Volume</label>
       <input type="range" id="volumeSom" min="20" max="100" value="90" oninput="document.getElementById('outVol').innerText=this.value+'%'">
       <div style="text-align:right;font-size:12px;font-weight:700"><span id="outVol">90%</span></div>
@@ -192,7 +201,7 @@
         <button class="btn btn-vermelho" style="flex:1" onclick="pararSom()">⏹ PARAR</button>
       </div>
       <button class="btn btn-branco" onclick="desbloquearSom()">🔓 LIBERAR SOM NO CELULAR (clica 1x antes do show)</button>
-      <p style="font-size:12px;margin-top:8px">⚠️ Toca só 1 vez, dura 1,5 seg e para sozinho. Não fica disparado!</p>
+      <p style="font-size:12px;margin-top:8px">⚠️ Toca só 1 vez, dura ~2 segundos e para sozinho. Não fica disparado!</p>
     </div>
     <div style="display:flex;gap:8px;margin:0 16px 12px">
       <button class="btn btn-branco" style="margin:0" onclick="limparTocadas()">🧹 Limpar tocadas</button>
@@ -241,7 +250,7 @@
   <div class="menu-item" onclick="copiarLink()">🔗 Copiar Meu Link <span>QR do show</span></div>
   <div class="menu-item" onclick="copiarPix()">💛 Copiar PIX <span>30499462882</span></div>
   <div class="menu-secao">ℹ️ SISTEMA</div>
-  <div class="menu-item">Versão <span>v9.0 - Som de Música</span></div>
+  <div class="menu-item">Versão <span>v10.0 - Tamtaranana</span></div>
   <input type="file" id="inputBackup" accept=".json" style="display:none" onchange="importarBackup(event)">
 </div>
 
@@ -332,7 +341,7 @@
 
 <script>
   let REPERTORIO = JSON.parse(localStorage.getItem('pedeai_repertorio_v3')||'{}');
-  let gorjeta=0, formatoPrint='mini', qtdPorFolha=4, somEscolhido=localStorage.getItem('pedeai_som_v9')||'bateria-violao';
+  let gorjeta=0, formatoPrint='mini', qtdPorFolha=4, somEscolhido=localStorage.getItem('pedeai_som_v10')||'tamtaranana';
   let pedidos=JSON.parse(localStorage.getItem('pedeai_pedidos')||'[]');
   let cantores=JSON.parse(localStorage.getItem('pedeai_cantores')||'[{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}]');
   let config=JSON.parse(localStorage.getItem('pedeai_config')||'{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","link":"https://pedeai-andretaki.com","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}');
@@ -421,29 +430,39 @@
   function resetarFoto(){ ajusteFoto={zoom:85,x:0,y:0,modo:'encher'}; document.getElementById('sliderZoom').value=85; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; atualizarBotoesModo(); atualizarEditor(); }
   function salvarAjusteFoto(){ localStorage.setItem('pedeai_ajuste_foto', JSON.stringify(ajusteFoto)); aplicarAjusteNaFoto(); fecharModal('modalFoto'); toast('Foto ajustada e salva! ✅'); }
 
-  // ===== SOM DE MÚSICA - SEM ALARME! SÓ BATERIA E VIOLÃO! =====
-  // Bug antigo corrigido: antes tinha um arquivo de alarme de relógio que ficava tocando sem parar no fundo. Agora NÃO tem mais nenhum arquivo de alarme!
+  // ===== SOM TAMTARANANA TAM TAM - SINOS + BATERIA + VIOLÃO =====
+  // Ritmo que você cantou: TAM - ta - ra - na - na - na - TAM - TAM!
+  // TAM = sino forte + bumbo + violão | ta-ra-na-na-na = sininhos curtinhos + caixa leve | TAM TAM final = 2 pancadas fortes
   function pararSom(){
     tocandoAgora=false;
     if(timeoutParar) clearTimeout(timeoutParar);
-    try{
-      if(audioCtx){ audioCtx.close(); audioCtx=null; }
-    }catch(e){}
+    try{ if(audioCtx){ audioCtx.close(); audioCtx=null; } }catch(e){}
     document.getElementById('alertaNovo').style.display='none';
     document.querySelectorAll('.som-opcao').forEach(el=>el.classList.remove('tocando'));
-    // toast só se clicou no botão parar
-    // Não toca mais nada depois disso
   }
   function desbloquearSom(){
     try{
       if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
       if(audioCtx.state==='suspended') audioCtx.resume();
     }catch(e){}
-    toast('Som liberado! 🔊 Agora é só música, sem alarme!');
+    toast('Som liberado! 🔊 Agora é Tamtaranana!');
     setTimeout(()=>tocarAlerta(somEscolhido, true), 300);
   }
+  function tocarSino(ctx, dest, freq, inicio, vol, duracao){
+    // Sino de verdade: harmônicos desafinados 1, 2.76, 5.4, 8.9 - som de sino de igreja, não apito!
+    const parciais=[ [1,1], [2.76,0.5], [5.40,0.25], [8.93,0.12] ];
+    parciais.forEach(([mult, amp])=>{
+      const osc=ctx.createOscillator(), g=ctx.createGain();
+      osc.connect(g); g.connect(dest);
+      osc.frequency.value=freq*mult;
+      osc.type='sine';
+      g.gain.setValueAtTime(0.0001, inicio);
+      g.gain.exponentialRampToValueAtTime(vol*amp, inicio+0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, inicio+(duracao||1.2));
+      osc.start(inicio); osc.stop(inicio+(duracao||1.2)+0.05);
+    });
+  }
   function tocarBumbo(ctx, dest, inicio, vol){
-    // Bumbo grave: tum!
     const osc=ctx.createOscillator(), g=ctx.createGain();
     osc.connect(g); g.connect(dest);
     osc.frequency.setValueAtTime(150, inicio);
@@ -453,30 +472,29 @@
     osc.start(inicio); osc.stop(inicio+0.25);
   }
   function tocarCaixa(ctx, dest, inicio, vol){
-    // Caixa: tá! - ruído filtrado
     const len=ctx.sampleRate*0.12;
     const buf=ctx.createBuffer(1, len, ctx.sampleRate);
     const d=buf.getChannelData(0);
     for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
     const src=ctx.createBufferSource(); src.buffer=buf;
     const f=ctx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; f.Q.value=0.8;
-    const g=ctx.createGain(); g.gain.value=vol*0.7;
+    const g=ctx.createGain(); g.gain.value=vol*0.6;
     src.connect(f); f.connect(g); g.connect(dest);
     src.start(inicio);
   }
   function tocarChimbal(ctx, dest, inicio, vol){
-    const len=ctx.sampleRate*0.06;
+    const len=ctx.sampleRate*0.05;
     const buf=ctx.createBuffer(1, len, ctx.sampleRate);
     const d=buf.getChannelData(0);
     for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
     const src=ctx.createBufferSource(); src.buffer=buf;
     const f=ctx.createBiquadFilter(); f.type='highpass'; f.frequency.value=7000;
-    const g=ctx.createGain(); g.gain.value=vol*0.35;
+    const g=ctx.createGain(); g.gain.value=vol*0.3;
     src.connect(f); f.connect(g); g.connect(dest);
     src.start(inicio);
   }
   function tocarCordaViolao(ctx, dest, freq, inicio, vol){
-    // Violão: corda com harmônicos que decaem, som de madeira, não de apito
+    // Violão: corda com harmônicos que decaem, som de madeira
     [1,2,3,4].forEach((h,i)=>{
       const osc=ctx.createOscillator(), g=ctx.createGain();
       osc.connect(g); g.connect(dest);
@@ -485,20 +503,68 @@
       const v=vol/(i+1)*0.9;
       g.gain.setValueAtTime(0.0001, inicio);
       g.gain.exponentialRampToValueAtTime(v, inicio+0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, inicio+0.9);
-      osc.start(inicio); osc.stop(inicio+0.95);
+      g.gain.exponentialRampToValueAtTime(0.0001, inicio+1.0);
+      osc.start(inicio); osc.stop(inicio+1.05);
     });
   }
-  function tocarAcordeViolao(ctx, dest, inicio, vol){
-    // Acorde de Sol maior - G - B - D - G - bonito de violão!
-    // Sol2 98Hz, Si2 123.5Hz, Ré3 146.8Hz, Sol3 196Hz
-    tocarCordaViolao(ctx, dest, 98, inicio, vol);
-    tocarCordaViolao(ctx, dest, 123.47, inicio+0.04, vol*0.9);
-    tocarCordaViolao(ctx, dest, 146.83, inicio+0.08, vol*0.9);
-    tocarCordaViolao(ctx, dest, 196, inicio+0.12, vol);
+  function tocarAcordeSolMaior(ctx, dest, inicio, vol){
+    // SOL MAIOR - G - B - D - G - B - G
+    // Sol2 98Hz, Si2 123.47Hz, Ré3 146.83Hz, Sol3 196Hz, Si3 246.94Hz, Sol4 392Hz
+    const notas=[98, 123.47, 146.83, 196, 246.94, 392];
+    notas.forEach((freq, i)=>{
+      tocarCordaViolao(ctx, dest, freq, inicio + i*0.05, vol);
+    });
   }
+  function tocarAcordeSolMaiorDedilhado(ctx, dest, inicio, vol){
+    // Sol Maior dedilhado, nota por nota, bonito e limpinho - só violão!
+    const notas=[98, 146.83, 196, 246.94, 392, 493.88]; // Sol, Ré, Sol, Si, Sol, Si - tudo Sol Maior!
+    notas.forEach((freq, i)=>{
+      tocarCordaViolao(ctx, dest, freq, inicio + i*0.14, vol);
+    });
+    // Segunda passada mais suave pra fechar
+    tocarCordaViolao(ctx, dest, 196, inicio+0.95, vol*0.8);
+    tocarCordaViolao(ctx, dest, 392, inicio+1.05, vol*0.7);
+  }
+
+  function tocarTamtaranana(ctx, dest, t0, vol){
+    // === TAMTARANANA TAM TAM! ===
+    // TAM (0.00) - sino forte Sol + bumbo + violão Sol Maior
+    tocarSino(ctx, dest, 392, t0, vol*0.9, 1.0); // Sino Sol4
+    tocarSino(ctx, dest, 784, t0, vol*0.35, 0.8); // Sino oitava
+    tocarBumbo(ctx, dest, t0, vol);
+    tocarAcordeSolMaior(ctx, dest, t0, vol*0.7);
+    tocarChimbal(ctx, dest, t0, vol*0.4);
+    // ta (0.28) - sininho curtinho + caixa leve
+    tocarSino(ctx, dest, 493.88, t0+0.28, vol*0.45, 0.35); // Si4
+    tocarCaixa(ctx, dest, t0+0.28, vol*0.5);
+    // ra (0.46) - sininho + chimbal
+    tocarSino(ctx, dest, 587.33, t0+0.46, vol*0.45, 0.35); // Ré5
+    tocarChimbal(ctx, dest, t0+0.46, vol*0.4);
+    // na (0.64) - sininho
+    tocarSino(ctx, dest, 493.88, t0+0.64, vol*0.45, 0.35);
+    tocarCaixa(ctx, dest, t0+0.64, vol*0.4);
+    // na (0.82) - sininho
+    tocarSino(ctx, dest, 587.33, t0+0.82, vol*0.45, 0.35);
+    // na (1.00) - sininho + bumbo leve preparando
+    tocarSino(ctx, dest, 659.25, t0+1.00, vol*0.5, 0.4); // Mi5
+    tocarBumbo(ctx, dest, t0+1.00, vol*0.6);
+    // TAM (1.30) - pancada forte! Sino + bumbo + violão
+    tocarSino(ctx, dest, 392, t0+1.30, vol*0.95, 1.2);
+    tocarSino(ctx, dest, 784, t0+1.30, vol*0.4, 1.0);
+    tocarBumbo(ctx, dest, t0+1.30, vol);
+    tocarCaixa(ctx, dest, t0+1.30, vol*0.7);
+    tocarAcordeSolMaior(ctx, dest, t0+1.30, vol*0.8);
+    // TAM! (1.65) - pancada final! Mais forte ainda!
+    tocarSino(ctx, dest, 392, t0+1.65, vol*1.0, 1.4);
+    tocarSino(ctx, dest, 587.33, t0+1.65, vol*0.6, 1.2);
+    tocarSino(ctx, dest, 784, t0+1.65, vol*0.45, 1.0);
+    tocarBumbo(ctx, dest, t0+1.65, vol);
+    tocarCaixa(ctx, dest, t0+1.65, vol*0.8);
+    tocarAcordeSolMaior(ctx, dest, t0+1.65, vol*0.9);
+    tocarChimbal(ctx, dest, t0+1.65, vol*0.5);
+  }
+
   function tocarAlerta(tipo, forcar){
-    // Se já tá tocando, para o anterior antes de tocar o novo - nunca fica 2 sons juntos!
     if(tocandoAgora) pararSom();
     if(!forcar && !document.getElementById('somAtivo').checked) return;
     const escolha = tipo || somEscolhido;
@@ -512,49 +578,30 @@
       tocandoAgora=true;
       document.querySelectorAll('.som-opcao').forEach(el=>el.classList.remove('tocando'));
       const elAtivo=document.getElementById('som-'+escolha); if(elAtivo) elAtivo.classList.add('tocando');
-      if(escolha==='bateria'){
-        // Virada: bumbo, caixa, bumbo, caixa, virada final
-        tocarBumbo(audioCtx, dest, t0, vol);
-        tocarChimbal(audioCtx, dest, t0, vol*0.5);
-        tocarCaixa(audioCtx, dest, t0+0.22, vol);
-        tocarChimbal(audioCtx, dest, t0+0.22, vol*0.4);
-        tocarBumbo(audioCtx, dest, t0+0.44, vol);
-        tocarCaixa(audioCtx, dest, t0+0.66, vol);
-        tocarBumbo(audioCtx, dest, t0+0.88, vol);
-        tocarCaixa(audioCtx, dest, t0+1.00, vol*0.9);
-        tocarCaixa(audioCtx, dest, t0+1.12, vol*0.7);
-        tocarChimbal(audioCtx, dest, t0+1.25, vol);
-      } else if(escolha==='violao'){
-        // Violão: 2 acordes dedilhados
-        tocarAcordeViolao(audioCtx, dest, t0, vol*0.9);
-        tocarAcordeViolao(audioCtx, dest, t0+0.65, vol*0.8);
+      if(escolha==='solmaior'){
+        // Só violão Sol Maior - dedilhado bonito
+        tocarAcordeSolMaiorDedilhado(audioCtx, dest, t0, vol);
       } else {
-        // Bateria + Violão: virada + acorde no final - o mais top!
-        tocarBumbo(audioCtx, dest, t0, vol);
-        tocarChimbal(audioCtx, dest, t0, vol*0.5);
-        tocarCaixa(audioCtx, dest, t0+0.22, vol);
-        tocarBumbo(audioCtx, dest, t0+0.44, vol);
-        tocarCaixa(audioCtx, dest, t0+0.66, vol*0.9);
-        tocarAcordeViolao(audioCtx, dest, t0+0.85, vol);
+        // Tamtaranana Tam Tam - sinos + bateria + violão
+        tocarTamtaranana(audioCtx, dest, t0, vol);
       }
-      // Para sozinho depois de 1,8 segundos - nunca fica disparado!
-      timeoutParar=setTimeout(()=>{ tocandoAgora=false; document.querySelectorAll('.som-opcao').forEach(el=>el.classList.remove('tocando')); }, 1800);
+      timeoutParar=setTimeout(()=>{ tocandoAgora=false; document.querySelectorAll('.som-opcao').forEach(el=>el.classList.remove('tocando')); }, 3200);
     }catch(e){ tocandoAgora=false; }
-    if(document.getElementById('vibrarAtivo').checked && navigator.vibrate){ navigator.vibrate([200,80,200]); }
+    if(document.getElementById('vibrarAtivo').checked && navigator.vibrate){ navigator.vibrate([200,80,200,80,300]); }
     if(!tipo){
       const alerta=document.getElementById('alertaNovo');
       alerta.style.display='block';
       setTimeout(()=>{ if(!tocandoAgora) alerta.style.display='none'; }, 4000);
     }
   }
-  function escolherSom(tipo){ somEscolhido=tipo; localStorage.setItem('pedeai_som_v9', tipo); atualizarSomUI(); tocarAlerta(tipo, true); }
+  function escolherSom(tipo){ somEscolhido=tipo; localStorage.setItem('pedeai_som_v10', tipo); atualizarSomUI(); tocarAlerta(tipo, true); }
   function atualizarSomUI(){
-    ['bateria-violao','bateria','violao'].forEach(s=>{
+    ['tamtaranana','solmaior'].forEach(s=>{
       const el=document.getElementById('som-'+s); if(el) el.classList.toggle('ativo', s===somEscolhido);
     });
   }
-  function testarSom(tipo){ tocarAlerta(tipo, true); toast('Ouviu? Isso é música, não alarme! 🥁🎸'); }
-  function testarSomAtual(){ tocarAlerta(somEscolhido, true); toast('Esse é o som que vai tocar quando chegar pedido! 🥁🎸'); }
+  function testarSom(tipo){ tocarAlerta(tipo, true); toast(tipo==='solmaior' ? 'Ouviu? Só violão Sol Maior! 🎸' : 'Ouviu? Tamtaranana Tam Tam! 🔔🥁🎸'); }
+  function testarSomAtual(){ tocarAlerta(somEscolhido, true); toast('Esse é o som que vai tocar quando chegar pedido! 🎶'); }
 
   function escolherFormato(el, formato){ document.querySelectorAll('.opcao-print').forEach(d=>d.classList.remove('ativo')); el.classList.add('ativo'); formatoPrint=formato; atualizarPreviewGrade(); }
   function escolherGrade(el, qtd){ document.querySelectorAll('#gradeEscolha button').forEach(b=>b.classList.remove('ativo')); el.classList.add('ativo'); qtdPorFolha=qtd; atualizarPreviewGrade(); }
@@ -678,7 +725,7 @@
       try{
         const d=JSON.parse(reader.result);
         if(d.config) config=d.config; if(d.pedidos) pedidos=d.pedidos; if(d.cantores) cantores=d.cantores; if(d.REPERTORIO) REPERTORIO=d.REPERTORIO; if(d.ajusteFoto) ajusteFoto=d.ajusteFoto; if(d.somEscolhido) somEscolhido=d.somEscolhido;
-        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_ajuste_foto',JSON.stringify(ajusteFoto)); localStorage.setItem('pedeai_som_v9', somEscolhido);
+        localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_ajuste_foto',JSON.stringify(ajusteFoto)); localStorage.setItem('pedeai_som_v10', somEscolhido);
         aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); fecharMenu(); toast('Backup restaurado! ✅');
       }catch(err){ toast('Arquivo de backup inválido'); }
     }; reader.readAsText(file);
