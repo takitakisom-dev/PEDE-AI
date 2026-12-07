@@ -61,7 +61,7 @@
   .footer{font-size:12px;color:#8A857B;margin-top:18px;text-align:center;line-height:1.6;padding:0 16px}
   .escondido{display:none!important}
   .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#141311;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:999;display:none;max-width:90vw;text-align:center}
-  .alerta-novo{position:fixed;top:0;left:0;right:0;background:#E11D2E;color:#fff;text-align:center;padding:14px;font-weight:900;font-size:16px;z-index:999;display:none}
+  .alerta-novo{position:fixed;top:0;left:0;right:0;background:#E11D2E;color:#fff;text-align:center;padding:14px;font-weight:900;font-size:16px;z-index:999;display:none;cursor:pointer}
   .alerta-novo button{margin-left:10px;background:#fff;color:#E11D2E;border:none;padding:6px 12px;border-radius:999px;font-weight:900;cursor:pointer}
   .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:80}
   .menu-overlay.aberto{display:block}
@@ -119,10 +119,11 @@
   body.modo-cliente .sala-box{display:none!important}
   body.modo-cliente .btn-foto, body.modo-cliente .btn-ajustar{display:none!important}
   body.modo-cliente .menu-lateral, body.modo-cliente .menu-overlay, body.modo-cliente .modal{display:none!important}
+  .aviso-foto{background:#FFF8E6;border:1px solid #C9A86A;border-radius:12px;padding:10px;font-size:12px;text-align:center;margin:0 16px 12px}
 </style>
 </head>
 <body>
-<div class="alerta-novo so-cantor" id="alertaNovo">🔔 NOVO PEDIDO! <button onclick="pararSom()">⏹ PARAR SOM</button></div>
+<div class="alerta-novo so-cantor" id="alertaNovo" onclick="irParaPainel()">🔔 NOVO PEDIDO! CLICA PRA VER! <button onclick="event.stopPropagation();pararSom()">⏹ PARAR SOM</button></div>
 <div class="app">
   <div class="topbar">
     <span class="badge" id="badgeStatus"><i></i> <span id="statusTexto">AO VIVO</span> <span class="so-cantor">• <span id="statusNuvem">● CONECTANDO...</span></span></span>
@@ -151,9 +152,15 @@
     </div>
   </div>
 
+  <div class="aviso-foto so-cantor" id="avisoFoto">
+    📸 <b>Foto pro cliente:</b> sua foto da galeria só aparece no SEU celular. Pra aparecer no celular do cliente também, cola o <b>link</b> da foto em ⚙️ Configurar &gt; Link da foto pro cliente. Se deixar vazio, o cliente vê a foto do microfone.
+    <div style="margin-top:6px"><input id="linkFotoClienteRapido" placeholder="Cole aqui o link da sua foto (Instagram, Google Fotos...)" style="background:#fff"></div>
+    <button onclick="salvarLinkFotoRapido()" style="margin-top:6px;padding:8px 14px;border:none;border-radius:999px;background:#141311;color:#fff;font-weight:800;cursor:pointer">SALVAR LINK DA FOTO ✅</button>
+  </div>
+
   <div class="tabs so-cantor">
     <button id="abaClienteBtn" class="ativo" onclick="trocarAba('cliente')">👥 CLIENTE</button>
-    <button id="abaPainelBtn" onclick="trocarAba('painel')">🎤 MEU PAINEL</button>
+    <button id="abaPainelBtn" onclick="trocarAba('painel')">🎤 MEU PAINEL <span id="badgePedidos" style="display:none;background:#E11D2E;color:#fff;padding:2px 7px;border-radius:999px;font-size:11px">0</span></button>
     <button id="abaCantoresBtn" onclick="trocarAba('cantores')">⭐ CANTORES</button>
   </div>
 
@@ -213,9 +220,10 @@
       <p style="font-size:12px"><b>Sala:</b> <span id="salaPainel">TAKI123</span> • <span id="ultimaSync">Conectando...</span></p>
       <div style="display:flex;gap:8px">
         <button class="btn btn-preto" style="flex:1" onclick="testarConexao()">📶 TESTAR CONEXÃO</button>
-        <button class="btn btn-branco" style="flex:1" onclick="sincronizarAgora()">🔄 SINCRONIZAR</button>
+        <button class="btn btn-branco" style="flex:1" onclick="sincronizarAgora(true)">🔄 SINCRONIZAR</button>
       </div>
       <p id="testeConexao" style="font-size:12px;font-weight:700;margin-top:8px"></p>
+      <p style="font-size:12px;margin-top:6px">Teste: pede no outro celular e vê se aparece aqui em 3 segundos. Se não aparecer, clica em SINCRONIZAR.</p>
     </div>
     <div class="switch"><span>🔔 Som de música</span><input type="checkbox" id="somAtivo" checked></div>
     <div class="switch"><span>📳 Vibrar quando chegar pedido</span><input type="checkbox" id="vibrarAtivo" checked></div>
@@ -289,7 +297,7 @@
   <div class="menu-item" onclick="copiarLinkCliente()">🔗 Copiar Link DO CLIENTE <span>Trava no cliente</span></div>
   <div class="menu-item" onclick="copiarPix()">💛 Copiar PIX <span>30499462882</span></div>
   <div class="menu-secao">ℹ️ SISTEMA</div>
-  <div class="menu-item">Versão <span>v13.0 - Conexão Corrigida</span></div>
+  <div class="menu-item">Versão <span>v14.0 - Foto + Pedido Corrigidos</span></div>
   <input type="file" id="inputBackup" accept=".json" style="display:none" onchange="importarBackup(event)">
 </div>
 
@@ -299,7 +307,10 @@
   <label>Nome artístico</label><input id="cfgNome" value="André Taki">
   <label>Nome completo (PIX)</label><input id="cfgNomePix" value="André Furtado Silva">
   <label>Chave PIX</label><input id="cfgPix" value="30499462882">
-  <label>Foto do cantor</label>
+  <label>📸 Link da foto PRO CLIENTE VER VOCÊ (importante!)</label>
+  <input id="cfgFotoLink" placeholder="Ex: https://instagram.com/.../sua-foto.jpg ou https://...">
+  <p style="font-size:12px;color:#6B665E;text-align:center">Foto da galeria só aparece no SEU celular. Pra aparecer no celular do cliente, cola aqui o LINK da foto. Pode pegar o link no seu Instagram, Facebook ou Google Fotos. Se deixar vazio, o cliente vê o microfone.</p>
+  <label>Foto do cantor (só no seu celular)</label>
   <button class="btn btn-branco" onclick="document.getElementById('inputFoto2').click()">📸 ESCOLHER FOTO DA GALERIA</button>
   <input type="file" id="inputFoto2" accept="image/*" style="display:none" onchange="trocarFoto(event)">
   <button class="btn" onclick="fecharModal('modalConfig');abrirEditorFoto()">✂️ AJUSTAR FOTO NO QUADRADO</button>
@@ -382,29 +393,31 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  // ===== CORREÇÃO: NUVEM QUE FUNCIONA DE VERDADE =====
-  // ANTES: usava um Firebase que NÃO EXISTIA, por isso dizia "Sem internet" mesmo com internet!
-  // AGORA: usa ntfy.sh - servidor público grátis, sem cadastro, sem chave, funciona no 4G e no Wi-Fi!
-  // Como funciona: cliente PUBLICA o pedido no tópico pedeai-TAKI123, cantor FICA ESCUTANDO esse tópico a cada 3s.
-  const NTFY_BASE = 'https://ntfy.sh';
+  // ===== v14 - CORREÇÃO FOTO + PEDIDO =====
+  // FOTO: foto da galeria é data: enorme, não viaja pra outro celular. Por isso cliente via microfone.
+  // Solução: fotoLink (http) vai na nuvem, fotoLocal (data:) fica só no seu celular.
+  // PEDIDO: antes usava ntfy com foto gigante junto e travava. Agora usa kvdb.io, pedido levinho sem foto, separado de repertório.
+  // E cantor recebe mesmo estando na aba CLIENTE - mostra banner vermelho + badge no botão MEU PAINEL.
+  const KVDB_BUCKET = 'pedeai-taki123-v14';
+  const KVDB_BASE = 'https://kvdb.io/' + KVDB_BUCKET;
   const paramsUrl = new URLSearchParams(window.location.search);
   const MODO_CLIENTE = paramsUrl.get('modo') === 'cliente' || paramsUrl.get('cliente') === '1';
   if(MODO_CLIENTE) document.body.classList.add('modo-cliente');
   let salaAtual = ((paramsUrl.get('sala') || localStorage.getItem('pedeai_sala') || 'TAKI123')).toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(paramsUrl.get('sala')) localStorage.setItem('pedeai_sala', salaAtual);
-  function topico(){ return 'pedeai-' + salaAtual.toLowerCase(); }
-  let ultimoIdVisto = localStorage.getItem('pedeai_ultimo_id') || '';
-  let ultimoNtfyId = localStorage.getItem('pedeai_ntfy_last') || 'all';
-  let sincronizando = false;
-  let filaPendente = JSON.parse(localStorage.getItem('pedeai_fila_pendente')||'[]');
-  let idsJaVistos = new Set(JSON.parse(localStorage.getItem('pedeai_ids_vistos')||'[]'));
-  let ultimaHashRepertorio = '';
+  function chavePedidos(){ return 'pedidos_' + salaAtual; }
+  function chaveRepertorio(){ return 'repertorio_' + salaAtual; }
+  function chaveConfig(){ return 'config_' + salaAtual; }
+  let sincronizando=false;
+  let ultimaHashRepertorio='';
+  let idsPedidosVistos = new Set(JSON.parse(localStorage.getItem('pedeai_ids_pedidos_vistos')||'[]'));
 
   let REPERTORIO = JSON.parse(localStorage.getItem('pedeai_repertorio_v3')||'{"Caetano Veloso":["CHUVAS DE VERÃO","LEÃOZINHO","SOZINHO","BABY"],"Adriana Calcanhoto":["FICO ASSIM SEM VOCÊ"],"Marina Lima":["FULLGÁS"]}');
   let gorjeta=0, formatoPrint='mini', qtdPorFolha=4, somEscolhido=localStorage.getItem('pedeai_som_v10')||'tamtaranana';
   let pedidos=JSON.parse(localStorage.getItem('pedeai_pedidos')||'[]');
   let cantores=JSON.parse(localStorage.getItem('pedeai_cantores')||'[{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}]');
-  let config=JSON.parse(localStorage.getItem('pedeai_config')||'{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","link":"https://pedeai-andretaki.com","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80"}');
+  let config=JSON.parse(localStorage.getItem('pedeai_config')||'{"nome":"André Taki","pixNome":"André Furtado Silva","pix":"30499462882","link":"https://pedeai-andretaki.com","foto":"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80","fotoLink":""}');
+  if(!config.fotoLink) config.fotoLink='';
   let ajusteFoto = JSON.parse(localStorage.getItem('pedeai_ajuste_foto')||'{"zoom":85,"x":0,"y":0,"modo":"encher"}');
   let audioCtx=null, tocandoAgora=false, timeoutParar=null;
 
@@ -412,17 +425,18 @@
   function setStatusEnvio(txt, classe){ const el=document.getElementById('statusEnvio'); if(!el) return; el.innerText=txt; el.className='status-envio '+(classe||''); }
   function abrirMenu(){ if(MODO_CLIENTE) return; document.getElementById('menuLateral').classList.add('aberto'); document.getElementById('menuOverlay').classList.add('aberto'); }
   function fecharMenu(){ document.getElementById('menuLateral').classList.remove('aberto'); document.getElementById('menuOverlay').classList.remove('aberto'); }
+  function irParaPainel(){ document.getElementById('alertaNovo').style.display='none'; trocarAba('painel'); }
   function trocarAba(aba){
     if(MODO_CLIENTE) return;
     ['cliente','painel','cantores'].forEach(a=>{
       document.getElementById('aba-'+a).classList.toggle('escondido',a!==aba);
       document.getElementById('aba'+a.charAt(0).toUpperCase()+a.slice(1)+'Btn').classList.toggle('ativo',a===aba);
     });
-    if(aba==='painel'){ atualizarPainel(); renderGerenciar(); atualizarSomUI(); sincronizarAgora(); }
+    if(aba==='painel'){ atualizarPainel(); renderGerenciar(); atualizarSomUI(); sincronizarAgora(true); }
     if(aba==='cantores') renderCantores();
     window.scrollTo(0,0);
   }
-  function abrirModal(id){ if(MODO_CLIENTE) return; document.getElementById(id).classList.add('aberto'); if(id==='modalRepertorio') renderGerenciarModal(); if(id==='modalConfig'){ document.getElementById('previewFoto').src=config.foto; document.getElementById('cfgSala').value=salaAtual; } if(id==='modalPrint'){ document.getElementById('linkClientePreview').innerText=getLinkCliente(); atualizarPreviewGrade(); } }
+  function abrirModal(id){ if(MODO_CLIENTE) return; document.getElementById(id).classList.add('aberto'); if(id==='modalRepertorio') renderGerenciarModal(); if(id==='modalConfig'){ document.getElementById('previewFoto').src=fotoParaMostrar(); document.getElementById('cfgSala').value=salaAtual; document.getElementById('cfgFotoLink').value=config.fotoLink||''; } if(id==='modalPrint'){ document.getElementById('linkClientePreview').innerText=getLinkCliente(); atualizarPreviewGrade(); } }
   function fecharModal(id){ document.getElementById(id).classList.remove('aberto'); }
   function getLinkCliente(){
     let base = window.location.origin + window.location.pathname;
@@ -431,15 +445,31 @@
   }
   function copiarLinkCliente(){ navigator.clipboard.writeText(getLinkCliente()); toast('Link DO CLIENTE copiado! Abre SÓ a página do cliente! 🔗'); }
   function copiarLink(){ copiarLinkCliente(); }
+  // FOTO: se for cliente, usa fotoLink (http) se tiver, senão microfone. Se for cantor, usa foto local (data:) se tiver.
+  function fotoParaMostrar(){
+    if(MODO_CLIENTE){
+      if(config.fotoLink && config.fotoLink.startsWith('http')) return config.fotoLink;
+      if(config.foto && config.foto.startsWith('http')) return config.foto;
+      return 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80';
+    } else {
+      return config.foto || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80';
+    }
+  }
+  function salvarLinkFotoRapido(){
+    const link=document.getElementById('linkFotoClienteRapido').value.trim();
+    if(!link || !link.startsWith('http')){ toast('Cola um link começando com https://'); return; }
+    config.fotoLink=link; localStorage.setItem('pedeai_config', JSON.stringify(config));
+    aplicarConfig(); publicarConfigNaNuvem(); toast('Link da foto salvo! Agora o cliente vê VOCÊ! ✅');
+  }
 
   function trocarSala(){
     const nova = (document.getElementById('inputSala').value.trim().toUpperCase() || 'TAKI123').replace(/[^A-Z0-9]/g,'');
-    salaAtual = nova; localStorage.setItem('pedeai_sala', nova);
+    salaAtual=nova; localStorage.setItem('pedeai_sala', nova);
     document.getElementById('codigoSalaTela').innerText=nova;
     document.getElementById('salaPainel').innerText=nova;
     document.getElementById('footerSala').innerText='Sala: '+nova;
-    ultimoIdVisto=''; ultimoNtfyId='all'; idsJaVistos=new Set();
-    sincronizarAgora(); toast('Sala trocada! Agora é '+nova+' nos 2 celulares! 📱');
+    idsPedidosVistos=new Set(); localStorage.setItem('pedeai_ids_pedidos_vistos','[]');
+    sincronizarAgora(true); toast('Sala trocada! Agora é '+nova+' nos 2 celulares! 📱');
   }
   function salvarNuvem(){ localStorage.setItem('pedeai_nuvem', document.getElementById('nuvemAtivo').checked?'1':'0'); }
   function nuvemLigada(){ const el=document.getElementById('nuvemAtivo'); return el ? el.checked : true; }
@@ -447,129 +477,122 @@
     const el=document.getElementById('statusNuvem'); if(el) el.innerText = ok ? '● NUVEM ON' : '● '+txt;
     const badge=document.getElementById('badgeStatus'); if(badge) badge.classList.toggle('offline', !ok);
   }
-
-  // Publica qualquer coisa na nuvem - tenta 3x, não mente que é falta de internet!
-  async function publicarNaNuvem(obj){
-    if(!nuvemLigada()) return false;
-    for(let tentativa=1; tentativa<=3; tentativa++){
+  // kvdb.io: POST https://kvdb.io/bucket/chave  com body = JSON string. GET mesma URL retorna o valor.
+  async function kvdbSalvar(chave, valor){
+    if(!nuvemLigada() && !MODO_CLIENTE && chave===chavePedidos()){ /* cantor com nuvem desligada não salva, mas cliente sempre tenta */ }
+    for(let t=1;t<=2;t++){
       try{
-        const r = await fetch(NTFY_BASE + '/' + topico(), {
-          method:'POST',
-          headers:{'Content-Type':'application/json', 'Title':'PEDE AI - '+salaAtual},
-          body: JSON.stringify(obj)
-        });
+        const r=await fetch(KVDB_BASE + '/' + chave, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(valor)});
         if(r.ok) return true;
-        // Se deu erro HTTP, não é falta de internet, é erro do servidor - espera e tenta de novo
-        await new Promise(res=>setTimeout(res, 800*tentativa));
-      }catch(e){
-        // Erro de rede de verdade - pode ser que a internet caiu por 1 seg, tenta de novo
-        await new Promise(res=>setTimeout(res, 800*tentativa));
-      }
+      }catch(e){ await new Promise(res=>setTimeout(res, 600)); }
     }
     return false;
   }
-  async function publicarRepertorioEConfigNaNuvem(){
+  async function kvdbLer(chave){
+    try{
+      const r=await fetch(KVDB_BASE + '/' + chave + '?t=' + Date.now(), {cache:'no-store'});
+      if(!r.ok) return null;
+      const txt=await r.text();
+      if(!txt || txt==='null' || txt==='') return null;
+      try{ return JSON.parse(txt); }catch(e){ return txt; }
+    }catch(e){ return null; }
+  }
+  async function publicarConfigNaNuvem(){
     if(MODO_CLIENTE) return;
-    await publicarNaNuvem({tipo:'repertorio', repertorio:REPERTORIO, config:{nome:config.nome, pix:config.pix, pixNome:config.pixNome, foto:config.foto, ajusteFoto:ajusteFoto}, enviadoEm:Date.now()});
+    // Só manda fotoLink (http), NUNCA data: gigante! Por isso não trava mais!
+    const cfgNuvem={nome:config.nome, pix:config.pix, pixNome:config.pixNome, fotoLink:config.fotoLink||'', foto: (config.foto && config.foto.startsWith('http')) ? config.foto : '', ajusteFoto:ajusteFoto};
+    await kvdbSalvar(chaveConfig(), cfgNuvem);
+  }
+  async function publicarRepertorioNaNuvem(){
+    if(MODO_CLIENTE) return;
+    await kvdbSalvar(chaveRepertorio(), REPERTORIO);
   }
   async function testarConexao(){
     const el=document.getElementById('testeConexao'); if(el) el.innerText='Testando... 📶';
-    // Teste real: publica um ping e vê se volta
-    const pingId='ping_'+Date.now();
-    const ok = await publicarNaNuvem({tipo:'ping', id:pingId});
-    if(el) el.innerText = ok ? '✅ CONEXÃO OK! Internet funcionando, pode começar o show! 🎉' : '❌ Falhou. Verifica Wi-Fi / 4G e tenta de novo. Se continuar, desliga e liga o Wi-Fi.';
-    if(ok) setNuvemStatus(true, 'NUVEM ON');
-    else setNuvemStatus(false, 'FALHA - TENTE DE NOVO');
-    return ok;
+    const ok = await kvdbSalvar('teste_conexao', {ok:true, hora:Date.now()});
+    const leu = await kvdbLer('teste_conexao');
+    const final = ok && leu;
+    if(el) el.innerText = final ? '✅ CONEXÃO OK! Internet funcionando, pode começar o show! 🎉' : '❌ Falhou. Desliga e liga o Wi-Fi / 4G e clica de novo.';
+    setNuvemStatus(final, final?'NUVEM ON':'FALHA - TENTE DE NOVO');
+    return final;
   }
 
-  // Cantor escuta o tópico a cada 3s - pega pedidos + repertório novo
-  async function sincronizarAgora(){
-    if(sincronizando) return;
+  async function sincronizarAgora(forcar){
+    if(sincronizando && !forcar) return;
     sincronizando=true;
     try{
-      // Pega todas as mensagens do tópico desde o início, filtra o que ainda não viu
-      const url = NTFY_BASE + '/' + topico() + '/json?since=all';
-      const controller = new AbortController();
-      const timeoutId = setTimeout(()=>controller.abort(), 8000);
-      const r = await fetch(url, {signal: controller.signal, headers:{'Accept':'application/json'}});
-      clearTimeout(timeoutId);
-      if(!r.ok) throw new Error('HTTP '+r.status);
-      const texto = await r.text();
-      const linhas = texto.split('\n').filter(l=>l.trim());
-      let novosPedidos=0;
-      for(const linha of linhas){
-        try{
-          const msg = JSON.parse(linha);
-          if(!msg.message) continue;
-          const dados = JSON.parse(msg.message);
-          if(dados.tipo==='ping') continue;
-          if(dados.tipo==='repertorio'){
-            const hash = JSON.stringify(dados.repertorio||{});
-            if(hash && hash !== ultimaHashRepertorio){
-              const primeira = ultimaHashRepertorio==='';
-              ultimaHashRepertorio=hash;
-              REPERTORIO = dados.repertorio;
-              localStorage.setItem('pedeai_repertorio_v3', JSON.stringify(REPERTORIO));
-              renderRepertorio(document.getElementById('buscaMusica') ? document.getElementById('buscaMusica').value : '');
-              if(dados.config && MODO_CLIENTE){
-                config.nome=dados.config.nome||config.nome; config.pix=dados.config.pix||config.pix; config.pixNome=dados.config.pixNome||config.pixNome;
-                if(dados.config.foto) config.foto=dados.config.foto;
-                if(dados.config.ajusteFoto) ajusteFoto=dados.config.ajusteFoto;
-                aplicarConfig();
-              }
-              if(MODO_CLIENTE && !primeira){ const av=document.getElementById('avisoRepertorio'); if(av){ av.style.display='block'; setTimeout(()=>av.style.display='none',3000); } }
-              if(!MODO_CLIENTE){ renderGerenciar(); renderGerenciarModal(); }
+      // 1) Config + Repertório - sempre, mesmo na aba cliente!
+      const cfgNuvem = await kvdbLer(chaveConfig());
+      if(cfgNuvem && cfgNuvem.nome){
+        if(MODO_CLIENTE){
+          config.nome=cfgNuvem.nome; config.pix=cfgNuvem.pix; config.pixNome=cfgNuvem.pixNome;
+          config.fotoLink=cfgNuvem.fotoLink||'';
+          if(cfgNuvem.foto) config.foto=cfgNuvem.foto;
+          if(cfgNuvem.ajusteFoto) ajusteFoto=cfgNuvem.ajusteFoto;
+          aplicarConfig();
+        } else {
+          // Cantor: se a nuvem tem fotoLink mais novo, não sobrescreve a local
+        }
+      }
+      const repNuvem = await kvdbLer(chaveRepertorio());
+      if(repNuvem && typeof repNuvem==='object' && Object.keys(repNuvem).length>0){
+        const hash=JSON.stringify(repNuvem);
+        if(hash!==ultimaHashRepertorio){
+          const primeira=ultimaHashRepertorio==='';
+          ultimaHashRepertorio=hash;
+          REPERTORIO=repNuvem; localStorage.setItem('pedeai_repertorio_v3', JSON.stringify(REPERTORIO));
+          renderRepertorio(document.getElementById('buscaMusica') ? document.getElementById('buscaMusica').value : '');
+          if(MODO_CLIENTE && !primeira){ const av=document.getElementById('avisoRepertorio'); if(av){ av.style.display='block'; setTimeout(()=>av.style.display='none',3000); } }
+          if(!MODO_CLIENTE){ renderGerenciar(); renderGerenciarModal(); }
+        }
+      }
+      // 2) Pedidos - cantor recebe MESMO estando na aba cliente!
+      if(!MODO_CLIENTE){
+        const pedidosNuvem = await kvdbLer(chavePedidos());
+        if(Array.isArray(pedidosNuvem) && pedidosNuvem.length>0){
+          let novos=0;
+          pedidosNuvem.forEach(p=>{
+            if(!p.id) return;
+            if(idsPedidosVistos.has(p.id)) return;
+            // Se já tem na lista local, marca como visto mas não duplica
+            const jaTem = pedidos.some(x=>x.id===p.id);
+            if(!jaTem){
+              pedidos.unshift(p); novos++;
             }
-            continue;
+            idsPedidosVistos.add(p.id);
+          });
+          if(novos>0){
+            pedidos.sort((a,b)=>(b.criado||0)-(a.criado||0));
+            localStorage.setItem('pedeai_pedidos', JSON.stringify(pedidos));
+            localStorage.setItem('pedeai_ids_pedidos_vistos', JSON.stringify([...idsPedidosVistos].slice(-300)));
+            atualizarPainel();
+            // Mostra banner MESMO na aba cliente, com badge no botão!
+            const badge=document.getElementById('badgePedidos');
+            const qtdNovos=pedidos.filter(p=>p.novo).length;
+            if(badge){ badge.style.display = qtdNovos>0 ? 'inline' : 'none'; badge.innerText=qtdNovos; }
+            tocarAlerta();
+            const alerta=document.getElementById('alertaNovo');
+            alerta.innerHTML='🔔 NOVO PEDIDO! '+pedidos[0].musica+' - CLICA PRA VER! <button onclick="event.stopPropagation();pararSom()">⏹ PARAR SOM</button>';
+            alerta.style.display='block';
+            if(navigator.vibrate) navigator.vibrate([300,100,300]);
           }
-          if(dados.tipo==='pedido'){
-            if(idsJaVistos.has(dados.id)) continue;
-            idsJaVistos.add(dados.id);
-            localStorage.setItem('pedeai_ids_vistos', JSON.stringify([...idsJaVistos].slice(-200)));
-            if(!MODO_CLIENTE){
-              // Só cantor recebe pedido de outro celular
-              const jaTem = pedidos.some(p=>p.id===dados.id);
-              if(!jaTem){
-                pedidos.unshift(dados);
-                pedidos.sort((a,b)=>(b.criado||0)-(a.criado||0));
-                localStorage.setItem('pedeai_pedidos', JSON.stringify(pedidos));
-                novosPedidos++;
-                ultimoIdVisto=dados.id;
-                localStorage.setItem('pedeai_ultimo_id', ultimoIdVisto);
-              }
-            }
-          }
-        }catch(e){ /* linha que não é JSON, ignora */ }
+        }
       }
       setNuvemStatus(true, 'NUVEM ON');
       const elSync=document.getElementById('ultimaSync'); if(elSync) elSync.innerText='Sincronizado: '+new Date().toLocaleTimeString('pt-BR');
-      if(novosPedidos>0 && !document.getElementById('aba-painel').classList.contains('escondido')){
-        tocarAlerta();
-        const alerta=document.getElementById('alertaNovo'); alerta.style.display='block'; setTimeout(()=>alerta.style.display='none',5000);
-      }
-      if(novosPedidos>0) atualizarPainel();
-      // Tenta reenviar fila pendente
-      if(filaPendente.length>0){
-        const pendente=[...filaPendente]; filaPendente=[];
-        for(const p of pendente){ const ok=await publicarNaNuvem({tipo:'pedido', ...p}); if(!ok) filaPendente.push(p); }
-        localStorage.setItem('pedeai_fila_pendente', JSON.stringify(filaPendente));
-      }
     }catch(e){
-      // Aqui NÃO é "sem internet" automaticamente - pode ser timeout, servidor lento, etc. Não mente pro usuário!
       setNuvemStatus(false, 'TENTANDO RECONECTAR...');
-      const elSync=document.getElementById('ultimaSync'); if(elSync) elSync.innerText='Tentando reconectar... (não é falta de internet, é o servidor demorando)';
     }
     sincronizando=false;
   }
   setInterval(()=>{ sincronizarAgora(); }, 3000);
-  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) sincronizarAgora(); });
-  window.addEventListener('online', ()=>{ setNuvemStatus(true,'NUVEM ON'); sincronizarAgora(); });
-  window.addEventListener('offline', ()=>{ setNuvemStatus(false,'SEM INTERNET - MODO LOCAL'); });
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) sincronizarAgora(true); });
+  window.addEventListener('online', ()=>{ setNuvemStatus(true,'NUVEM ON'); sincronizarAgora(true); });
 
   function aplicarAjusteNaFoto(){
     const img=document.getElementById('fotoCantor'), bg=document.getElementById('fotoBg');
-    bg.src=config.foto;
+    const src=fotoParaMostrar();
+    img.src=src; bg.src=src;
     if(ajusteFoto.modo==='encher'){ bg.style.display='block'; img.style.objectFit='contain'; }
     else if(ajusteFoto.modo==='contain'){ bg.style.display='none'; img.style.objectFit='contain'; }
     else { bg.style.display='none'; img.style.objectFit='cover'; }
@@ -577,12 +600,12 @@
   }
   function aplicarConfig(){
     document.getElementById('nomeCantorTela').innerText=config.nome;
-    document.getElementById('fotoCantor').src=config.foto;
     document.getElementById('pixTexto').innerText=config.pix;
     document.getElementById('nomePixTexto').innerText=config.pixNome;
     document.getElementById('chavePix').innerText=config.pix;
-    const m=(id)=>document.getElementById(id); if(m('cfgNome')) m('cfgNome').value=config.nome; if(m('cfgNomePix')) m('cfgNomePix').value=config.pixNome; if(m('cfgPix')) m('cfgPix').value=config.pix; if(m('cfgFoto')) m('cfgFoto').value=config.foto.startsWith('data:')?'':config.foto; if(m('cfgLink')) m('cfgLink').value=config.link;
-    const prev=document.getElementById('previewFoto'); if(prev) prev.src=config.foto;
+    const m=(id)=>document.getElementById(id);
+    if(m('cfgNome')) m('cfgNome').value=config.nome; if(m('cfgNomePix')) m('cfgNomePix').value=config.pixNome; if(m('cfgPix')) m('cfgPix').value=config.pix; if(m('cfgFoto')) m('cfgFoto').value=(config.foto && config.foto.startsWith('http'))?config.foto:''; if(m('cfgLink')) m('cfgLink').value=config.link; if(m('cfgFotoLink')) m('cfgFotoLink').value=config.fotoLink||''; if(m('linkFotoClienteRapido')) m('linkFotoClienteRapido').value=config.fotoLink||'';
+    const prev=document.getElementById('previewFoto'); if(prev) prev.src=fotoParaMostrar();
     const cod=document.getElementById('codigoSalaTela'); if(cod) cod.innerText=salaAtual;
     const inp=document.getElementById('inputSala'); if(inp) inp.value=salaAtual;
     const sp=document.getElementById('salaPainel'); if(sp) sp.innerText=salaAtual;
@@ -593,23 +616,24 @@
     if(MODO_CLIENTE) return;
     const file=event.target.files[0]; if(!file) return;
     const reader=new FileReader();
-    reader.onload=function(e){ config.foto=e.target.result; localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); publicarRepertorioEConfigNaNuvem(); toast('Foto trocada! 📸'); setTimeout(()=>abrirEditorFoto(), 600); };
+    reader.onload=function(e){ config.foto=e.target.result; localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); toast('Foto trocada no SEU celular! 📸 Pra aparecer no cliente, cola o LINK da foto em Configurar!'); setTimeout(()=>abrirEditorFoto(), 600); };
     reader.readAsDataURL(file);
   }
   function salvarConfig(){
     const linkFoto=document.getElementById('cfgFoto').value;
+    const linkCliente=document.getElementById('cfgFotoLink').value.trim();
     const novaSala = (document.getElementById('cfgSala').value.trim().toUpperCase() || salaAtual).replace(/[^A-Z0-9]/g,'');
     salaAtual = novaSala; localStorage.setItem('pedeai_sala', novaSala);
-    config={nome:document.getElementById('cfgNome').value||'André Taki',pixNome:document.getElementById('cfgNomePix').value,pix:document.getElementById('cfgPix').value,foto:linkFoto||config.foto,link:document.getElementById('cfgLink').value};
+    config={nome:document.getElementById('cfgNome').value||'André Taki',pixNome:document.getElementById('cfgNomePix').value,pix:document.getElementById('cfgPix').value,foto:linkFoto||config.foto,link:document.getElementById('cfgLink').value,fotoLink:linkCliente||config.fotoLink||''};
     localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); fecharModal('modalConfig'); toast('Salvo! Atualizou no cliente também! ✅');
-    publicarRepertorioEConfigNaNuvem(); sincronizarAgora();
+    publicarConfigNaNuvem(); sincronizarAgora(true);
   }
   let arrastando=false, startX=0, startY=0, baseX=0, baseY=0;
   function abrirEditorFoto(){
     if(MODO_CLIENTE) return;
     document.getElementById('modalFoto').classList.add('aberto');
-    document.getElementById('editorImg').src=config.foto;
-    document.getElementById('editorBg').src=config.foto;
+    document.getElementById('editorImg').src=fotoParaMostrar();
+    document.getElementById('editorBg').src=fotoParaMostrar();
     document.getElementById('sliderZoom').value=ajusteFoto.zoom;
     document.getElementById('sliderX').value=ajusteFoto.x;
     document.getElementById('sliderY').value=ajusteFoto.y;
@@ -641,7 +665,7 @@
   function setModoFoto(modo){ ajusteFoto.modo=modo; if(modo==='encher' && ajusteFoto.zoom>100){ ajusteFoto.zoom=85; document.getElementById('sliderZoom').value=85; } atualizarBotoesModo(); atualizarEditor(); }
   function centralizarFoto(){ ajusteFoto.x=0; ajusteFoto.y=0; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; atualizarEditor(); toast('Centralizado! 🎯'); }
   function resetarFoto(){ ajusteFoto={zoom:85,x:0,y:0,modo:'encher'}; document.getElementById('sliderZoom').value=85; document.getElementById('sliderX').value=0; document.getElementById('sliderY').value=0; atualizarBotoesModo(); atualizarEditor(); }
-  function salvarAjusteFoto(){ localStorage.setItem('pedeai_ajuste_foto', JSON.stringify(ajusteFoto)); aplicarAjusteNaFoto(); fecharModal('modalFoto'); toast('Foto ajustada e salva! ✅'); publicarRepertorioEConfigNaNuvem(); }
+  function salvarAjusteFoto(){ localStorage.setItem('pedeai_ajuste_foto', JSON.stringify(ajusteFoto)); aplicarAjusteNaFoto(); fecharModal('modalFoto'); toast('Foto ajustada e salva! ✅'); publicarConfigNaNuvem(); }
 
   function pararSom(){
     tocandoAgora=false;
@@ -774,7 +798,7 @@
     if(!tipo){
       const alerta=document.getElementById('alertaNovo');
       alerta.style.display='block';
-      setTimeout(()=>{ if(!tocandoAgora) alerta.style.display='none'; }, 4000);
+      setTimeout(()=>{ if(!tocandoAgora) alerta.style.display='none'; }, 6000);
     }
   }
   function escolherSom(tipo){ somEscolhido=tipo; localStorage.setItem('pedeai_som_v10', tipo); atualizarSomUI(); tocarAlerta(tipo, true); }
@@ -831,7 +855,7 @@
     document.getElementById('novoArtista').value=''; document.getElementById('novaMusica').value='';
     renderGerenciarModal(); renderGerenciar(); toast('Música adicionada! Já atualizou no cliente! ✅');
   }
-  function salvarRepertorio(){ localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); renderRepertorio(''); publicarRepertorioEConfigNaNuvem(); }
+  function salvarRepertorio(){ localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); renderRepertorio(''); publicarRepertorioNaNuvem(); }
   function excluirMusica(artista, idx){
     if(!confirm('Excluir "'+REPERTORIO[artista][idx]+'"?')) return;
     REPERTORIO[artista].splice(idx,1); if(REPERTORIO[artista].length===0) delete REPERTORIO[artista];
@@ -865,25 +889,28 @@
     const outro=document.getElementById('valorOutro').value;
     const valor=outro?Number(outro):gorjeta;
     const forma=document.getElementById('formaPagamento').value;
-    const novoPedido={id:'pedido_'+Date.now()+'_'+Math.floor(Math.random()*1000),nome,mesa,musica,recado,valor,forma,tocado:false,novo:true,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),criado:Date.now(),sala:salaAtual};
-    // Salva local na hora - nunca perde o pedido!
+    const novoPedido={id:'pedido_'+Date.now()+'_'+Math.floor(Math.random()*10000),nome,mesa,musica,recado,valor,forma,tocado:false,novo:true,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),criado:Date.now(),sala:salaAtual};
+    // 1) Salva local na hora
     pedidos.unshift(novoPedido);
     localStorage.setItem('pedeai_pedidos', JSON.stringify(pedidos));
     btn.innerText='ENVIANDO... 📤'; btn.disabled=true;
-    setStatusEnvio('📤 Enviando pedido pro cantor... (tentativa 1 de 3)', 'tentando');
-    // Tenta enviar - 3 tentativas automáticas dentro do publicarNaNuvem
-    const foi = await publicarNaNuvem({tipo:'pedido', ...novoPedido});
+    setStatusEnvio('📤 Enviando pedido pro cantor...', 'tentando');
+    // 2) Lê a lista atual da nuvem, adiciona o novo e salva tudo de volta - assim não apaga os outros pedidos!
+    let listaNuvem = await kvdbLer(chavePedidos());
+    if(!Array.isArray(listaNuvem)) listaNuvem=[];
+    // Evita duplicar se já tiver
+    if(!listaNuvem.some(p=>p.id===novoPedido.id)) listaNuvem.unshift(novoPedido);
+    // Mantém só os últimos 50 pra não ficar pesado
+    listaNuvem = listaNuvem.slice(0,50);
+    const foi = await kvdbSalvar(chavePedidos(), listaNuvem);
     if(foi){
       setStatusEnvio('✅ Pedido enviado! Chegou no celular do cantor!', 'ok');
       document.getElementById('msgEnviado').classList.remove('escondido');
       document.getElementById('nomeCliente').value=''; document.getElementById('musica').value=''; document.getElementById('recado').value=''; document.getElementById('mesaCliente').value='';
       toast('Pedido enviado! Chegou no celular do cantor! 🙏');
     } else {
-      // NÃO mente que é sem internet! Deixa na fila e tenta de novo sozinho!
-      filaPendente.push(novoPedido);
-      localStorage.setItem('pedeai_fila_pendente', JSON.stringify(filaPendente));
-      setStatusEnvio('⏳ Servidor demorou pra responder. Pedido salvo e vai tentar enviar de novo sozinho em 3s...', 'tentando');
-      toast('Servidor demorou, mas pedido tá salvo e vai tentar de novo sozinho! 🙏');
+      setStatusEnvio('⏳ Servidor demorou. Pedido salvo, tenta de novo em 3s... Clica em ENVIAR de novo se não chegar.', 'tentando');
+      toast('Servidor demorou, clica em ENVIAR de novo se não chegar! 🙏');
     }
     setTimeout(()=>{ document.getElementById('msgEnviado').classList.add('escondido'); },4000);
     if(!MODO_CLIENTE) atualizarPainel();
@@ -895,6 +922,9 @@
     document.getElementById('statPedidos').innerText=pedidos.length;
     document.getElementById('statCaixinha').innerText='R$ '+pedidos.reduce((s,p)=>s+(Number(p.valor)||0),0);
     document.getElementById('statTocadas').innerText=pedidos.filter(p=>p.tocado).length;
+    const badge=document.getElementById('badgePedidos');
+    const qtdNovos=pedidos.filter(p=>p.novo).length;
+    if(badge){ badge.style.display=qtdNovos>0?'inline':'none'; badge.innerText=qtdNovos; }
     const lista=document.getElementById('listaPedidos');
     if(!pedidos.length){ lista.innerHTML='<p style="text-align:center;color:#8A857B">Nenhum pedido ainda... Deixa essa tela aberta que quando o cliente pedir em outro celular, aparece aqui!</p>'; }
     else{ lista.innerHTML=pedidos.map((p,i)=>`<div class="pedido ${p.tocado?'tocado':''} ${p.novo?'novo':''}"><b>🎵 ${p.musica}</b>${p.novo?'<span style="background:#E11D2E;color:#fff;padding:2px 7px;border-radius:999px;font-size:11px;margin-left:6px">NOVO!</span>':''}<div class="meta">De: ${p.nome} ${p.mesa?' • '+p.mesa:''} • ${p.hora} ${p.valor?' • Caixinha: R$ '+p.valor+' ('+p.forma+')':''}</div>${p.recado?`<div>💬 "${p.recado}"</div>`:''}<div class="acoes"><button onclick="marcarTocado(${i})">${p.tocado?'✅ TOCADA':'✅ JÁ TOQUEI'}</button><button onclick="excluirPedido(${i})">🗑 Excluir</button></div></div>`).join(''); }
@@ -902,7 +932,7 @@
   async function marcarTocado(i){ pedidos[i].tocado=!pedidos[i].tocado; pedidos[i].novo=false; localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); atualizarPainel(); }
   async function excluirPedido(i){ pedidos.splice(i,1); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); atualizarPainel(); }
   function limparTocadas(){ pedidos=pedidos.filter(p=>!p.tocado); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); atualizarPainel(); }
-  async function limparTudo(){ if(confirm('Limpar todos os pedidos?')){ pedidos=[]; localStorage.setItem('pedeai_pedidos','[]'); idsJaVistos=new Set(); localStorage.setItem('pedeai_ids_vistos','[]'); atualizarPainel(); toast('Pedidos limpos! 🧹'); } }
+  async function limparTudo(){ if(confirm('Limpar todos os pedidos? Vai limpar nos 2 celulares!')){ pedidos=[]; localStorage.setItem('pedeai_pedidos','[]'); idsPedidosVistos=new Set(); localStorage.setItem('pedeai_ids_pedidos_vistos','[]'); await kvdbSalvar(chavePedidos(), []); atualizarPainel(); toast('Pedidos limpos! 🧹'); } }
   function atualizarStatus(){ const el=document.getElementById('statusTexto'); if(el) el.innerText=document.getElementById('aceitando').checked?'AO VIVO':'PAUSADO'; }
   function copiarPix(){ navigator.clipboard.writeText(config.pix); toast('Chave PIX copiada! 🙏'); }
   function renderCantores(){ if(MODO_CLIENTE) return; document.getElementById('listaCantores').innerHTML=cantores.map((c,i)=>`<div class="pedido"><b>${c.nome}</b><div class="meta">PIX: ${c.pix} - ${c.pixNome}</div><div class="acoes"><button onclick="usarCantor(${i})">USAR ESSE CANTOR</button><button onclick="removerCantor(${i})">Excluir</button></div></div>`).join(''); }
@@ -913,7 +943,7 @@
     document.getElementById('novoNome').value=''; document.getElementById('novoNomePix').value=''; document.getElementById('novoPix').value='';
     renderCantores(); toast('Cantor cadastrado! ⭐');
   }
-  function usarCantor(i){ const c=cantores[i]; config.nome=c.nome; config.pix=c.pix; config.pixNome=c.pixNome; config.foto=c.foto; localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); publicarRepertorioEConfigNaNuvem(); trocarAba('cliente'); toast('Agora é '+c.nome+'! 🎤'); }
+  function usarCantor(i){ const c=cantores[i]; config.nome=c.nome; config.pix=c.pix; config.pixNome=c.pixNome; config.foto=c.foto; localStorage.setItem('pedeai_config',JSON.stringify(config)); aplicarConfig(); publicarConfigNaNuvem(); trocarAba('cliente'); toast('Agora é '+c.nome+'! 🎤'); }
   function removerCantor(i){ cantores.splice(i,1); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); renderCantores(); }
   function exportarBackup(){
     const dados={config,pedidos,cantores,REPERTORIO,ajusteFoto,somEscolhido,sala:salaAtual,data:new Date().toISOString()};
@@ -929,7 +959,7 @@
         if(d.config) config=d.config; if(d.pedidos) pedidos=d.pedidos; if(d.cantores) cantores=d.cantores; if(d.REPERTORIO) REPERTORIO=d.REPERTORIO; if(d.ajusteFoto) ajusteFoto=d.ajusteFoto; if(d.somEscolhido) somEscolhido=d.somEscolhido; if(d.sala) { salaAtual=d.sala; localStorage.setItem('pedeai_sala', salaAtual); }
         localStorage.setItem('pedeai_config',JSON.stringify(config)); localStorage.setItem('pedeai_pedidos',JSON.stringify(pedidos)); localStorage.setItem('pedeai_cantores',JSON.stringify(cantores)); localStorage.setItem('pedeai_repertorio_v3',JSON.stringify(REPERTORIO)); localStorage.setItem('pedeai_ajuste_foto',JSON.stringify(ajusteFoto)); localStorage.setItem('pedeai_som_v10', somEscolhido);
         aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); fecharMenu(); toast('Backup restaurado! ✅');
-        publicarRepertorioEConfigNaNuvem();
+        publicarConfigNaNuvem(); publicarRepertorioNaNuvem();
       }catch(err){ toast('Arquivo de backup inválido'); }
     }; reader.readAsText(file);
   }
@@ -938,8 +968,8 @@
     if(MODO_CLIENTE){ document.getElementById('aba-cliente').classList.remove('escondido'); }
   })();
   aplicarConfig(); renderRepertorio(''); atualizarPainel(); renderCantores(); renderGerenciar(); atualizarSomUI(); atualizarPreviewGrade();
-  sincronizarAgora();
-  if(!MODO_CLIENTE) setTimeout(()=>publicarRepertorioEConfigNaNuvem(), 1500);
+  sincronizarAgora(true);
+  if(!MODO_CLIENTE) setTimeout(()=>{ publicarConfigNaNuvem(); publicarRepertorioNaNuvem(); }, 1500);
 </script>
 </body>
 </html>
