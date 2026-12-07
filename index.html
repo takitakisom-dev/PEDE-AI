@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEDE AÍ v23 - Gerar Código Fácil</title>
+<title>PEDE AÍ v24 - Sem Voltar</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
 *{box-sizing:border-box} body{font-family:system-ui;background:#0f0f1a;color:#fff;margin:0;padding:0;padding-bottom:90px}
@@ -12,7 +12,7 @@ body.mestre{background:#1a1500}
 body.mestre .card{background:#2a2200;border:1px solid #FFD700}
 input,select,button{width:100%;padding:12px;border-radius:10px;border:none;margin:6px 0;font-size:16px}
 button{background:#ff2d55;color:#fff;font-weight:800;cursor:pointer}
-button.green{background:#25D366} button.gold{background:#FFD700;color:#000} button.gray{background:#3a3a4d} button.big{padding:18px;font-size:18px} button.outline{background:transparent;border:2px solid #FFD700;color:#FFD700}
+button.green{background:#25D366} button.gold{background:#FFD700;color:#000} button.gray{background:#3a3a4d} button.big{padding:18px;font-size:18px}
 .song{display:flex;justify-content:space-between;align-items:center;background:#2a2a3d;padding:10px;border-radius:10px;margin:6px 0}
 .del{background:#ff2d55;width:40px;padding:8px}
 .badge{background:#FFD700;color:#000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:800}
@@ -33,34 +33,25 @@ body.mestre .menu{background:#2a2200;border-top:2px solid #FFD700}
 </head>
 <body>
 <div class="top">
-<h1>🎤 PEDE AÍ <span class="badge">v23 GERAR CÓDIGO FÁCIL</span></h1>
+<h1>🎤 PEDE AÍ <span class="badge">v24 SEM VOLTAR</span></h1>
 <p>By Taki Artesanal</p>
 
 <div id="tela_home" class="card">
   <h2>Quem é você?</h2>
-  <button class="big" onclick="mostrar('tela_cantor_login')">🎸 SOU CANTOR<br><span style="font-size:13px;font-weight:400">Já tenho código - Entrar / Criar</span></button>
+  <button class="big" onclick="mostrar('tela_cantor_login')">🎸 SOU CANTOR<br><span style="font-size:13px;font-weight:400">Só e-mail + sala - Já tá criado pelo André!</span></button>
   <button class="big green" onclick="mostrar('tela_cliente')">🎵 SOU CLIENTE<br><span style="font-size:13px;font-weight:400">Pedir música</span></button>
-  <button class="big gold" onclick="mostrar('tela_mestre_login')">👑 SOU O MESTRE ANDRÉ<br><span style="font-size:13px;font-weight:400">GERAR CÓDIGO pra liberar alguém!</span></button>
+  <button class="big gold" onclick="mostrar('tela_mestre_login')">👑 SOU O MESTRE ANDRÉ<br><span style="font-size:13px;font-weight:400">Só André entra aqui com senha!</span></button>
   <button class="gray" onclick="limparTudo()">🧹 LIMPAR TUDO</button>
 </div>
 
+<!-- CANTOR - SÓ ENTRA! NÃO CRIA! NÃO VÊ MESTRE! -->
 <div id="tela_cantor_login" class="card hidden">
   <h2>🎸 Cantor - Entrar</h2>
-  <div class="passo">⚠️ <b>Você NÃO gera código aqui!</b><br>Quem gera é o MESTRE! Se você não tem código, aperta o botão dourado aqui embaixo!</div>
+  <p style="font-size:13px">O André já criou sua conta! Você só entra! <b>Só e-mail + sala!</b> Sem código, sem preencher tudo de novo!</p>
   <input id="l_email" placeholder="Seu e-mail Ex: bruno@gmail.com" autocomplete="off">
   <input id="l_sala" placeholder="Sua Sala Ex: BRUNO01" autocomplete="off">
   <button onclick="entrar()">ABRIR MEU PAINEL 🎸</button>
-  <button class="gray" onclick="mostrarCriar()">✨ AINDA NÃO TENHO - CRIAR MEU PEDE AÍ</button>
-  <div id="criar_box" class="hidden">
-    <input id="c_nome" placeholder="Seu nome artístico" autocomplete="off">
-    <input id="c_pix" placeholder="Seu PIX" autocomplete="off">
-    <input id="c_wpp" placeholder="Seu WhatsApp" autocomplete="off">
-    <input id="c_email" placeholder="Seu e-mail" autocomplete="off">
-    <div class="aviso">🔑 <b>PRECISA DO CÓDIGO DO ANDRÉ!</b><br>Se você não tem código, não adianta preencher! Vai lá no Mestre gerar primeiro!</div>
-    <input id="c_codigo" placeholder="Código Ex: PEDEAI-8222" autocomplete="off">
-    <button class="green" onclick="criar()">CRIAR COM CÓDIGO 🚀</button>
-  </div>
-  <button class="gold" onclick="mostrar('tela_mestre_login')">👑 NÃO TENHO CÓDIGO? SOU O MESTRE - GERAR AQUI!</button>
+  <p style="font-size:12px;text-align:center">Não tem conta ainda? Fala com o André no WhatsApp que ele cria pra você! Você não cria sozinho!</p>
   <button class="gray" onclick="mostrar('tela_home')">⬅ VOLTAR</button>
 </div>
 
@@ -73,8 +64,8 @@ body.mestre .menu{background:#2a2200;border-top:2px solid #FFD700}
 </div>
 
 <div id="tela_mestre_login" class="card hidden">
-  <h2>👑 Mestre André - GERAR CÓDIGO</h2>
-  <div class="passo">✅ <b>É AQUI QUE GERA O CÓDIGO!</b><br>1. Entra com senha 1234<br>2. Preenche nome, sala, e-mail da pessoa<br>3. Escolhe MENSAL ou VITALÍCIO<br>4. Aperta GERAR CÓDIGO<br>5. Manda no WhatsApp dela!</div>
+  <h2>👑 Mestre André</h2>
+  <div class="passo">✅ <b>Só você entra aqui!</b><br>Senha 1234 - Cantor não tem esse acesso!</div>
   <input id="m_senha" type="password" placeholder="Senha do Mestre - 1234" autocomplete="off">
   <button class="gold" onclick="entrarMestre()">ENTRAR COMO MESTRE 👑</button>
   <button class="gray" onclick="mostrar('tela_home')">⬅ VOLTAR</button>
@@ -114,32 +105,33 @@ body.mestre .menu{background:#2a2200;border-top:2px solid #FFD700}
     <hr><button class="gray" onclick="sair()">🚪 SAIR</button>
   </div>
 
+  <!-- MESTRE - AQUI CRIA TUDO DE UMA VEZ! -->
   <div id="aba_mestre" class="card hidden">
-    <h2>👑 PAINEL DO MESTRE - GERAR CÓDIGO AQUI!</h2>
+    <h2>👑 PAINEL DO MESTRE - Criar Cantor + Gerar Código</h2>
     <div class="stats"><div class="stat"><b id="m_total_cantores">0</b><br>Cantores</div><div class="stat"><b id="m_total_codigos">0</b><br>Códigos</div><div class="stat"><b id="m_total_vencidos">0</b><br>Vencidos</div><div class="stat"><b id="m_total_musicas">0</b><br>Músicas</div></div>
     <hr>
-    <h3>🔑 PASSO 1 - GERAR CÓDIGO PRA QUEM COMPROU</h3>
-    <div class="passo">1. A pessoa pagou o PIX pra você?<br>2. Preenche aqui embaixo nome, sala, e-mail dela<br>3. Escolhe se é MENSAL ou VITALÍCIO<br>4. Aperta GERAR CÓDIGO<br>5. Manda o código no WhatsApp dela!</div>
-    <input id="m_nome_cliente" placeholder="Nome de quem comprou Ex: Bruno Viola" autocomplete="off">
+    <h3>🔑 CRIAR CANTOR + GERAR CÓDIGO - Tudo junto!</h3>
+    <div class="passo">✅ <b>Você preenche tudo aqui UMA vez só!</b><br>Na hora já cria a conta do cantor! Depois ele só entra com e-mail + sala, sem botar código, sem preencher de novo!</div>
+    <input id="m_nome_cliente" placeholder="Nome do cantor Ex: Bruno Viola" autocomplete="off">
     <input id="m_sala_cliente" placeholder="Sala Ex: BRUNO01" autocomplete="off">
-    <input id="m_email_cliente" placeholder="E-mail do cliente Ex: bruno@gmail.com" autocomplete="off">
-    <input id="m_wpp_cliente" placeholder="WhatsApp do cliente" autocomplete="off">
-    <label>Tipo de plano - Escolhe um:</label>
+    <input id="m_email_cliente" placeholder="E-mail do cantor Ex: bruno@gmail.com" autocomplete="off">
+    <input id="m_pix_cliente" placeholder="PIX do cantor" autocomplete="off">
+    <input id="m_wpp_cliente" placeholder="WhatsApp do cantor" autocomplete="off">
+    <label>Tipo de plano:</label>
     <select id="m_tipo_plano">
       <option value="mensal">📅 MENSAL - Vale 30 dias - Ex: Comprou dia 29, vale até dia 29, dia 30 trava!</option>
       <option value="vitalicio">♾️ VITALÍCIO - Paga 1 vez, vale pra sempre - Só 1 aparelho por vez!</option>
     </select>
-    <button class="gold" onclick="gerarCodigo()">🔑 GERAR CÓDIGO AGORA!</button>
-    <div id="codigo_gerado" style="background:#FFD700;color:#000;padding:14px;border-radius:10px;text-align:center;font-weight:900;font-size:18px;display:none"></div>
-    <button class="green" id="btn_wpp_codigo" style="display:none" onclick="mandarCodigoWpp()">📱 PASSO 2 - MANDAR CÓDIGO NO WHATSAPP</button>
+    <button class="gold" onclick="gerarCodigo()">🔑 CRIAR CANTOR + GERAR CÓDIGO AGORA!</button>
+    <div id="codigo_gerado" style="background:#FFD700;color:#000;padding:14px;border-radius:10px;text-align:center;font-weight:900;font-size:16px;display:none"></div>
+    <button class="green" id="btn_wpp_codigo" style="display:none" onclick="mandarCodigoWpp()">📱 MANDAR NO WHATSAPP - Fala pra ele entrar só com e-mail + sala!</button>
     <hr>
-    <h3>🧪 TESTE RÁPIDO - Pra você testar agora!</h3>
-    <p style="font-size:13px">Aperta aqui que já gera um código de teste pro seu e-mail andre23tete@gmail.com, sala TAKI01!</p>
-    <button class="outline" onclick="gerarCodigoTeste()">🧪 GERAR CÓDIGO TESTE PRA MIM - TAKI01</button>
+    <h3>🧪 TESTE RÁPIDO</h3>
+    <button class="gold" onclick="gerarCodigoTeste()">🧪 CRIAR MINHA CONTA TESTE - TAKI01 - andre23tete@gmail.com</button>
     <hr>
-    <h3>📋 Códigos que você já gerou:</h3>
+    <h3>📋 Códigos / Cantores criados:</h3>
     <div id="m_lista_codigos"></div>
-    <h3>👥 Quem comprou:</h3>
+    <h3>👥 Quem comprou - Onde tá usando:</h3>
     <div id="m_lista_cantores"></div>
     <hr>
     <h3>🎵 Repertório Oficial</h3>
@@ -190,82 +182,71 @@ function nomeAparelho(deviceId){
   if(deviceId.startsWith('COMPUTADOR')) return '💻 Notebook / Computador';
   return deviceId;
 }
-let master=getDB('pedeai23_master',["Sozinho - Caetano Veloso","Como Nossos Pais - Elis Regina","Aquarela - Toquinho","Garçom - Reginaldo Rossi","Evidências - Chitãozinho & Xororó","Anna Julia - Los Hermanos","Oceano - Djavan","Trem Bala - Ana Vilela","Ai Se Eu Te Pego - Michel Teló","Meu Abrigo - Melim"]);
+let master=getDB('pedeai24_master',["Sozinho - Caetano Veloso","Como Nossos Pais - Elis Regina","Aquarela - Toquinho","Garçom - Reginaldo Rossi","Evidências - Chitãozinho & Xororó","Anna Julia - Los Hermanos","Oceano - Djavan","Trem Bala - Ana Vilela","Ai Se Eu Te Pego - Michel Teló","Meu Abrigo - Melim"]);
 let salaAtual=''; let isMestre=false; let ultimoCodigo=''; let heartbeatTimer=null;
 function mostrar(id){ ['tela_home','tela_cantor_login','tela_cliente','tela_mestre_login'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); if(id==='tela_home'){ document.getElementById('painel').classList.add('hidden'); document.getElementById('menu').classList.add('hidden'); document.body.classList.remove('mestre'); } }
-function mostrarCriar(){document.getElementById('criar_box').classList.remove('hidden')}
 function dataMais30(){ let d=new Date(); d.setDate(d.getDate()+30); return d.toISOString().slice(0,10); }
 function estaVencido(obj){ if(obj.tipo==='vitalicio') return false; if(!obj.venceEm) return false; return new Date() > new Date(obj.venceEm+'T23:59:59'); }
+
+// MESTRE CRIA TUDO DE UMA VEZ - Cantor não precisa preencher nada depois!
 function gerarCodigo(){
   let nome=document.getElementById('m_nome_cliente').value.trim();
   let sala=limpaSala(document.getElementById('m_sala_cliente').value);
   let email=limpaEmail(document.getElementById('m_email_cliente').value);
+  let pix=document.getElementById('m_pix_cliente').value.trim();
   let wpp=document.getElementById('m_wpp_cliente').value.trim();
   let tipo=document.getElementById('m_tipo_plano').value;
-  if(!nome||!sala||!email){alert('Preenche nome, sala E e-mail! O e-mail é a chave!');return;}
-  let codigos=getDB('pedeai23_codigos',[]);
+  if(!nome||!sala||!email){alert('Preenche nome, sala E e-mail!');return;}
+  if(!pix){ pix='A PEDIR - Fala com o André'; }
+  let codigos=getDB('pedeai24_codigos',[]);
+  let cs=getDB('pedeai24_cantores',{});
+  if(cs[sala]){ alert('Sala '+sala+' já existe! Escolhe outra sala!'); return; }
   let codigo='PEDEAI-'+Math.floor(1000+Math.random()*9000);
-  // Garante que não repete!
   while(codigos.find(x=>x.codigo===codigo)){ codigo='PEDEAI-'+Math.floor(1000+Math.random()*9000); }
   let venceEm = tipo==='mensal' ? dataMais30() : 'NUNCA - VITALÍCIO';
-  codigos.push({codigo, nome, sala, email, wpp, tipo, usado:false, bloqueado:false, criadoEm:new Date().toLocaleDateString(), venceEm, aparelhoAtivo:'', ultimoUso:''});
-  setDB('pedeai23_codigos',codigos);
+  codigos.push({codigo, nome, sala, email, wpp, pix, tipo, usado:false, bloqueado:false, criadoEm:new Date().toLocaleDateString(), venceEm, aparelhoAtivo:'', ultimoUso:''});
+  setDB('pedeai24_codigos',codigos);
+  // JÁ CRIA A CONTA DO CANTOR NA HORA! Ele só entra com e-mail + sala!
+  cs[sala]={nome,sala,pix,wpp,email,codigo,tipo,venceEm,aparelhoAtivo:'',ultimoUso:'',plano:tipo,auto:true,repertorio:[...master],excluidas:[],pedidos:[],caixinha:0,foto:'',criadoEm:new Date().toLocaleDateString(),liberado:true};
+  setDB('pedeai24_cantores',cs);
   ultimoCodigo=codigo;
   let el=document.getElementById('codigo_gerado'); el.style.display='block';
-  el.innerText = tipo==='mensal' ? '✅ CÓDIGO GERADO! '+codigo+' - '+nome+' - E-mail '+email+' - MENSAL até '+venceEm : '✅ CÓDIGO GERADO! '+codigo+' - '+nome+' - E-mail '+email+' - VITALÍCIO pra sempre!';
+  el.innerText = tipo==='mensal' ? '✅ CONTA CRIADA! Código '+codigo+' - '+nome+' - E-mail '+email+' - Sala '+sala+' - MENSAL até '+venceEm+' - Ele já pode entrar só com e-mail + sala!' : '✅ CONTA CRIADA! Código '+codigo+' - '+nome+' - E-mail '+email+' - Sala '+sala+' - VITALÍCIO - Ele já pode entrar só com e-mail + sala!';
   document.getElementById('btn_wpp_codigo').style.display='block';
-  alert('Código gerado: '+codigo+'\n\nAgora aperta MANDAR NO WHATSAPP!'); renderMestre();
+  alert('Pronto! Conta criada!\n\nCódigo: '+codigo+'\n\nAgora o cantor só entra com:\nE-mail: '+email+'\nSala: '+sala+'\n\nNão precisa botar código, não precisa preencher de novo!'); renderMestre();
 }
 function gerarCodigoTeste(){
   document.getElementById('m_nome_cliente').value='André Taki';
   document.getElementById('m_sala_cliente').value='TAKI01';
   document.getElementById('m_email_cliente').value='andre23tete@gmail.com';
+  document.getElementById('m_pix_cliente').value='30499462882';
   document.getElementById('m_wpp_cliente').value='12992209787';
   document.getElementById('m_tipo_plano').value='vitalicio';
   gerarCodigo();
-  alert('Pronto! Código de teste gerado pra você!\n\nAgora anota o código que apareceu em amarelo, sai do Mestre, entra como CANTOR com:\nE-mail: andre23tete@gmail.com\nSala: TAKI01\nCódigo: o que apareceu!');
+  alert('Pronto! Agora sai do Mestre e entra como CANTOR:\n\nE-mail: andre23tete@gmail.com\nSala: TAKI01\n\nSó isso! Sem código!');
 }
 function mandarCodigoWpp(){
-  let codigos=getDB('pedeai23_codigos',[]); let c=codigos.find(x=>x.codigo===ultimoCodigo); if(!c) return;
-  let msg = c.tipo==='mensal' ? 'Olá '+c.nome+'! 🎉 Seu PEDE AÍ MENSAL tá liberado! Código: '+c.codigo+' - E-mail: '+c.email+' - Sala: '+c.sala+' - Vale até '+c.venceEm+' - Pode usar no celular, tablet ou notebook, mas só 1 por vez! - André' : 'Olá '+c.nome+'! 🎉 Seu PEDE AÍ VITALÍCIO tá liberado! Código: '+c.codigo+' - E-mail: '+c.email+' - Sala: '+c.sala+' - Vale pra sempre! Só 1 aparelho por vez! - André';
+  let codigos=getDB('pedeai24_codigos',[]); let c=codigos.find(x=>x.codigo===ultimoCodigo); if(!c) return;
+  let msg = c.tipo==='mensal' ? 'Olá '+c.nome+'! 🎉 Sua conta PEDE AÍ tá pronta! Entra assim: Aperta SOU CANTOR, coloca E-mail: '+c.email+' e Sala: '+c.sala+' - Pronto! Seu código de controle é '+c.codigo+' - MENSAL até '+c.venceEm+' - André' : 'Olá '+c.nome+'! 🎉 Sua conta PEDE AÍ tá pronta! Entra assim: Aperta SOU CANTOR, coloca E-mail: '+c.email+' e Sala: '+c.sala+' - Pronto! Seu código de controle é '+c.codigo+' - VITALÍCIO - André';
   window.open('https://wa.me/?text='+encodeURIComponent(msg));
 }
 function renovarCodigo(codigo){
-  let codigos=getDB('pedeai23_codigos',[]); let c=codigos.find(x=>x.codigo===codigo); if(!c) return;
+  let codigos=getDB('pedeai24_codigos',[]); let c=codigos.find(x=>x.codigo===codigo); if(!c) return;
   if(!confirm('Renovar mensal do '+c.nome+' por mais 30 dias? Ele pagou o PIX?')) return;
-  c.venceEm=dataMais30(); c.bloqueado=false; setDB('pedeai23_codigos',codigos);
-  let cs=getDB('pedeai23_cantores',{}); if(cs[c.sala]){ cs[c.sala].venceEm=c.venceEm; cs[c.sala].liberado=true; setDB('pedeai23_cantores',cs); }
+  c.venceEm=dataMais30(); c.bloqueado=false; setDB('pedeai24_codigos',codigos);
+  let cs=getDB('pedeai24_cantores',{}); if(cs[c.sala]){ cs[c.sala].venceEm=c.venceEm; cs[c.sala].liberado=true; setDB('pedeai24_cantores',cs); }
   alert('Renovado! Novo vencimento: '+c.venceEm); renderMestre();
 }
 function desconectarAparelho(codigo){
-  let codigos=getDB('pedeai23_codigos',[]); let c=codigos.find(x=>x.codigo===codigo); if(!c) return;
+  let codigos=getDB('pedeai24_codigos',[]); let c=codigos.find(x=>x.codigo===codigo); if(!c) return;
   if(!confirm('Desconectar o aparelho do '+c.nome+'?')) return;
-  c.aparelhoAtivo=''; c.ultimoUso=''; setDB('pedeai23_codigos',codigos);
-  let cs=getDB('pedeai23_cantores',{}); if(cs[c.sala]){ cs[c.sala].aparelhoAtivo=''; setDB('pedeai23_cantores',cs); }
+  c.aparelhoAtivo=''; c.ultimoUso=''; setDB('pedeai24_codigos',codigos);
+  let cs=getDB('pedeai24_cantores',{}); if(cs[c.sala]){ cs[c.sala].aparelhoAtivo=''; setDB('pedeai24_cantores',cs); }
   alert('Desconectado!'); renderMestre();
 }
-function bloquearCodigo(codigo){ let codigos=getDB('pedeai23_codigos',[]); let c=codigos.find(x=>x.codigo===codigo); if(c){ c.bloqueado=!c.bloqueado; setDB('pedeai23_codigos',codigos); renderMestre(); } }
-function criar(){
-  let sala=limpaSala(document.getElementById('l_sala').value);
-  let nome=document.getElementById('c_nome').value.trim();
-  let pix=document.getElementById('c_pix').value.trim();
-  let wpp=document.getElementById('c_wpp').value.trim();
-  let email=limpaEmail(document.getElementById('c_email').value);
-  let codigo=limpaCodigo(document.getElementById('c_codigo').value);
-  if(!sala||!nome||!pix||!codigo||!email){alert('Preenche tudo, incluindo E-MAIL e CÓDIGO! Se não tem código, vai no MESTRE gerar!');return;}
-  let codigos=getDB('pedeai23_codigos',[]);
-  let achado=codigos.find(x=>x.codigo===codigo);
-  if(!achado){ alert('Código inválido! Você gerou no MESTRE? Vai em MESTRE > GERAR CÓDIGO primeiro!'); return; }
-  if(achado.bloqueado){ alert('Código bloqueado pelo André!'); return; }
-  if(achado.sala!==sala){ alert('Esse código é pra sala '+achado.sala+'!'); return; }
-  if(achado.email!==email){ alert('Esse código é do e-mail '+achado.email+'! Você digitou '+email+'!'); return; }
-  if(estaVencido(achado)){ alert('Código VENCIDO em '+achado.venceEm+'! Paga o PIX e fala com o André pra renovar!'); return; }
-  let cs=getDB('pedeai23_cantores',{});
-  if(cs[sala]){ alert('Essa sala já existe!'); return; }
-  achado.usado=true; setDB('pedeai23_codigos',codigos);
-  cs[sala]={nome,sala,pix,wpp,email,codigo,tipo:achado.tipo,venceEm:achado.venceEm,aparelhoAtivo:'',ultimoUso:'',plano:achado.tipo,auto:true,repertorio:[...master],excluidas:[],pedidos:[],caixinha:0,foto:'',criadoEm:new Date().toLocaleDateString(),liberado:true};
-  setDB('pedeai23_cantores',cs); alert('Liberado! '+nome+' - '+achado.tipo.toUpperCase()); entrarComSala(sala, email);
-}
+function bloquearCodigo(codigo){ let codigos=getDB('pedeai24_codigos',[]); let c=codigos.find(x=>x.codigo===codigo); if(c){ c.bloqueado=!c.bloqueado; setDB('pedeai24_codigos',codigos); renderMestre(); } }
+
+// CANTOR SÓ ENTRA - Não cria, não bota código!
 function entrar(){
   let email=limpaEmail(document.getElementById('l_email').value);
   let sala=limpaSala(document.getElementById('l_sala').value);
@@ -274,14 +255,16 @@ function entrar(){
 }
 function entrarComSala(sala, email){
   sala=limpaSala(sala); email=limpaEmail(email); if(!sala||!email) return;
+  // MESTRE NÃO ENTRA COMO CANTOR COM E-MAIL DE MESTRE? Se tentar, avisa que tem que entrar como Mestre!
+  // Mas aqui o André pode entrar como cantor de teste com o próprio e-mail, porque ele criou conta teste pra ele! Então libera!
   salaAtual=sala; isMestre=false; document.body.classList.remove('mestre');
-  let cs=getDB('pedeai23_cantores',{}); if(!cs[sala]){alert('Sala não encontrada! Se você ainda não criou, aperta CRIAR COM CÓDIGO! Se não tem código, vai no MESTRE gerar!');return;}
+  let cs=getDB('pedeai24_cantores',{}); if(!cs[sala]){alert('Sala '+sala+' não encontrada! O André ainda não criou sua conta! Fala com ele no WhatsApp que ele cria!');return;}
   let c=cs[sala];
-  if(c.email!==email){ alert('Esse e-mail não é o dono dessa sala! O dono é '+c.email); return; }
+  if(c.email!==email){ alert('Esse e-mail não é o dono dessa sala! O dono é '+c.email+' - Cada e-mail só entra na sua sala!'); return; }
   if(!c.liberado){ alert('Bloqueado pelo André!'); return; }
   if(c.tipo==='mensal' && c.venceEm && new Date() > new Date(c.venceEm+'T23:59:59')){ alert('⛔ VENCEU em '+c.venceEm+'! Paga o PIX e fala com o André pra renovar!'); mostrar('tela_home'); return; }
   let meuAparelho=getDeviceId();
-  let codigos=getDB('pedeai23_codigos',[]); let cod=codigos.find(x=>x.codigo===c.codigo);
+  let codigos=getDB('pedeai24_codigos',[]); let cod=codigos.find(x=>x.codigo===c.codigo);
   let aparelhoAtivo = c.aparelhoAtivo || (cod?cod.aparelhoAtivo:'');
   let ultimoUso = c.ultimoUso || (cod?cod.ultimoUso:'');
   let estaUsandoAgora = aparelhoAtivo && aparelhoAtivo!==meuAparelho && ultimoUso && (Date.now() - new Date(ultimoUso).getTime() < 2*60*1000);
@@ -289,11 +272,11 @@ function entrarComSala(sala, email){
     let trocar = confirm('⛔ JÁ TÁ EM USO EM OUTRO APARELHO!\n\nTá usando agora no: '+nomeAparelho(aparelhoAtivo)+'\n\nQuer USAR AQUI e DESCONECTAR o outro?');
     if(!trocar){ mostrar('tela_home'); return; }
   }
-  c.aparelhoAtivo=meuAparelho; c.ultimoUso=new Date().toISOString(); setDB('pedeai23_cantores',cs);
-  if(cod){ cod.aparelhoAtivo=meuAparelho; cod.ultimoUso=c.ultimoUso; setDB('pedeai23_codigos',codigos); }
+  c.aparelhoAtivo=meuAparelho; c.ultimoUso=new Date().toISOString(); setDB('pedeai24_cantores',cs);
+  if(cod){ cod.aparelhoAtivo=meuAparelho; cod.ultimoUso=c.ultimoUso; cod.usado=true; setDB('pedeai24_codigos',codigos); }
   if(heartbeatTimer) clearInterval(heartbeatTimer);
   heartbeatTimer=setInterval(()=>{
-    let cs2=getDB('pedeai23_cantores',{}); if(cs2[salaAtual]){ cs2[salaAtual].ultimoUso=new Date().toISOString(); setDB('pedeai23_cantores',cs2); let cds=getDB('pedeai23_codigos',[]); let cd=cds.find(x=>x.codigo===cs2[salaAtual].codigo); if(cd){ cd.ultimoUso=cs2[salaAtual].ultimoUso; setDB('pedeai23_codigos',cds); } }
+    let cs2=getDB('pedeai24_cantores',{}); if(cs2[salaAtual]){ cs2[salaAtual].ultimoUso=new Date().toISOString(); setDB('pedeai24_cantores',cs2); let cds=getDB('pedeai24_codigos',[]); let cd=cds.find(x=>x.codigo===cs2[salaAtual].codigo); if(cd){ cd.ultimoUso=cs2[salaAtual].ultimoUso; setDB('pedeai24_codigos',cds); } }
   }, 30000);
   ['tela_home','tela_cantor_login','tela_cliente','tela_mestre_login'].forEach(x=>document.getElementById(x).classList.add('hidden'));
   document.getElementById('painel').classList.remove('hidden'); document.getElementById('menu').classList.remove('hidden'); document.getElementById('m_mestre').classList.add('hidden');
@@ -312,7 +295,7 @@ function sair(){
   if(!confirm('Sair e desconectar desse aparelho?')) return;
   if(heartbeatTimer) clearInterval(heartbeatTimer);
   if(salaAtual && !isMestre){
-    let cs=getDB('pedeai23_cantores',{}); if(cs[salaAtual]){ cs[salaAtual].aparelhoAtivo=''; cs[salaAtual].ultimoUso=''; setDB('pedeai23_cantores',cs); let codigos=getDB('pedeai23_codigos',[]); let cod=codigos.find(x=>x.codigo===cs[salaAtual].codigo); if(cod){ cod.aparelhoAtivo=''; cod.ultimoUso=''; setDB('pedeai23_codigos',codigos); } }
+    let cs=getDB('pedeai24_cantores',{}); if(cs[salaAtual]){ cs[salaAtual].aparelhoAtivo=''; cs[salaAtual].ultimoUso=''; setDB('pedeai24_cantores',cs); let codigos=getDB('pedeai24_codigos',[]); let cod=codigos.find(x=>x.codigo===cs[salaAtual].codigo); if(cod){ cod.aparelhoAtivo=''; cod.ultimoUso=''; setDB('pedeai24_codigos',codigos); } }
   }
   salaAtual=''; isMestre=false; document.body.classList.remove('mestre'); document.getElementById('l_sala').value=''; document.getElementById('l_email').value=''; document.getElementById('m_senha').value=''; mostrar('tela_home');
 }
@@ -320,7 +303,7 @@ function limparTudo(){ if(!confirm('Limpar TUDO?')) return; Object.keys(localSto
 function irAba(aba){ ['inicio','pedidos','repertorio','caixinha','qr','config','mestre'].forEach(a=>{ let el=document.getElementById('aba_'+a); if(el) el.classList.add('hidden'); let b=document.getElementById('m_'+a); if(b) b.classList.remove('ativo'); }); let el=document.getElementById('aba_'+aba); if(el) el.classList.remove('hidden'); let b=document.getElementById('m_'+aba); if(b) b.classList.add('ativo'); if(aba==='qr') gerarQRs(); if(aba==='mestre') renderMestre(); }
 function render(){
   if(isMestre) return;
-  let cs=getDB('pedeai23_cantores',{}); let c=cs[salaAtual]; if(!c) return;
+  let cs=getDB('pedeai24_cantores',{}); let c=cs[salaAtual]; if(!c) return;
   document.getElementById('quem_sala').innerText=c.sala; document.getElementById('quem_nome').innerText=c.nome; document.getElementById('quem_email').innerText=c.email;
   document.getElementById('p_nome').innerText=c.nome; document.getElementById('p_link').innerText='pedeai.com.br/?sala='+c.sala;
   document.getElementById('st_pedidos').innerText=c.pedidos.length; document.getElementById('st_musicas').innerText=c.repertorio.length; document.getElementById('st_hoje').innerText='R$ '+c.caixinha.toFixed(2);
@@ -341,41 +324,41 @@ function render(){
   document.getElementById('lista_pedidos').innerHTML=hp||'Nenhum pedido ainda...';
 }
 function gerarQRs(){
-  let cs=getDB('pedeai23_cantores',{}); let c=cs[salaAtual]; if(!c && !isMestre) return;
-  if(isMestre){ document.getElementById('area_qr').innerHTML='<p>Mestre não tem QR!</p>'; return; }
+  let cs=getDB('pedeai24_cantores',{}); let c=cs[salaAtual]; if(!c && !isMestre) return;
+  if(isMestre){ document.getElementById('area_qr').innerHTML='<p>Mestre não tem QR! Entra como cantor!</p>'; return; }
   let qtd=parseInt(document.getElementById('qtd_qr').value||'4'); let link='https://pedeai.com.br/?sala='+c.sala; let area=document.getElementById('area_qr'); area.className='grid'+qtd; area.innerHTML='';
   for(let i=0;i<qtd;i++){ let div=document.createElement('div'); div.className='poster'; let grande=qtd<=2; div.innerHTML=`<div style="font-weight:900;font-size:${grande?'28px':'16px'}">🎤 PEDE AÍ</div><div style="font-weight:800;font-size:${grande?'18px':'13px'}">PEDE SUA MÚSICA!<br>${c.nome.toUpperCase()}</div><div id="qr_hold_${i}"></div><div style="font-size:${grande?'14px':'11px'}">📱 APONTA A CÂMERA!</div><div style="background:#ff2d55;color:#fff;padding:6px;border-radius:8px;margin-top:6px"><div style="font-size:11px">💰 PIX CAIXINHA</div><div style="font-weight:900;font-size:${grande?'18px':'13px'}">${c.pix}</div></div><div style="font-size:10px;margin-top:4px">Sala ${c.sala}</div>`; area.appendChild(div); let hold=document.getElementById('qr_hold_'+i); try{ if(window.QRCode){ let cv=document.createElement('canvas'); hold.appendChild(cv); QRCode.toCanvas(cv,link,{width:grande?200:140,margin:1},function(err){if(err) throw err;}); } else throw new Error('x'); }catch(e){ hold.innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(link)}">`; } }
 }
-function addMusica(){let v=document.getElementById('nova_musica').value.trim(); if(!v)return; let cs=getDB('pedeai23_cantores',{}); cs[salaAtual].repertorio.push(v); setDB('pedeai23_cantores',cs); document.getElementById('nova_musica').value=''; render();}
-function excluir(m){let cs=getDB('pedeai23_cantores',{}); let c=cs[salaAtual]; c.repertorio=c.repertorio.filter(x=>x!==m); if(!c.excluidas.includes(m)) c.excluidas.push(m); setDB('pedeai23_cantores',cs); render();}
-function addCaixinha(){let v=parseFloat(document.getElementById('add_valor').value||0); let cs=getDB('pedeai23_cantores',{}); cs[salaAtual].caixinha+=v; setDB('pedeai23_cantores',cs); document.getElementById('add_valor').value=''; render(); alert('Registrado! 💰');}
-function limparPedidos(){let cs=getDB('pedeai23_cantores',{}); cs[salaAtual].pedidos=[]; setDB('pedeai23_cantores',cs); render();}
+function addMusica(){let v=document.getElementById('nova_musica').value.trim(); if(!v)return; let cs=getDB('pedeai24_cantores',{}); cs[salaAtual].repertorio.push(v); setDB('pedeai24_cantores',cs); document.getElementById('nova_musica').value=''; render();}
+function excluir(m){let cs=getDB('pedeai24_cantores',{}); let c=cs[salaAtual]; c.repertorio=c.repertorio.filter(x=>x!==m); if(!c.excluidas.includes(m)) c.excluidas.push(m); setDB('pedeai24_cantores',cs); render();}
+function addCaixinha(){let v=parseFloat(document.getElementById('add_valor').value||0); let cs=getDB('pedeai24_cantores',{}); cs[salaAtual].caixinha+=v; setDB('pedeai24_cantores',cs); document.getElementById('add_valor').value=''; render(); alert('Registrado! 💰');}
+function limparPedidos(){let cs=getDB('pedeai24_cantores',{}); cs[salaAtual].pedidos=[]; setDB('pedeai24_cantores',cs); render();}
 function marcarTocado(){alert('Boa! 🎤');}
-function copiarLink(){let cs=getDB('pedeai23_cantores',{}); let link='pedeai.com.br/?sala='+cs[salaAtual].sala; navigator.clipboard.writeText(link); alert('Copiado! Link de PEDIDOS!');}
+function copiarLink(){let cs=getDB('pedeai24_cantores',{}); let link='pedeai.com.br/?sala='+cs[salaAtual].sala; navigator.clipboard.writeText(link); alert('Copiado! Link de PEDIDOS!');}
 function imprimirQR(){ if(!document.getElementById('area_qr').innerHTML) gerarQRs(); setTimeout(()=>window.print(), 300); }
-function salvarCfg(){ let cs=getDB('pedeai23_cantores',{}); let c=cs[salaAtual]; if(!c) return; let novoPix=document.getElementById('cfg_pix').value.trim(); if(!novoPix){ alert('Coloca seu PIX!'); return; } c.pix=novoPix; c.wpp=document.getElementById('cfg_wpp').value.trim(); c.auto=document.getElementById('cfg_auto').checked; setDB('pedeai23_cantores',cs); document.getElementById('cfg_msg').innerText='✅ Salvo!'; render(); }
+function salvarCfg(){ let cs=getDB('pedeai24_cantores',{}); let c=cs[salaAtual]; if(!c) return; let novoPix=document.getElementById('cfg_pix').value.trim(); if(!novoPix){ alert('Coloca seu PIX!'); return; } c.pix=novoPix; c.wpp=document.getElementById('cfg_wpp').value.trim(); c.auto=document.getElementById('cfg_auto').checked; setDB('pedeai24_cantores',cs); document.getElementById('cfg_msg').innerText='✅ Salvo!'; render(); }
 function instalarApp(){ alert('📱 PRA INSTALAR NESSE APARELHO:\n\n1. Aperta nos 3 pontinhos\n2. Aperta "Adicionar à tela inicial"\n3. Aperta "Instalar"'); }
 function compartilharSistemaWpp(){ window.open('https://wa.me/?text='+encodeURIComponent('🎤 Quer seu PEDE AÍ? MENSAL ou VITALÍCIO! Amarrado no seu e-mail, 1 aparelho por vez! Fala com o André!')); }
-function exportarBackup(){ let cs=getDB('pedeai23_cantores',{}); let blob=new Blob([JSON.stringify(cs[salaAtual],null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-'+salaAtual+'.json'; a.click(); alert('Backup baixado!'); }
-function importarBackup(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ try{ let dados=JSON.parse(r.result); let cs=getDB('pedeai23_cantores',{}); cs[dados.sala]=dados; setDB('pedeai23_cantores',cs); alert('Backup importado!'); }catch(err){ alert('Arquivo inválido!'); } }; r.readAsText(f); }
-function exportarBackupMestre(){ let dados={cantores:getDB('pedeai23_cantores',{}), codigos:getDB('pedeai23_codigos',[]), master}; let blob=new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-mestre-pedeai.json'; a.click(); alert('Backup do Mestre baixado!'); }
-function importarBackupMestre(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ try{ let d=JSON.parse(r.result); if(d.cantores) setDB('pedeai23_cantores',d.cantores); if(d.codigos) setDB('pedeai23_codigos',d.codigos); if(d.master) setDB('pedeai23_master',d.master); alert('Restaurado!'); location.reload(); }catch(err){ alert('Arquivo inválido!'); } }; r.readAsText(f); }
+function exportarBackup(){ let cs=getDB('pedeai24_cantores',{}); let blob=new Blob([JSON.stringify(cs[salaAtual],null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-'+salaAtual+'.json'; a.click(); alert('Backup baixado!'); }
+function importarBackup(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ try{ let dados=JSON.parse(r.result); let cs=getDB('pedeai24_cantores',{}); cs[dados.sala]=dados; setDB('pedeai24_cantores',cs); alert('Backup importado!'); }catch(err){ alert('Arquivo inválido!'); } }; r.readAsText(f); }
+function exportarBackupMestre(){ let dados={cantores:getDB('pedeai24_cantores',{}), codigos:getDB('pedeai24_codigos',[]), master}; let blob=new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-mestre-pedeai.json'; a.click(); alert('Backup do Mestre baixado!'); }
+function importarBackupMestre(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){ try{ let d=JSON.parse(r.result); if(d.cantores) setDB('pedeai24_cantores',d.cantores); if(d.codigos) setDB('pedeai24_codigos',d.codigos); if(d.master) setDB('pedeai24_master',d.master); alert('Restaurado!'); location.reload(); }catch(err){ alert('Arquivo inválido!'); } }; r.readAsText(f); }
 function renderMestre(){
-  let cs=getDB('pedeai23_cantores',{}); let codigos=getDB('pedeai23_codigos',[]);
+  let cs=getDB('pedeai24_cantores',{}); let codigos=getDB('pedeai24_codigos',[]);
   document.getElementById('m_total_cantores').innerText=Object.keys(cs).length;
   document.getElementById('m_total_codigos').innerText=codigos.length;
   document.getElementById('m_total_vencidos').innerText=codigos.filter(c=>estaVencido(c)).length;
   document.getElementById('m_total_musicas').innerText=master.length;
-  let hCod=''; codigos.forEach(c=>{ let venc=estaVencido(c)?'⛔ VENCIDO':(c.tipo==='mensal'?'📅 MENSAL até '+c.venceEm:'♾️ VITALÍCIO'); hCod+=`<div class="song"><span><b>${c.codigo}</b> - ${c.nome} - E-mail ${c.email} - Sala ${c.sala} - ${venc}<br>Usando: ${nomeAparelho(c.aparelhoAtivo)||'Nenhum'} - ${c.usado?'✅ Usado':'⏳ Aguardando'} - ${c.bloqueado?'⛔ BLOQUEADO':''}</span><div style="display:flex;gap:4px"><button style="width:80px;background:#25D366" onclick="renovarCodigo('${c.codigo}')">RENOVAR</button><button style="width:90px" onclick="desconectarAparelho('${c.codigo}')">DESCONECTAR</button><button class="del" style="width:80px" onclick="bloquearCodigo('${c.codigo}')">BLOQ</button></div></div>`; });
+  let hCod=''; codigos.forEach(c=>{ let venc=estaVencido(c)?'⛔ VENCIDO':(c.tipo==='mensal'?'📅 MENSAL até '+c.venceEm:'♾️ VITALÍCIO'); hCod+=`<div class="song"><span><b>${c.codigo}</b> - ${c.nome} - E-mail ${c.email} - Sala ${c.sala} - ${venc}<br>Usando: ${nomeAparelho(c.aparelhoAtivo)||'Nenhum'} - ${c.bloqueado?'⛔ BLOQUEADO':''}</span><div style="display:flex;gap:4px"><button style="width:80px;background:#25D366" onclick="renovarCodigo('${c.codigo}')">RENOVAR</button><button style="width:90px" onclick="desconectarAparelho('${c.codigo}')">DESCONECTAR</button><button class="del" style="width:80px" onclick="bloquearCodigo('${c.codigo}')">BLOQ</button></div></div>`; });
   document.getElementById('m_lista_codigos').innerHTML=hCod||'Nenhum código ainda... Gera um lá em cima!';
   let h=''; Object.values(cs).forEach(c=>{ h+=`<div class="song"><span>🎸 <b>${c.nome}</b> - E-mail ${c.email} - Sala ${c.sala} - ${c.tipo==='mensal'?'📅 MENSAL vence '+c.venceEm:'♾️ VITALÍCIO'} - Usando: ${nomeAparelho(c.aparelhoAtivo)}</span></div>`; });
   document.getElementById('m_lista_cantores').innerHTML=h||'Nenhum cantor ainda...';
   let hm=''; master.forEach(m=>{hm+=`<div class="song"><span>${m}</span><button class="del" onclick="delM('${m.replace(/'/g,"")}')">🗑️</button></div>`}); document.getElementById('m_lista').innerHTML=hm;
 }
-function addMestre(){let v=document.getElementById('m_nova').value.trim(); if(!v)return; if(!master.includes(v)) master.push(v); setDB('pedeai23_master',master); let cs=getDB('pedeai23_cantores',{}); Object.values(cs).forEach(c=>{if(c.auto&&!c.repertorio.includes(v)&&!c.excluidas.includes(v)) c.repertorio.push(v)}); setDB('pedeai23_cantores',cs); document.getElementById('m_nova').value=''; alert('✅ Socado em todos!'); renderMestre(); }
-function delM(m){master=master.filter(x=>x!==m); setDB('pedeai23_master',master); renderMestre();}
-function verComoCliente(){let sala=limpaSala(document.getElementById('cl_sala').value); if(!sala) return; let cs=getDB('pedeai23_cantores',{}); let c=cs[sala]; if(!c){alert('Sala não encontrada');return;} let h=''; c.repertorio.forEach(m=>{h+=`<div class="song"><span>${m}</span><button style="width:80px" onclick="pedirCliente('${m.replace(/'/g,"")}')">PEDIR</button></div>`}); document.getElementById('cl_lista').innerHTML=`<b>${c.nome}</b> - PIX ${c.pix}<br>`+h;}
-function pedirCliente(m){let sala=limpaSala(document.getElementById('cl_sala').value); let cs=getDB('pedeai23_cantores',{}); cs[sala].pedidos.push({musica:m,nome:'Cliente',mesa:'Mesa 1'}); setDB('pedeai23_cantores',cs); alert('Pedido enviado: '+m); render();}
+function addMestre(){let v=document.getElementById('m_nova').value.trim(); if(!v)return; if(!master.includes(v)) master.push(v); setDB('pedeai24_master',master); let cs=getDB('pedeai24_cantores',{}); Object.values(cs).forEach(c=>{if(c.auto&&!c.repertorio.includes(v)&&!c.excluidas.includes(v)) c.repertorio.push(v)}); setDB('pedeai24_cantores',cs); document.getElementById('m_nova').value=''; alert('✅ Socado em todos!'); renderMestre(); }
+function delM(m){master=master.filter(x=>x!==m); setDB('pedeai24_master',master); renderMestre();}
+function verComoCliente(){let sala=limpaSala(document.getElementById('cl_sala').value); if(!sala) return; let cs=getDB('pedeai24_cantores',{}); let c=cs[sala]; if(!c){alert('Sala não encontrada');return;} let h=''; c.repertorio.forEach(m=>{h+=`<div class="song"><span>${m}</span><button style="width:80px" onclick="pedirCliente('${m.replace(/'/g,"")}')">PEDIR</button></div>`}); document.getElementById('cl_lista').innerHTML=`<b>${c.nome}</b> - PIX ${c.pix}<br>`+h;}
+function pedirCliente(m){let sala=limpaSala(document.getElementById('cl_sala').value); let cs=getDB('pedeai24_cantores',{}); cs[sala].pedidos.push({musica:m,nome:'Cliente',mesa:'Mesa 1'}); setDB('pedeai24_cantores',cs); alert('Pedido enviado: '+m); render();}
 mostrar('tela_home');
 </script>
 </body>
