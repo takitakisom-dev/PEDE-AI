@@ -503,3 +503,31 @@ button:disabled { opacity: .5; }
   <button onclick="irAba('config')" id="m_config">⚙️ Config</button>
   <button onclick="irAba('mestre')" id="m_mestre" class="hidden">👑 Mestre</button>
 </div>
+  document.getElementById('qr_previa_texto').innerText = 'Previa pronta!';
+}
+function salvarCfg() {
+let cs = G('p94_cantores',{});
+let c = cs[salaAtual];
+c.pix = document.getElementById('cfg_pix').value.trim();
+c.wpp = document.getElementById('cfg_wpp').value.trim();
+S('p94_cantores',cs);
+render();
+}
+function renderMestre() {
+let cs = G('p94_cantores',{});
+let h2 = '';
+Object.values(cs).forEach(c=>{
+h2 += '<div class="card"><b>'+c.nome+'</b> - Sala '+c.sala+'</div>';
+});
+document.getElementById('m_lista_cantores').innerHTML = h2;
+}
+(function(){
+let p = new URLSearchParams(location.search);
+let sala = p.get('sala');
+let cliente = p.get('cliente');
+if(cliente==='1' && sala){ abrirCli(sala); return; }
+mostrar('tela_home');
+})();
+</script>
+</body>
+</html>
